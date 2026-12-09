@@ -22,7 +22,7 @@ returned, is in [`cow/conveyor/guess_rows.json`](cow/conveyor/guess_rows.json).
 
 The last **0.11%** (31 functions, 3,533 bytes) is **not** proven by the judge. It is our best reading of code whose proof is blocked on changes to the hashed judge files (the x87 status-word and CPUID models, the CRT world inside a state) or, in two cases, on code that is not a function at all. It is listed row by row in `cow/conveyor/guess_rows.json` and is never counted as proven C.
 
-**Line: NOT running (no heartbeat for 39 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 13:23 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
+**Line: NOT running (no heartbeat for 32 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 13:58 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/cow/progress-dark.svg">
@@ -54,7 +54,7 @@ The last **0.11%** (31 functions, 3,533 bytes) is **not** proven by the judge. I
 - **trivial (awaiting a row): 927** more entries the meta calls <=8 bytes, still `todo`: same kind of shape, not yet classified by `tools/cow/mktable.py`. Kept out of the 19,191 so the denominator is only functions with logic; listed here so they stay visible.
 - Our own C: 5,305,130 lines in 21,489 files under `src/` and `layout/`; machine lift: 21,464 units written, 21,428 proven.
 - Names: 635 confirmed, 256 guess, 19 placeholder.
-- This block: commit `fc69b1110`, friendly: the readable tree generator, and a counter I had lumped together (HEAD; nothing staged to describe)
+- This block: commit `1769b24a9`, holes: attempt tracking, so one attempt per hole is enforced and the loop terminates
 - [STATUS](docs/cow/STATUS.md) · [MAP](docs/cow/map.svg) · [NAMES_TODO](docs/cow/NAMES_TODO.md) · [LOOP](docs/cow/LOOP.md) · [STYLE](docs/cow/STYLE.md) · [MACHINERY](docs/cow/MACHINERY.md) · [SETUP](docs/cow/SETUP_REPORT.md)
 
 </details>
