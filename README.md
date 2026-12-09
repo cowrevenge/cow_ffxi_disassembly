@@ -1,10 +1,14 @@
 # FFXiMain.dll, in C — with names you can read
 
-**The goal:** take `FFXiMain.dll`, the 32-bit FINAL FANTASY XI client, and turn it into C source code that
-someone can actually read — real functions, real names, and proof that it still does what the original did.
+**The goal:** take `FFXiMain.dll`, the 32-bit FINAL FANTASY XI client, and turn it into C that a person can
+actually read — real functions, real names, and proof that it still does what the original did.
 
-That is what this repository is. **21,464 functions of C**, one file per function, and every one of them run
-side by side against the original binary and compared on registers, memory, calls and returns.
+That's the whole project. Two artifacts come out of it:
+
+- 👉 **[`friendly/`](friendly)** — **14,428 functions named by what they do.** Start here.
+  `CTkInspect_BeginInspect_101347b0.c`, `FsConfig_loadCharacterConfig_101959a0.c`,
+  `YkWndAuctionHistory_CloseWindow_101d6d10.c` …
+- [`src/lifted/`](src/lifted) — **21,464 functions** as the judge proved them, named by address.
 
 | | functions | code bytes | of the code |
 | :-- | --: | --: | --: |
@@ -13,91 +17,73 @@ side by side against the original binary and compared on registers, memory, call
 | **Best guess** — we believe it, the judge has *not* proven it | 31 | 3,533 | 0.11% |
 | All of FFXiMain's code | 21,051 | 3,141,195 | 100% |
 
-Proven and guessed are always two numbers, never one. The 0.11% is listed row by row, with the verdict the
-judge actually returned, in [`cow/conveyor/guess_rows.json`](cow/conveyor/guess_rows.json).
+Proven and guessed are always two numbers, never one. The 0.11% is every row, with the verdict the judge
+actually returned, in [`cow/conveyor/guess_rows.json`](cow/conveyor/guess_rows.json).
 
 ---
 
-## Start here
+## How a function gets its name
 
-| if you want to… | go to |
-| :-- | :-- |
-| see the numbers and how they moved | [**STATUS**](docs/cow/STATUS.md) · [the live board](docs/cow/SCOREBOARD.md) |
-| read the C for one function | [`src/lifted/`](src/lifted) — `cow_10001000.c` is the function at `0x10001000` |
-| find out what a function is called | [**the name table**](names/name_table/names_lookup.csv) |
-| know where a name came from | [**VENDORS**](names/VENDORS.md) — the 15 sources, in trust order |
-| see what is still unknown | [NAMES_TODO](docs/cow/NAMES_TODO.md) · [the ask sheet](docs/cow/onepass/ASK_SHEET.md) |
-| understand why anything is the way it is | [the worklog](docs/cow/onepass/WORKLOG.md) — 410 sections, nothing hand-waved |
-| run the pipeline yourself | [MACHINERY](docs/cow/MACHINERY.md) · [below](#how-a-function-gets-proved) |
+All four stages exist and every one of them is a link you can click.
 
-## Following one function from machine to human
+| | | |
+| :-- | :-- | :-- |
+| **1 · Address** | [`src/lifted/cow_10001070.c`](src/lifted) | the machine's starting point: one unit, every variable still `eax` and `local_8` |
+| **2 · Original C names** | [`names/original_names/`](names/original_names) | what Microsoft, the PS2 symbol table and 13 other sources called this code — [xikit names](names/original_names/xikit_names.csv), [the oracle](names/original_names/oracle.jsonl), [byte-level signature hits](names/original_names/signature_hits.jsonl) |
+| **3 · Name table** | [`names/name_table/names_lookup.csv`](names/name_table/names_lookup.csv) | `0x10001070 → VectorCtorIterator_CallForEachElement`, *guess*, from the xikit SDK, with the sentence that justifies it |
+| **4 · Friendly** | [`friendly/`](friendly) | the name applied to the code, with its provenance and proof in the header |
 
-Everything begins at an address, because that is all a stripped binary gives you. Three hops later you have a
-name that means something.
+**Where a name came from, in trust order:** [`names/VENDORS.md`](names/VENDORS.md) — PS2 symbols first,
+byte-matched libraries next, vendor SDKs after that, rule-invented names last. 21,865 names over 21,761
+functions; what's still missing is in [`MISSING_FUNCTIONS.csv`](names/name_table/MISSING_FUNCTIONS.csv).
 
-**1 · The C.** [`src/lifted/cow_10001070.c`](src/lifted) — the function at `0x10001070`, translated from
-machine code, named by its address, every variable still called `eax` and `local_8`.
+```bash
+ls friendly | findstr /i auction      # this is the intended way to use it
+python tools/cow/friendly.py --clean  # regenerate the friendly tree from the proven one
+```
 
-**2 · The original C name.** [`names/original_names/`](names/original_names) — what Microsoft, the PS2 symbol
-table, the xikit SDK and eleven other sources called this code. This is the evidence, not a guess:
-[`xikit_names.csv`](names/original_names/xikit_names.csv),
-[`oracle.jsonl`](names/original_names/oracle.jsonl),
-[`signature_hits.jsonl`](names/original_names/signature_hits.jsonl).
-
-**3 · The name table.** [`names/name_table/names_lookup.csv`](names/name_table/names_lookup.csv) — one row per
-address: the name, how confident we are, which vendor it came from, and the sentence that justifies it.
-`0x10001070 → VectorCtorIterator_CallForEachElement`, *guess*, from the xikit SDK symbol file for this build.
-Coverage is 21,865 names over 21,761 functions; the honest leftovers are in
-[`MISSING_FUNCTIONS.csv`](names/name_table/MISSING_FUNCTIONS.csv).
-
-**4 · Friendly.** Names are applied to the code **once**, in one pass, with a definition, its
-`cow_bridge_<addr>` call sites and its address constants all moved together — otherwise a rename half-applied
-is worse than no rename. Until that pass runs, the code speaks addresses and the table is the map. Every name
-carries a confidence (`confirmed` / `guess` / `placeholder`) and nothing gets promoted by vibes.
-
-## What's in here
+## Where everything lives
 
 | folder | what it is |
 | :-- | :-- |
-| [`src/lifted/`](src/lifted) | the C we ship — 21,464 units, one per function |
-| [`names/`](names) | where the names came from, and the table that maps address → name |
+| [`friendly/`](friendly) | **the readable source** — generated, name in the filename, provenance in the header |
+| [`src/lifted/`](src/lifted) | the C we ship and the judge proves — one `cow_<addr>.c` per function |
+| [`names/`](names) | the vendor list, the original C names, and the name table |
 | [`layout/`](layout) | the bridge layer: how a unit enters, calls, saves state and returns |
-| [`recomp/`](recomp) · [`runtime/`](runtime) | the recompiler that turns the original into *side A*, and the guest that runs both sides |
-| [`tools/cow/`](tools/cow) | the pipeline: [the lifter](tools/cow/rise), [the judge](tools/cow/ghidra/lift_proof.py), [the line](tools/cow/conveyor.py) |
-| [`cow/`](cow) | the record of proof — seeds, sites, verdicts, the scoreboard's state |
-| [`ledger/`](ledger) · [`meta/`](meta) | the function list, and what "all the code" means for a given build |
-| [`docs/cow/`](docs/cow) | the board, the [ask sheet](docs/cow/onepass/ASK_SHEET.md), and [the worklog](docs/cow/onepass/WORKLOG.md) |
+| [`recomp/`](recomp) · [`runtime/`](runtime) | the recompiler that builds *side A*, and the guest that runs both sides |
+| [`tools/cow/`](tools/cow) | the pipeline: [the lifter](tools/cow/rise) · [the judge](tools/cow/ghidra/lift_proof.py) · [the line](tools/cow/conveyor.py) · [friendly.py](tools/cow/friendly.py) |
+| [`cow/`](cow) | the record of proof — seeds, sites, verdicts, board state |
+| [`ledger/`](ledger) · [`meta/`](meta) | the function list, and what "all the code" means for a build |
+| [`docs/cow/`](docs/cow) | [STATUS](docs/cow/STATUS.md) · [the board](docs/cow/SCOREBOARD.md) · [ask sheet](docs/cow/onepass/ASK_SHEET.md) · [worklog](docs/cow/onepass/WORKLOG.md) (410 sections) |
 
-This repo is the decompilation only. The game host, its assets, its console and phone ports and its
-third-party trees live elsewhere.
+This repo is the decompilation only — no game host, no assets, no console or phone ports.
 
 ## How a function gets proved
 
 1. [`tools/prepare.py`](tools/prepare.py) identifies the client build and unpacks its packed `.text`.
 2. [`meta/`](meta) says what the functions are; [`recomp/recomp.py`](recomp/recomp.py) translates each one into
-   C. That is **side A** — the original, made executable.
-3. [`tools/cow/rise/rise.py`](tools/cow/rise/rise.py) lifts the same instructions into **side B** — our code.
+   C — **side A**, the original made executable.
+3. [`tools/cow/rise/rise.py`](tools/cow/rise/rise.py) lifts the same instructions into **side B**, our code.
 4. [`lift_proof.py`](tools/cow/ghidra/lift_proof.py) links both into one harness and runs them on up to 2,000
-   generated inputs, comparing every register, every memory write, every call and the exit. **Gold** means
-   every block reached, 100 inputs clean on both sides, zero mismatches.
+   generated inputs, comparing every register, memory write, call and return. **Gold** = every block reached,
+   100 inputs clean on both sides, zero mismatches.
 5. The verdict is booked against a hash of the unit *and* of the 21 files that define equality.
 
-That last step is the one that makes this trustworthy rather than impressive. Those 21 files
+Step 5 is what makes this evidence rather than an impressive-looking dump. Those 21 files
 ([`judge2.JUDGE_FILES`](tools/cow/judge2.py)) are hashed into the judge id, so nobody edits the definition of
-"equal" to make a row pass — change one and all ~21,000 verdicts are orphaned until they are re-proved.
-Judge `1650084a7206` has been unchanged across this whole stretch of work.
+"equal" to make a row pass — change one and all ~21,000 verdicts are orphaned until re-proved. Judge
+`1650084a7206` has not moved across this whole stretch of work.
 
 ```bash
 python tools/cow/conveyor.py status      # the board, right now
 python tools/cow/conveyor.py check       # the daily integrity stations
-python tools/cow/ghidra/lift_proof.py --entries 10309370 --judge 2 --rerun --out cow/lift_proof_all.json
 ```
 
-## What "done" means
+## What "done" looks like
 
-Every byte of FFXiMain's code proven equal to the original, and every function carrying a name a person chose
-on purpose. We are at 99.89% proven and 91.01% rewritten as clean C. The last 0.11% is not a grind — it waits
-on decisions about the judge itself, which are written up and priced on
+Every byte of FFXiMain proven equal to the original, and every function carrying a name a person chose on
+purpose. Today: **99.89% proven, 91.01% clean C, 14,428 of 21,051 named.** The last 0.11% isn't a grind — it
+waits on named decisions about the judge itself, written up and priced on
 [the ask sheet](docs/cow/onepass/ASK_SHEET.md) rather than quietly worked around.
 
 ## License
