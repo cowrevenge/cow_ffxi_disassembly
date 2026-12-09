@@ -27879,3 +27879,67 @@ and each one alone moves a specific proven host (named in the ledger). They are 
 folding will not release without re-dividing a gold row, and folding lives in `recomp/recomp.py` /
 `recomp/x86c.py` - both hashed. That is an ask, not a grind, and they sit in the guess tier with that reason
 recorded rather than being quietly declared data.
+## 414. The two hand units, and three defects in the tool that makes my commits
+
+### The last two unproven hand units
+
+Both surfaced when the duplicate adapters came out (413 had hidden them: a machine copy was carrying the
+verdict for a file that was not the product). Each got one attempt against the harness's first mismatch.
+
+**0x102d9502 `cow_plane_from_three_points` - FIXED, human file still ships.** First mismatch: a store
+inside the plane object (arg0), side A left `0x00000000` at `[plane+0]`, side B left `0xbf7fffc3` (~-1.0f),
+with registers, esp and the store *count* agreeing. Four states of 2002. Diffing against the judge-proven
+lift located the cause exactly, and it was not the operands - same three terms, same operand shapes (the two
+stored edge factors float-rounded, the four unstored differences not), same store addresses (`ebp-0x18/-0x14/-
+-0x10` *is* the lift's `sp0-0x1c/-0x18/-0x14`), same df-sensitive copy. What was missing was the **control
+word**: every subtraction, product and sum in this entry is an x87 op, so each is rounded by `g->fcw`'s RC
+field, and the harness *fuzzes* fcw. Plain C doubles can only round nearest-even, so any state asking for
+down/up/truncate disagreed in the last bit and the error propagated into the stored normal. Fix: route every
+op through `fr(g, ...)` (the public inline in `runtime/guest.h` the lift uses), use `cow_faddp` for the two
+`faddp`, keep the `volatile` that stops the host contracting a multiply-add pair - one FMA rounds once where
+the guest rounds twice. Gold, blocks 70/70, clean 590, identical across three runs.
+
+**0x1015ee40 `cow_ui_open_main_menu` - attempt failed, the gold lift ships.** First mismatch: side B faults
+`0xC0000005` where side A does not, esp 8 bytes low, state 111 of 2006, with all 28 blocks reached. The
+bridge was the only mechanism differing from the accepted text, so the attempt replaced `guest_thiscall_at`
+(pins eax to a re-read global, zeroes edx) with the lift's `cow_thiscall(g, ...)`. Verdict came back
+**byte-identical** - same 10 mismatches, same first state, same clean=281 - retiring three hypotheses at
+once (pinned eax, zeroed edx, planted return address). Two more were killed by reading instead of burning a
+judge run: `COW_IMG`/relocation is moot because the harness maps at the preferred base
+(`tests/difftest.c:351 rt_set_image(0x10000000u)`, `RD == 0`), and side B is not on a different `Guest` from
+the bridge's thread-local one (`cowdiff.c: Guest* gg = &gt_self()->g; run_side(g_side_b, gg, &ob);`).
+Per the agreed rule the lift ships (`src/lifted/cow_1015ee40.c`, symbol renamed to the identifier
+`cow/names.csv` registers, adapter left address-named) and the human file was **not deleted**: it moved to
+`cow/wip/1015ee40/` with `NOTE.md` carrying its verdict and the dead hypotheses. What finishing it needs is
+per-site value logging inside `cowdiff.c` - a hashed judge file, an ask rather than an edit.
+
+Board back to **gold 21060 / 3,145,200 B / 99.647%**, each row now bound to the file that ships. Judge
+1650084a7206 throughout; no judge file touched. `build_check` host, difftest and boot64 all PASS;
+`cow_adapter_dupes` 0 with no allow list; `table_proof` 943/943; checknames unchanged at 26 pre-existing
+defects, none new; friendly 21,505/21,505.
+
+### Three defects in `loopy._stage_commit_push`, all found by using it
+
+1. **It could not stage a deletion.** `paths = [p for p in stage_only if os.path.exists(...)]` filters out
+   exactly what a deletion looks like, so a machinery commit reported `staged: 5` and shipped 4, silently
+   leaving the deleted file in HEAD. Only the `stage_only` branch (what `commit.py` uses) had it; the
+   directory branch is immune because `git add -A <dir>` picks up deletions itself. Fixed: a named path
+   survives if it exists *or* `git ls-files` still tracks it, and the two kinds are staged with the command
+   that accepts them (`git add -A` / `git rm`). `829013fa7`.
+2. **`git add` failures were swallowed.** Honouring the exit code (correct) exposed that `git add -A -- a b c`
+   stages a and c and *still* exits 1 when b is ignored - and the loop's own list has always named
+   `loop.log`, which `.gitignore:62` ignores and git never tracked. So every unit commit through that branch
+   had been ending on a failure nobody read. Fixed: ask `git check-ignore --stdin` and drop those paths,
+   tracked paths exempt, every other failure still fatal. `3ddc5cf6f`.
+3. **It staged a list and committed the index.** `git commit -q -m msg` takes whatever the index holds, and
+   the index is shared: `git mv` and `git checkout <commit> -- path` both stage. My machinery commit that
+   named one tool file therefore shipped 16, unit work included - defeating the machinery/unit disjointness
+   that is `commit.py`'s whole design, and directly contradicting this function's own docstring ("Add exactly
+   these paths"). Fixed: commit with the same list, `git commit -q -m msg -- <paths>`. **This is the change in
+   `5a11af516`, whose subject was copied from the previous fix and describes 3ddc5cf6f instead - the message
+   is wrong, the content is right, and the two are checkable above.** Verified with a known-answer test rather
+   than by eye: a foreign `cow/` file was staged into the index first, and the machinery commit that followed
+   carried only `tools/cow/loopy/loopy.py` and reported the foreign file as left unstaged.
+
+Lesson kept: a commit tool must be tested by trying to make it lie. Three of its three defects were
+silent - they produced a plausible `COMMIT OK` and a wrong HEAD.
