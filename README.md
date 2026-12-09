@@ -16,13 +16,13 @@ figures are never hand-typed and never stale. Every best-guess row, with the ver
 returned, is in [`cow/conveyor/guess_rows.json`](cow/conveyor/guess_rows.json).
 
 <!-- COW-STATUS:BEGIN -->
-## 99.89% of FFXiMain is proven C, plus 0.11% closed by best guess = 100.00%
+## 99.66% of FFXiMain is proven C, plus 0.34% closed by best guess = 100.00%
 
-**3,137,662 of 3,141,195 code bytes** (21,020 of 21,051 functions) are C that the judge has shown to be equal to the original. Today: **+0.41%**, goal +1.00% a day (not yet). The bytes the judge has not proven are the best-guess share below.
+**3,145,042 of 3,155,869 code bytes** (21,058 of 21,118 functions) are C that the judge has shown to be equal to the original. Today: **+0.18%**, goal +1.00% a day (not yet). The bytes the judge has not proven are the best-guess share below.
 
-The last **0.11%** (31 functions, 3,533 bytes) is **not** proven by the judge. It is our best reading of code whose proof is blocked on changes to the hashed judge files (the x87 status-word and CPUID models, the CRT world inside a state) or, in two cases, on code that is not a function at all. It is listed row by row in `cow/conveyor/guess_rows.json` and is never counted as proven C.
+The last **0.34%** (60 functions, 10,827 bytes) is **not** proven by the judge. It is our best reading of code whose proof is blocked on changes to the hashed judge files (the x87 status-word and CPUID models, the CRT world inside a state) or, in two cases, on code that is not a function at all. It is listed row by row in `cow/conveyor/guess_rows.json` and is never counted as proven C.
 
-**Line: NOT running (no heartbeat for 32 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 13:58 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
+**Line: NOT running (no heartbeat for 60 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 14:26 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/cow/progress-dark.svg">
@@ -31,30 +31,30 @@ The last **0.11%** (31 functions, 3,533 bytes) is **not** proven by the judge. I
 
 | | functions | code bytes | share of the code |
 | :-- | --: | --: | --: |
-| **Proven C**: the judge found it equal to the original | 21,020 | 3,137,662 | **99.89%** |
-| &nbsp;&nbsp;&nbsp;of which rewritten as clean C by the model | 12,996 | 2,858,940 | 91.01% |
+| **Proven C**: the judge found it equal to the original | 21,058 | 3,145,042 | **99.66%** |
+| &nbsp;&nbsp;&nbsp;of which rewritten as clean C by the model | 13,034 | 2,866,320 | 90.83% |
 | Hand-written units and table rows, proven earlier | 0 | 0 | 0.00% |
 | Written, not proven: the judge found a difference or could not finish | 0 | 0 | 0.00% |
 | Written, waiting for the judge | 0 | 0 | 0.00% |
-| Closed by best guess: we believe it, the judge has NOT proven it | 31 | 3,533 | 0.11% |
+| Closed by best guess: we believe it, the judge has NOT proven it | 60 | 10,827 | 0.34% |
 | Not written yet | 0 | 0 | 0.00% |
-| All of FFXiMain | 21,051 | 3,141,195 | 100% |
+| All of FFXiMain | 21,118 | 3,155,869 | 100% |
 
 | day | proven C | change | goal +1.00% |
 | :-- | --: | --: | :-- |
-| 2026-12-09 | 99.89% | +99.89% | met |
+| 2026-12-09 | 99.66% | +99.66% | met |
 
 <details>
 <summary>What these numbers mean, and the other counters</summary>
 
 - **Proven C** is C whose behaviour the judge compared with the original machine code on generated inputs: at least 100 clean runs and every instruction of the original reached. Most of it is machine translation: correct, not yet pleasant to read. [Scoreboard](docs/cow/SCOREBOARD.md), [how it works](docs/cow/SYSTEM2.md).
-- **Readable, named C written by hand: 32 of 19,191 functions (0.2%)**, each with a `cowdiff` PASS and `gate.ps1`'s 11 named checks. This is the stricter count: source that reads like intent.
+- **Readable, named C written by hand: 32 of 19,258 functions (0.2%)**, each with a `cowdiff` PASS and `gate.ps1`'s 11 named checks. This is the stricter count: source that reads like intent.
 - Last hand conversions: `0x103165a8` cow_seh_unwind_to_frame; `0x103162e8` cow_seh_unwind_and_clear_record; `0x102e7f5a` cow_orient_from_axes; `0x102da2b2` cow_reflection_matrix_from_plane; `0x102da1d8` cow_matrix_from_plane_and_vector
 - **trivial (tabled): 943 row(s)** in `src/tables/` - entries whose whole body is one or two instructions (a bare `ret`, a getter, a constant). One shared runner, one row each, 943 proven by cowdiff in `cow/table_proof.json`. Not counted as converted, the way thunks are not.
-- **trivial (awaiting a row): 927** more entries the meta calls <=8 bytes, still `todo`: same kind of shape, not yet classified by `tools/cow/mktable.py`. Kept out of the 19,191 so the denominator is only functions with logic; listed here so they stay visible.
-- Our own C: 5,305,130 lines in 21,489 files under `src/` and `layout/`; machine lift: 21,464 units written, 21,428 proven.
+- **trivial (awaiting a row): 927** more entries the meta calls <=8 bytes, still `todo`: same kind of shape, not yet classified by `tools/cow/mktable.py`. Kept out of the 19,258 so the denominator is only functions with logic; listed here so they stay visible.
+- Our own C: 5,318,898 lines in 21,532 files under `src/` and `layout/`; machine lift: 21,507 units written, 21,466 proven.
 - Names: 635 confirmed, 256 guess, 19 placeholder.
-- This block: commit `1769b24a9`, holes: attempt tracking, so one attempt per hole is enforced and the loop terminates
+- This block: commit `c31ffa55c`, hole_code: the code lane claims 67 functions from unclaimed bytes, 38 gold
 - [STATUS](docs/cow/STATUS.md) · [MAP](docs/cow/map.svg) · [NAMES_TODO](docs/cow/NAMES_TODO.md) · [LOOP](docs/cow/LOOP.md) · [STYLE](docs/cow/STYLE.md) · [MACHINERY](docs/cow/MACHINERY.md) · [SETUP](docs/cow/SETUP_REPORT.md)
 
 </details>
