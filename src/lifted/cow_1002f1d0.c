@@ -1,0 +1,7861 @@
+/* f_0x1002f1d0 - RISE UNIT. COW_OWNER: conveyor   station: rise
+
+   Lifted from the instructions by tools/cow/rise/rise.py and kept ONLY because the judge proved it.
+   Names are the machine's (registers, stack offsets); naming and structs come later.
+*/
+#include "cow.h"
+#include "cow_call.h"
+#include "cow_rise.h"
+
+/* COW_CONTRACT ret=void stack_args=0 */
+void cow_fn_1002f1d0(Guest* g)
+{
+    double d100;
+    double d101;
+    double d102;
+    double d103;
+    double d104;
+    double d105;
+    double d106;
+    double d107;
+    double d108;
+    double d135;
+    double d136;
+    double d137;
+    double d138;
+    double d139;
+    double d140;
+    double d141;
+    double d142;
+    double d143;
+    double d144;
+    double d145;
+    double d146;
+    double d147;
+    double d148;
+    double d149;
+    double d150;
+    double d151;
+    double d152;
+    double d153;
+    double d154;
+    double d155;
+    double d156;
+    double d157;
+    double d158;
+    double d159;
+    double d160;
+    double d161;
+    double d162;
+    double d163;
+    double d164;
+    double d165;
+    double d166;
+    double d167;
+    double d168;
+    double d169;
+    double d170;
+    double d171;
+    double d174;
+    double d175;
+    double d176;
+    double d177;
+    double d178;
+    double d179;
+    double d180;
+    double d181;
+    double d182;
+    double d183;
+    double d184;
+    double d185;
+    double d186;
+    double d187;
+    double d188;
+    double d189;
+    double d190;
+    double d191;
+    double d192;
+    double d193;
+    double d194;
+    double d195;
+    double d196;
+    double d45;
+    double d46;
+    double d47;
+    double d48;
+    double d49;
+    double d50;
+    double d51;
+    double d52;
+    double d53;
+    double d54;
+    double d55;
+    double d56;
+    double d57;
+    double d58;
+    double d59;
+    double d60;
+    double d61;
+    double d62;
+    double d63;
+    double d64;
+    double d65;
+    double d66;
+    double d67;
+    double d68;
+    double d69;
+    double d70;
+    double d71;
+    double d72;
+    double d73;
+    double d74;
+    double d75;
+    double d76;
+    double d77;
+    double d78;
+    double d79;
+    double d80;
+    double d81;
+    double d84;
+    double d85;
+    double d86;
+    double d87;
+    double d88;
+    double d89;
+    double d90;
+    double d91;
+    double d92;
+    double d93;
+    double d94;
+    double d95;
+    double d96;
+    double d97;
+    double d98;
+    double d99;
+    uint32_t eax;
+    uint32_t ebp;
+    uint32_t ebx;
+    uint32_t ecx;
+    uint32_t edi;
+    uint32_t edx;
+    uint32_t esi;
+    uint32_t loc_10;
+    uint32_t loc_14;
+    uint32_t loc_18;
+    uint32_t loc_1c;
+    uint32_t loc_20;
+    uint32_t loc_24;
+    uint32_t loc_28;
+    uint32_t loc_2c;
+    uint32_t loc_30;
+    uint32_t loc_34;
+    uint32_t loc_38;
+    uint32_t loc_3c;
+    uint32_t loc_4;
+    uint32_t loc_40;
+    uint32_t loc_44;
+    uint32_t loc_48;
+    uint32_t loc_4c;
+    uint32_t loc_50;
+    uint32_t loc_54;
+    uint32_t loc_58;
+    uint32_t loc_5c;
+    uint32_t loc_64;
+    uint32_t loc_68;
+    uint32_t loc_6c;
+    uint32_t loc_70;
+    uint32_t loc_8;
+    uint32_t loc_c;
+    uint32_t t1;
+    uint32_t t10;
+    uint32_t t109;
+    uint32_t t11;
+    uint32_t t110;
+    uint32_t t111;
+    uint32_t t112;
+    uint32_t t113;
+    uint32_t t114;
+    uint32_t t115;
+    uint32_t t116;
+    uint32_t t117;
+    uint32_t t118;
+    uint32_t t119;
+    uint32_t t12;
+    uint32_t t120;
+    uint32_t t121;
+    uint32_t t122;
+    uint32_t t123;
+    uint32_t t124;
+    uint32_t t125;
+    uint32_t t126;
+    uint32_t t127;
+    uint32_t t128;
+    uint32_t t129;
+    uint32_t t13;
+    uint32_t t130;
+    uint32_t t131;
+    uint32_t t132;
+    uint32_t t133;
+    uint32_t t134;
+    uint32_t t14;
+    uint32_t t15;
+    uint32_t t16;
+    uint32_t t17;
+    uint32_t t172;
+    uint32_t t173;
+    uint32_t t18;
+    uint32_t t19;
+    uint32_t t197;
+    uint32_t t198;
+    uint32_t t199;
+    uint32_t t2;
+    uint32_t t20;
+    uint32_t t200;
+    uint32_t t201;
+    uint32_t t202;
+    uint32_t t203;
+    uint32_t t204;
+    uint32_t t205;
+    uint32_t t206;
+    uint32_t t207;
+    uint32_t t208;
+    uint32_t t209;
+    uint32_t t21;
+    uint32_t t210;
+    uint32_t t211;
+    uint32_t t212;
+    uint32_t t213;
+    uint32_t t214;
+    uint32_t t215;
+    uint32_t t216;
+    uint32_t t217;
+    uint32_t t218;
+    uint32_t t219;
+    uint32_t t22;
+    uint32_t t220;
+    uint32_t t221;
+    uint32_t t222;
+    uint32_t t223;
+    uint32_t t224;
+    uint32_t t225;
+    uint32_t t226;
+    uint32_t t227;
+    uint32_t t228;
+    uint32_t t229;
+    uint32_t t23;
+    uint32_t t230;
+    uint32_t t231;
+    uint32_t t232;
+    uint32_t t233;
+    uint32_t t234;
+    uint32_t t235;
+    uint32_t t236;
+    uint32_t t237;
+    uint32_t t238;
+    uint32_t t239;
+    uint32_t t24;
+    uint32_t t240;
+    uint32_t t241;
+    uint32_t t242;
+    uint32_t t243;
+    uint32_t t244;
+    uint32_t t245;
+    uint32_t t246;
+    uint32_t t247;
+    uint32_t t248;
+    uint32_t t249;
+    uint32_t t25;
+    uint32_t t250;
+    uint32_t t251;
+    uint32_t t252;
+    uint32_t t253;
+    uint32_t t254;
+    uint32_t t255;
+    uint32_t t256;
+    uint32_t t257;
+    uint32_t t258;
+    uint32_t t259;
+    uint32_t t26;
+    uint32_t t260;
+    uint32_t t261;
+    uint32_t t262;
+    uint32_t t263;
+    uint32_t t264;
+    uint32_t t265;
+    uint32_t t266;
+    uint32_t t267;
+    uint32_t t268;
+    uint32_t t269;
+    uint32_t t27;
+    uint32_t t270;
+    uint32_t t271;
+    uint32_t t272;
+    uint32_t t273;
+    uint32_t t274;
+    uint32_t t275;
+    uint32_t t276;
+    uint32_t t277;
+    uint32_t t278;
+    uint32_t t279;
+    uint32_t t28;
+    uint32_t t280;
+    uint32_t t281;
+    uint32_t t282;
+    uint32_t t283;
+    uint32_t t284;
+    uint32_t t285;
+    uint32_t t286;
+    uint32_t t287;
+    uint32_t t288;
+    uint32_t t289;
+    uint32_t t29;
+    uint32_t t290;
+    uint32_t t291;
+    uint32_t t292;
+    uint32_t t293;
+    uint32_t t294;
+    uint32_t t295;
+    uint32_t t296;
+    uint32_t t297;
+    uint32_t t298;
+    uint32_t t299;
+    uint32_t t3;
+    uint32_t t30;
+    uint32_t t31;
+    uint32_t t32;
+    uint32_t t33;
+    uint32_t t34;
+    uint32_t t35;
+    uint32_t t36;
+    uint32_t t37;
+    uint32_t t38;
+    uint32_t t39;
+    uint32_t t4;
+    uint32_t t40;
+    uint32_t t41;
+    uint32_t t42;
+    uint32_t t43;
+    uint32_t t44;
+    uint32_t t5;
+    uint32_t t6;
+    uint32_t t7;
+    uint32_t t8;
+    uint32_t t82;
+    uint32_t t83;
+    uint32_t t9;
+    uint32_t sp0 = COW_ENTRY_SP0(g);
+    uint32_t self = g->ecx;
+    uint32_t in_edx = g->edx;
+    uint32_t in_ebx = g->ebx;
+    uint32_t in_esi = g->esi;
+    uint32_t in_edi = g->edi;
+    uint32_t in_ebp = g->ebp;
+    cow_frame(g, sp0, 124u);
+#ifdef COW_BLOCK_ENTRY
+    switch (cow_entry_at)
+    {
+    case 0x1002f1dcu: eax = g->eax; ecx = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; self = g->esi; in_edi = g->edi; in_esi = rd32(sp0 - 4u); g->esi = rd32(sp0 - 4u); goto E_1002f1dc;
+    case 0x1002f1e5u: eax = g->eax; ecx = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; self = g->esi; in_edi = g->edi; goto E_1002f1e5;
+    case 0x1002f1edu: eax = g->eax; ecx = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; self = g->esi; in_edi = g->edi; in_esi = rd32(sp0 - 4u); g->esi = rd32(sp0 - 4u); goto E_1002f1ed;
+    case 0x1002f200u: eax = g->eax; self = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; esi = g->esi; in_edi = g->edi; goto E_1002f200;
+    case 0x1002f241u: self = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; in_edi = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); in_ebp = rd32(sp0 - 0x68u); in_ebx = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); g->ebp = rd32(sp0 - 0x68u); g->ebx = rd32(sp0 - 0x64u); g->edi = rd32(sp0 - 0x70u); goto E_1002f241;
+    case 0x1002f293u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; in_ebp = g->ebp; esi = g->esi; edi = g->edi; in_edi = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); in_ebx = rd32(sp0 - 0x64u); self = rd32(sp0 - 0x5cu); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); g->ebx = rd32(sp0 - 0x64u); g->edi = rd32(sp0 - 0x70u); goto E_1002f293;
+    case 0x1002f2d8u: ecx = g->ecx; edx = g->edx; ebx = g->ebx; edi = g->edi; in_edi = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); in_ebp = rd32(sp0 - 0x68u); in_ebx = rd32(sp0 - 0x64u); self = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); g->ebp = rd32(sp0 - 0x68u); g->ebx = rd32(sp0 - 0x64u); g->edi = rd32(sp0 - 0x70u); goto E_1002f2d8;
+    case 0x1002f2e6u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); goto E_1002f2e6;
+    case 0x1002f2eau: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); goto E_1002f2ea;
+    case 0x1002f313u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f313;
+    case 0x1002f331u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f331;
+    case 0x1002f33du: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f33d;
+    case 0x1002f343u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f343;
+    case 0x1002f34bu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f34b;
+    case 0x1002f360u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f360;
+    case 0x1002f36au: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f36a;
+    case 0x1002f3c2u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); goto E_1002f3c2;
+    case 0x1002f40cu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); goto E_1002f40c;
+    case 0x1002f442u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); goto E_1002f442;
+    case 0x1002f446u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); goto E_1002f446;
+    case 0x1002f459u: ecx = g->ecx; edx = g->edx; ebx = g->ebx; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_38 = rd32(sp0 - 0x38u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); goto E_1002f459;
+    case 0x1002f467u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f467;
+    case 0x1002f47fu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f47f;
+    case 0x1002f4cfu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f4cf;
+    case 0x1002f4efu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f4ef;
+    case 0x1002f4fcu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f4fc;
+    case 0x1002f508u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f508;
+    case 0x1002f52du: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f52d;
+    case 0x1002f541u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f541;
+    case 0x1002f752u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f752;
+    case 0x1002f970u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f970;
+    case 0x1002f974u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f974;
+    case 0x1002f991u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f991;
+    case 0x1002f9a8u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f9a8;
+    case 0x1002f9cfu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f9cf;
+    case 0x1002f9fcu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002f9fc;
+    case 0x1002fa1cu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fa1c;
+    case 0x1002fa28u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fa28;
+    case 0x1002fa32u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fa32;
+    case 0x1002fa3au: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fa3a;
+    case 0x1002fa4fu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fa4f;
+    case 0x1002fa59u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fa59;
+    case 0x1002facau: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); goto E_1002faca;
+    case 0x1002fb1du: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fb1d;
+    case 0x1002fb3du: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fb3d;
+    case 0x1002fb7au: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fb7a;
+    case 0x1002fb97u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fb97;
+    case 0x1002fba7u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fba7;
+    case 0x1002fbafu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fbaf;
+    case 0x1002fbdbu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fbdb;
+    case 0x1002fbf3u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fbf3;
+    case 0x1002fe40u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1002fe40;
+    case 0x10030062u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_10030062;
+    case 0x10030066u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_10030066;
+    case 0x1003007eu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_70 = rd32(sp0 - 0x70u); loc_6c = rd32(sp0 - 0x6cu); loc_68 = rd32(sp0 - 0x68u); loc_64 = rd32(sp0 - 0x64u); loc_5c = rd32(sp0 - 0x5cu); loc_58 = rd32(sp0 - 0x58u); loc_54 = rd32(sp0 - 0x54u); loc_50 = rd32(sp0 - 0x50u); loc_4c = rd32(sp0 - 0x4cu); loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); goto E_1003007e;
+    case 0x100300b0u: eax = g->eax; self = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; in_esi = g->esi; in_edi = g->edi; loc_4 = rd32(sp0 - 4u); goto E_100300b0;
+    case 0x100300b6u: eax = g->eax; self = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; in_esi = g->esi; in_edi = g->edi; loc_4 = rd32(sp0 - 4u); goto E_100300b6;
+    case 0x100300bbu: eax = g->eax; self = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; in_esi = g->esi; in_edi = g->edi; loc_4 = rd32(sp0 - 4u); goto E_100300bb;
+    case 0x100300c0u: eax = g->eax; self = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; in_esi = g->esi; in_edi = g->edi; loc_4 = rd32(sp0 - 4u); goto E_100300c0;
+    case 0x10030114u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; edi = g->edi; in_edi = rd32(sp0 - 0x2cu); in_esi = rd32(sp0 - 0x28u); in_ebp = rd32(sp0 - 0x24u); in_ebx = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); g->ebp = rd32(sp0 - 0x24u); g->ebx = rd32(sp0 - 0x20u); g->edi = rd32(sp0 - 0x2cu); g->esi = rd32(sp0 - 0x28u); goto E_10030114;
+    case 0x10030124u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; in_edi = rd32(sp0 - 0x2cu); in_esi = rd32(sp0 - 0x28u); in_ebp = rd32(sp0 - 0x24u); in_ebx = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); g->ebp = rd32(sp0 - 0x24u); g->ebx = rd32(sp0 - 0x20u); g->edi = rd32(sp0 - 0x2cu); g->esi = rd32(sp0 - 0x28u); goto E_10030124;
+    case 0x10030138u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; in_edi = rd32(sp0 - 0x2cu); in_esi = rd32(sp0 - 0x28u); in_ebp = rd32(sp0 - 0x24u); in_ebx = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); g->ebp = rd32(sp0 - 0x24u); g->ebx = rd32(sp0 - 0x20u); g->edi = rd32(sp0 - 0x2cu); g->esi = rd32(sp0 - 0x28u); goto E_10030138;
+    case 0x10030143u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; in_edi = rd32(sp0 - 0x2cu); in_esi = rd32(sp0 - 0x28u); in_ebp = rd32(sp0 - 0x24u); in_ebx = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); g->ebp = rd32(sp0 - 0x24u); g->ebx = rd32(sp0 - 0x20u); g->edi = rd32(sp0 - 0x2cu); g->esi = rd32(sp0 - 0x28u); goto E_10030143;
+    case 0x10030185u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_18 = rd32(sp0 - 0x18u); goto E_10030185;
+    case 0x10030189u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030189;
+    case 0x100301bbu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100301bb;
+    case 0x100301cdu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100301cd;
+    case 0x100301d7u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100301d7;
+    case 0x100301f8u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100301f8;
+    case 0x10030205u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030205;
+    case 0x1003024cu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_18 = rd32(sp0 - 0x18u); goto E_1003024c;
+    case 0x10030256u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030256;
+    case 0x10030290u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030290;
+    case 0x1003029cu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_18 = rd32(sp0 - 0x18u); loc_10 = rd32(sp0 - 0x10u); goto E_1003029c;
+    case 0x100302a6u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100302a6;
+    case 0x100302bdu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100302bd;
+    case 0x100302d1u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100302d1;
+    case 0x100302dcu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100302dc;
+    case 0x10030307u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030307;
+    case 0x10030316u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030316;
+    case 0x10030336u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030336;
+    case 0x10030340u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030340;
+    case 0x10030378u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; self = g->ebp; esi = g->esi; edi = g->edi; goto E_10030378;
+    case 0x1003039bu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_1003039b;
+    case 0x100303b0u: eax = g->eax; self = g->ecx; edx = g->edx; in_ebx = g->ebx; in_ebp = g->ebp; in_esi = g->esi; in_edi = g->edi; loc_4 = rd32(sp0 - 4u); goto E_100303b0;
+    case 0x1003041cu: eax = g->eax; ecx = g->ecx; edx = g->edx; self = g->ebp; esi = g->esi; edi = g->edi; in_edi = rd32(sp0 - 0x48u); in_esi = rd32(sp0 - 0x44u); in_ebp = rd32(sp0 - 0x40u); in_ebx = rd32(sp0 - 0x3cu); loc_28 = rd32(sp0 - 0x28u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); g->ebp = rd32(sp0 - 0x40u); g->ebx = rd32(sp0 - 0x3cu); g->edi = rd32(sp0 - 0x48u); g->esi = rd32(sp0 - 0x44u); goto E_1003041c;
+    case 0x10030438u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_18 = rd32(sp0 - 0x18u); goto E_10030438;
+    case 0x1003043cu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_1003043c;
+    case 0x1003045du: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_1003045d;
+    case 0x10030475u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030475;
+    case 0x1003047au: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_1003047a;
+    case 0x10030482u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030482;
+    case 0x1003049eu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_1003049e;
+    case 0x100304a6u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100304a6;
+    case 0x10030518u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030518;
+    case 0x10030562u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030562;
+    case 0x10030580u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030580;
+    case 0x10030597u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030597;
+    case 0x100305d8u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100305d8;
+    case 0x100305fau: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100305fa;
+    case 0x10030606u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030606;
+    case 0x10030632u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030632;
+    case 0x10030649u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030649;
+    case 0x100306e0u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); goto E_100306e0;
+    case 0x100306e6u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100306e6;
+    case 0x10030734u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030734;
+    case 0x10030750u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); goto E_10030750;
+    case 0x10030756u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030756;
+    case 0x10030771u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030771;
+    case 0x10030792u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030792;
+    case 0x100307aau: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100307aa;
+    case 0x100307afu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100307af;
+    case 0x100307bbu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100307bb;
+    case 0x100307d6u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100307d6;
+    case 0x100307dfu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100307df;
+    case 0x10030839u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030839;
+    case 0x10030852u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030852;
+    case 0x10030888u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030888;
+    case 0x100308aau: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100308aa;
+    case 0x100308b9u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100308b9;
+    case 0x100308ebu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_100308eb;
+    case 0x10030905u: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_38 = rd32(sp0 - 0x38u); loc_34 = rd32(sp0 - 0x34u); loc_30 = rd32(sp0 - 0x30u); loc_2c = rd32(sp0 - 0x2cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_10030905;
+    case 0x1003097fu: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; goto E_1003097f;
+    case 0x1003099au: eax = g->eax; ecx = g->ecx; edx = g->edx; ebx = g->ebx; ebp = g->ebp; esi = g->esi; edi = g->edi; loc_48 = rd32(sp0 - 0x48u); loc_44 = rd32(sp0 - 0x44u); loc_40 = rd32(sp0 - 0x40u); loc_3c = rd32(sp0 - 0x3cu); loc_28 = rd32(sp0 - 0x28u); loc_24 = rd32(sp0 - 0x24u); loc_20 = rd32(sp0 - 0x20u); loc_1c = rd32(sp0 - 0x1cu); loc_18 = rd32(sp0 - 0x18u); loc_14 = rd32(sp0 - 0x14u); loc_10 = rd32(sp0 - 0x10u); loc_c = rd32(sp0 - 0xcu); loc_8 = rd32(sp0 - 8u); loc_4 = rd32(sp0 - 4u); goto E_1003099a;
+    default: break;
+    }
+#endif
+
+    COW_AT(1002f1d0)
+    wr32(sp0 - 4u, in_esi);
+    g->ecx = self;
+    g->edx = in_edx;
+    g->esp = sp0 - 4u;
+    t1 = cow_stdcall(g, COW_IMG(0x1000d680u), 0);
+    t2 = g->ecx;
+    t3 = g->edx;
+    if ((uint8_t)t1 != 0u) goto L_1002f1ed;
+    eax = t1;
+    ecx = t2;
+    edx = t3;
+    COW_AT(1002f1dc)
+    g->eax = eax;
+    g->esp = sp0 - 4u;
+    t4 = cow_stdcall(g, COW_IMG(0x1000d6b0u), 0);
+    if ((uint8_t)t4 != 0u) goto L_1002f1ed;
+    COW_AT(1002f1e5)
+    esi = rd32(sp0 - 4u);
+    COW_AT(1002f200)
+    wr32(sp0 - 0x64u, in_ebx);
+    wr32(sp0 - 0x68u, in_ebp);
+    wr32(sp0 - 0x6cu, esi);
+    wr32(sp0 - 0x70u, in_edi);
+    wr32(sp0 - 0x5cu, self);
+    t5 = rd32(self + 0x5eu);
+    wr32(sp0 - 0x44u, t5);
+    t6 = rd32(self + 0x48u);
+    wr32(sp0 - 0x30u, t6);
+    t7 = t6 + rd16(rd32(self + 0x42u)) * 4u;
+    wr32(sp0 - 0x40u, t7);
+    t8 = rd32(t5 + 0x6eu);
+    wr32(sp0 - 0x2cu, t8);
+    if (rd32(COW_IMG(0x1045b774u)) == 0u)
+    {
+        ecx = t6;
+        edx = t5;
+        edi = t8 + rd16(rd32(self + 0x42u)) * 0x18u;
+        loc_6c = esi;
+        esi = rd32(COW_IMG(0x1045b774u));
+        loc_44 = t5;
+        loc_30 = t6;
+        loc_40 = t7;
+        loc_2c = t8;
+        goto L_1002f293;
+    }
+    edx = t5;
+    loc_6c = esi;
+    esi = rd32(COW_IMG(0x1045b774u));
+    COW_AT(1002f241)
+    wr32(sp0 - 0x10u, self);
+    wr32(sp0 - 0x14u, COW_IMG(0x1032a7dcu));
+    wr32(sp0 - 0xcu, 0u);
+    t9 = rd16(COW_IMG(0x1045b61au)) + rd32(edx + 0x60u) + (uint16_t)rd32(COW_IMG(0x1045b618u));
+    wr32(sp0 - 8u, t9);
+    wr32(sp0 - 0x74u, sp0 - 0x14u);
+    g->eax = rd32(esi);
+    g->edx = (uint16_t)rd32(COW_IMG(0x1045b618u));
+    t10 = rd32(esi);
+    t11 = rd32(COW_IMG(0x1045b618u));
+    g->esp = sp0 - 0x70u;
+    t12 = cow_thiscall(g, rd32(t10 + 0x1cu), esi, 1, sp0 - 0x14u);
+    t13 = g->edx;
+    cow_fastcall(g, COW_IMG(0x10030fb0u), rd32(COW_IMG(0x1045b774u)), t13, 0);
+    g->ebx = in_ebx;
+    g->esi = rd32(sp0 - 0x6cu);
+    g->edi = in_edi;
+    g->ebp = in_ebp;
+    return;
+L_1002f1ed: ;
+    COW_AT(1002f1ed)
+    COW_AT(100300b0)
+    if (rd8(self + 0x34u) & 1u) goto L_100300bb;
+    COW_AT(100300b6)
+    COW_AT(100300c0)
+    wr32(sp0 - 0x20u, in_ebx);
+    wr32(sp0 - 0x24u, in_ebp);
+    wr32(sp0 - 0x28u, in_esi);
+    wr32(sp0 - 0x2cu, in_edi);
+    t197 = rd32(self + 0x48u);
+    wr32(sp0 - 0xcu, t197);
+    t198 = rd32(self + 0x5eu);
+    wr32(sp0 - 0x14u, t198);
+    t199 = t197 + rd16(rd32(self + 0x42u)) * 4u;
+    wr32(sp0 - 0x10u, t199);
+    t200 = rd32(rd32(self + 0x5eu) + 0x6eu);
+    wr32(sp0 - 4u, t200);
+    t201 = t200 + rd16(rd32(self + 0x42u)) * 0x18u;
+    wr32(sp0 - 8u, t201);
+    t202 = rd32(t198 + 0x92u);
+    wr32(sp0 - 0x1cu, t202);
+    if ((uint16_t)rd32(COW_IMG(0x1045b618u)) == 0u)
+    {
+        ecx = rd32(COW_IMG(0x1045b618u));
+        edx = t198;
+        ebx = t199;
+        loc_4 = t200;
+        loc_20 = in_ebx;
+        loc_24 = in_ebp;
+        loc_28 = in_esi;
+        loc_2c = in_edi;
+        loc_c = t197;
+        loc_14 = t198;
+        loc_10 = t199;
+        loc_8 = t201;
+    }
+    else
+    {
+        eax = rd32(t198 + 0x8eu);
+        ebx = t199;
+        edi = t200;
+        loc_4 = t200;
+        loc_c = t197;
+        loc_14 = t198;
+        loc_10 = t199;
+        loc_8 = t201;
+        loc_1c = t202;
+    COW_AT(10030114)
+        wr32(sp0 - 0x18u, edi);
+        wr32(sp0 - 0x1cu, loc_1c - eax);
+        ecx = loc_1c - eax;
+        esi = 0u;
+        loc_1c = loc_1c - eax;
+        loc_18 = edi;
+        edi = eax;
+L_10030124: ;
+    COW_AT(10030124)
+        if ((int8_t)rd8(self + 0x32u) >= 0)
+        {
+            eax = rd16(esi * 4u + loc_c) & 0x7fu;
+        }
+        else
+        {
+            eax = rd16(esi * 4u + loc_c) & 0x7fu;
+    COW_AT(10030138)
+            t203 = rd16(eax * 2u + rd32(self + 0x3cu));
+            eax = t203;
+        }
+    COW_AT(10030143)
+        wr32(sp0 - 0x30u, edi + loc_1c);
+        wr32(sp0 - 0x34u, edi);
+        wr32(sp0 - 0x38u, loc_18);
+        t204 = eax * 0x40u + rd32(COW_IMG(0x10457550u));
+        wr32(sp0 - 0x3cu, t204);
+        g->cf = eax >> 0x1cu & 1u;
+        g->pf = PARITY((uint8_t)(eax << 4u));
+        g->af = (loc_1c ^ edi ^ edi + loc_1c) >> 4u & 1u;
+        g->zf = eax << 4u == 0u;
+        g->sf = (int32_t)(eax << 4u) < 0;
+        g->of = eax << 4u >> 0x1fu ^ (eax >> 0x1cu & 1u);
+        g->esp = sp0 - 0x2cu;
+        cow_cdecl(g, COW_IMG(0x100309b0u), 4, t204, loc_18, edi, edi + loc_1c);
+        t205 = rd32(sp0 - 0x18u) + 0x18u;
+        wr32(sp0 - 0x18u, t205);
+        if ((int32_t)(esi + 1u) < (int32_t)(uint16_t)rd32(COW_IMG(0x1045b618u)))
+        {
+            ecx = rd32(COW_IMG(0x1045b618u));
+            esi = esi + 1u;
+            edi = edi + 0xcu;
+            loc_4 = rd32(sp0 - 4u);
+            loc_c = rd32(sp0 - 0xcu);
+            loc_14 = rd32(sp0 - 0x14u);
+            loc_10 = rd32(sp0 - 0x10u);
+            loc_8 = rd32(sp0 - 8u);
+            loc_1c = rd32(sp0 - 0x1cu);
+            loc_18 = t205;
+            goto L_10030124;
+        }
+        ecx = rd32(COW_IMG(0x1045b618u));
+    COW_AT(10030185)
+        edx = rd32(sp0 - 0x14u);
+        loc_4 = rd32(sp0 - 4u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_8 = rd32(sp0 - 8u);
+    }
+    COW_AT(10030189)
+    t206 = (uint16_t)ecx * 0xcu + rd32(edx + 0x92u);
+    wr32(sp0 - 0x1cu, t206);
+    if (rd16(COW_IMG(0x1045b61au)) == 0u)
+    {
+        eax = ((uint16_t)ecx * 0xcu & 0xffff0000u) | rd16(COW_IMG(0x1045b61au));
+    }
+    else
+    {
+        edi = (uint16_t)ecx * 0xcu + rd32(edx + 0x8eu);
+        loc_1c = t206;
+    COW_AT(100301bb)
+        wr32(sp0 - 0x18u, loc_8);
+        wr32(sp0 - 0x1cu, loc_1c - edi);
+        eax = loc_1c - edi;
+        esi = 0u;
+        loc_1c = loc_1c - edi;
+        loc_18 = loc_8;
+L_100301cd: ;
+    COW_AT(100301cd)
+        if ((int8_t)rd8(self + 0x32u) >= 0)
+        {
+            eax = (eax & 0xffffff00u) | rd8(self + 0x32u);
+            ecx = rd32(self + 0x3cu);
+    COW_AT(100301f8)
+            eax = rd8(ebx + esi * 4u) & 0x7fu;
+            ecx = rd8(ebx + esi * 4u + 2u) & 0x7fu;
+        }
+        else
+        {
+            ecx = rd32(self + 0x3cu);
+    COW_AT(100301d7)
+            t207 = rd16(ecx + (rd8(ebx + esi * 4u + 2u) & 0x7fu) * 2u);
+            eax = rd16(ecx + (rd8(ebx + esi * 4u) & 0x7fu) * 2u);
+            ecx = t207;
+            ebx = loc_10;
+        }
+    COW_AT(10030205)
+        wr32(sp0 - 0x30u, edi + loc_1c);
+        wr32(sp0 - 0x34u, edi);
+        wr32(sp0 - 0x38u, loc_18);
+        t208 = ecx * 0x40u + rd32(COW_IMG(0x10457550u));
+        wr32(sp0 - 0x3cu, t208);
+        t209 = eax * 0x40u + rd32(COW_IMG(0x10457550u));
+        wr32(sp0 - 0x40u, t209);
+        g->cf = eax >> 0x1cu & 1u;
+        g->pf = PARITY((uint8_t)(eax << 4u));
+        g->af = (loc_1c ^ edi ^ edi + loc_1c) >> 4u & 1u;
+        g->zf = eax << 4u == 0u;
+        g->sf = (int32_t)(eax << 4u) < 0;
+        g->of = eax << 4u >> 0x1fu ^ (eax >> 0x1cu & 1u);
+        g->edx = t209;
+        g->esp = sp0 - 0x2cu;
+        cow_cdecl(g, COW_IMG(0x10030a40u), 5, t209, t208, loc_18, edi, edi + loc_1c);
+        t210 = g->edx;
+        t211 = rd32(sp0 - 0x18u) + 0x38u;
+        wr32(sp0 - 0x18u, t211);
+        if ((int32_t)(esi + 1u) < (int32_t)rd16(COW_IMG(0x1045b61au)))
+        {
+            eax = (t211 & 0xffff0000u) | rd16(COW_IMG(0x1045b61au));
+            edx = t210;
+            esi = esi + 1u;
+            edi = edi + 0xcu;
+            loc_4 = rd32(sp0 - 4u);
+            loc_20 = rd32(sp0 - 0x20u);
+            loc_24 = rd32(sp0 - 0x24u);
+            loc_28 = rd32(sp0 - 0x28u);
+            loc_2c = rd32(sp0 - 0x2cu);
+            loc_c = rd32(sp0 - 0xcu);
+            loc_14 = rd32(sp0 - 0x14u);
+            loc_10 = rd32(sp0 - 0x10u);
+            loc_8 = rd32(sp0 - 8u);
+            loc_1c = rd32(sp0 - 0x1cu);
+            loc_18 = t211;
+            goto L_100301cd;
+        }
+        eax = (t211 & 0xffff0000u) | rd16(COW_IMG(0x1045b61au));
+    COW_AT(1003024c)
+        ecx = rd32(COW_IMG(0x1045b618u));
+        edx = rd32(sp0 - 0x14u);
+        loc_4 = rd32(sp0 - 4u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_8 = rd32(sp0 - 8u);
+    }
+    COW_AT(10030256)
+    wr32(sp0 - 0x10u, 0u);
+    if ((int32_t)rd32(edx + 0x60u) > 0)
+    {
+        esi = (uint16_t)eax * 0xcu + (uint16_t)ecx * 0xcu + rd32(edx + 0x8eu);
+        edi = (uint16_t)eax * 0xcu + (uint16_t)ecx * 0xcu + rd32(edx + 0x92u);
+    COW_AT(10030290)
+        wr32(sp0 - 0x18u, esi);
+        wr32(sp0 - 0x1cu, edi - esi);
+        loc_10 = 0u;
+        loc_1c = edi - esi;
+        edi = edi - esi;
+        loc_18 = esi;
+L_100302a6: ;
+    COW_AT(100302a6)
+        if ((int32_t)rd16(loc_10 * 2u + rd32(edx + 0x5cu)) >= (int32_t)(uint16_t)ecx)
+        {
+            eax = rd16(loc_10 * 2u + rd32(edx + 0x5cu));
+            ecx = (uint16_t)ecx;
+            edx = rd32(edx + 0x5cu);
+    COW_AT(10030307)
+            if ((int8_t)rd8(self + 0x32u) >= 0)
+            {
+                t215 = eax;
+                eax = t215 - ecx;
+                ecx = (ecx & 0xffffff00u) | rd8(ebx + t215 * 4u - ecx * 4u);
+    COW_AT(10030336)
+                ecx = ecx & 0x7fu;
+                edx = rd8(eax * 4u + ebx + 2u) & 0x7fu;
+            }
+            else
+            {
+                esi = rd32(self + 0x3cu);
+                t216 = eax;
+                eax = t216 - ecx;
+                ecx = (ecx & 0xffffff00u) | rd8(ebx + t216 * 4u - ecx * 4u);
+    COW_AT(10030316)
+                t217 = rd16(esi + (ecx & 0x7fu) * 2u);
+                t218 = rd16(esi + (rd8(eax * 4u + ebx + 2u) & 0x7fu) * 2u);
+                ecx = t217;
+                edx = t218;
+                edi = loc_1c;
+            }
+    COW_AT(10030340)
+            wr32(sp0 - 0x30u, edi + loc_18);
+            wr32(sp0 - 0x34u, loc_18);
+            t219 = eax * 0x38u + loc_8;
+            wr32(sp0 - 0x38u, t219);
+            t220 = edx * 0x40u + rd32(COW_IMG(0x10457550u));
+            wr32(sp0 - 0x3cu, t220);
+            t221 = ecx * 0x40u + rd32(COW_IMG(0x10457550u));
+            wr32(sp0 - 0x40u, t221);
+            g->cf = ecx >> 0x1cu & 1u;
+            g->pf = PARITY((uint8_t)(ecx << 4u));
+            g->af = (eax * 8u ^ eax ^ eax * 8u - eax) >> 4u & 1u;
+            g->zf = ecx << 4u == 0u;
+            g->sf = (int32_t)(ecx << 4u) < 0;
+            g->of = ecx << 4u >> 0x1fu ^ (ecx >> 0x1cu & 1u);
+            g->esp = sp0 - 0x2cu;
+            cow_cdecl(g, COW_IMG(0x10030a40u), 5, t221, t220, t219, loc_18, edi + loc_18);
+            edi = rd32(sp0 - 0x1cu);
+        }
+        else
+        {
+            eax = rd16(loc_10 * 2u + rd32(edx + 0x5cu));
+    COW_AT(100302bd)
+            if ((int8_t)rd8(self + 0x32u) >= 0)
+            {
+                ecx = rd16(eax * 4u + loc_c) & 0x7fu;
+            }
+            else
+            {
+                ecx = rd16(eax * 4u + loc_c) & 0x7fu;
+    COW_AT(100302d1)
+                t212 = rd16(ecx * 2u + rd32(self + 0x3cu));
+                ecx = t212;
+            }
+    COW_AT(100302dc)
+            wr32(sp0 - 0x30u, edi + loc_18);
+            wr32(sp0 - 0x34u, loc_18);
+            t213 = eax * 0x18u + loc_4;
+            wr32(sp0 - 0x38u, t213);
+            t214 = ecx * 0x40u + rd32(COW_IMG(0x10457550u));
+            wr32(sp0 - 0x3cu, t214);
+            g->cf = ecx >> 0x1cu & 1u;
+            g->pf = PARITY((uint8_t)(ecx << 4u));
+            g->af = 0u;
+            g->zf = ecx << 4u == 0u;
+            g->sf = (int32_t)(ecx << 4u) < 0;
+            g->of = ecx << 4u >> 0x1fu ^ (ecx >> 0x1cu & 1u);
+            g->esp = sp0 - 0x2cu;
+            cow_cdecl(g, COW_IMG(0x100309b0u), 4, t214, t213, loc_18, edi + loc_18);
+        }
+    COW_AT(10030378)
+        t222 = rd32(sp0 - 0x10u) + 1u;
+        t223 = rd32(sp0 - 0x10u);
+        wr32(sp0 - 0x10u, t222);
+        t224 = rd32(sp0 - 0x18u) + 0xcu;
+        wr32(sp0 - 0x18u, t224);
+        if ((int32_t)(t223 + 1u) < (int32_t)rd32(rd32(sp0 - 0x14u) + 0x60u))
+        {
+            loc_10 = t222;
+            loc_18 = t224;
+            goto L_1003029c;
+        }
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_2c = rd32(sp0 - 0x2cu);
+    }
+    COW_AT(1003039b)
+    g->ebx = loc_20;
+    g->esi = loc_28;
+    g->edi = loc_2c;
+    g->ebp = loc_24;
+    return;
+L_1002f293: ;
+    COW_AT(1002f293)
+    t14 = rd32(edx + 0x8eu);
+    wr32(sp0 - 0x58u, t14);
+    t15 = rd32(edx + 0x92u);
+    wr32(sp0 - 0x54u, t15);
+    t16 = rd32(edx + 0x96u);
+    wr32(sp0 - 0x48u, t16);
+    t17 = rd32(loc_44 + 0x9au);
+    wr32(sp0 - 0x50u, t17);
+    wr32(sp0 - 0x3cu, 0u);
+    if (rd16(COW_IMG(0x1045b618u)) == 0u)
+    {
+        ebx = t16;
+        esi = 0xffffffffu;
+        loc_64 = in_ebx;
+        loc_68 = in_ebp;
+        loc_70 = in_edi;
+        loc_5c = self;
+        loc_58 = t14;
+        loc_54 = t15;
+        loc_48 = t16;
+        loc_50 = t17;
+    }
+    else
+    {
+        ebx = t16;
+        loc_58 = t14;
+        loc_54 = t15;
+        loc_50 = t17;
+    COW_AT(1002f2d8)
+        wr32(sp0 - 0x38u, 0u);
+        wr32(sp0 - 0x48u, loc_2c);
+        esi = 0xffffffffu;
+        loc_64 = in_ebx;
+        loc_68 = in_ebp;
+        loc_70 = in_edi;
+        loc_5c = self;
+        loc_48 = loc_2c;
+        loc_3c = 0u;
+        loc_38 = 0u;
+L_1002f2ea: ;
+    COW_AT(1002f2ea)
+        t18 = rd16(ecx + loc_3c * 4u);
+        wr32(sp0 - 0x28u, t18);
+        t19 = rd32(loc_5c + 0x3cu);
+        wr32(sp0 - 0x34u, t19);
+        t20 = rd16(loc_5c + 0x32u);
+        wr16(sp0 - 0x5eu, t20 & 0x80u);
+        if ((t20 & 0x80u) == 0u)
+        {
+            eax = t18;
+            edx = loc_5c;
+            loc_34 = t19;
+    COW_AT(1002f331)
+            t22 = (eax & 0x7fu) << 4u;
+            wr32(sp0 - 0x4cu, t22);
+            ecx = t22;
+            loc_4c = t22;
+        }
+        else
+        {
+            eax = t18;
+            loc_28 = t18;
+            loc_34 = t19;
+    COW_AT(1002f313)
+            t21 = (uint32_t)rd16(loc_34 + (eax & 0x7fu) * 2u) << 4u;
+            wr32(sp0 - 0x4cu, t21);
+            eax = loc_28;
+            ecx = t21;
+            edx = loc_5c;
+            loc_4c = t21;
+        }
+    COW_AT(1002f33d)
+        if (rd8(edx + 0x34u) & 1u)
+        {
+    COW_AT(1002f343)
+            if (rd16(sp0 - 0x5eu) == 0u)
+            {
+    COW_AT(1002f360)
+                t23 = eax >> 3u & 0x7f0u;
+                esi = t23;
+            }
+            else
+            {
+    COW_AT(1002f34b)
+                esi = (uint32_t)rd16(loc_34 + (eax >> 7u & 0x7fu) * 2u) << 4u;
+            }
+        }
+    COW_AT(1002f36a)
+        wr32(sp0 - 0x74u, loc_48);
+        wr32(sp0 - 0x78u, loc_58);
+        g->esp = sp0 - 0x70u;
+        cow_thiscall(g, COW_IMG(0x10028230u), ecx * 4u + rd32(COW_IMG(0x10457550u)), 2, loc_58, loc_48);
+        t24 = rd32(sp0 - 0x48u) + 0xcu;
+        wr32(sp0 - 0x74u, t24);
+        t25 = rd32(sp0 - 0x54u);
+        wr32(sp0 - 0x78u, t25);
+        cow_thiscall(g, COW_IMG(0x100282c0u), rd32(COW_IMG(0x10457550u)) + rd32(sp0 - 0x4cu) * 4u, 2, t25, t24);
+        t26 = rd32(sp0 - 0x58u) + 0xcu;
+        wr32(sp0 - 0x58u, t26);
+        t27 = rd32(sp0 - 0x54u) + 0xcu;
+        wr32(sp0 - 0x54u, t27);
+        if (!(rd8(rd32(sp0 - 0x5cu) + 0x34u) & 1u))
+        {
+            loc_58 = t26;
+            loc_54 = t27;
+            loc_50 = rd32(sp0 - 0x50u);
+        }
+        else
+        {
+            edx = rd32(sp0 - 0x5cu);
+            loc_58 = t26;
+            loc_54 = t27;
+    COW_AT(1002f3c2)
+            t28 = rd32(sp0 - 0x38u) + rd32(rd32(sp0 - 0x44u) + 0x76u);
+            wr32(sp0 - 0x74u, t28);
+            wr32(sp0 - 0x78u, ebx);
+            wr32(sp0 - 0x28u, t28);
+            g->esp = sp0 - 0x70u;
+            cow_thiscall(g, COW_IMG(0x10028230u), esi * 4u + rd32(COW_IMG(0x10457550u)), 2, ebx, t28);
+            t29 = rd32(sp0 - 0x28u) + 0xcu;
+            wr32(sp0 - 0x74u, t29);
+            t30 = rd32(sp0 - 0x50u);
+            wr32(sp0 - 0x78u, t30);
+            cow_thiscall(g, COW_IMG(0x100282c0u), esi * 4u + rd32(COW_IMG(0x10457550u)), 2, t30, t29);
+            t31 = rd32(sp0 - 0x50u) + 0xcu;
+            wr32(sp0 - 0x50u, t31);
+            ebx = ebx + 0xcu;
+            loc_58 = rd32(sp0 - 0x58u);
+            loc_54 = rd32(sp0 - 0x54u);
+            loc_50 = t31;
+        }
+    COW_AT(1002f40c)
+        t32 = rd32(sp0 - 0x38u) + 0x18u;
+        wr32(sp0 - 0x38u, t32);
+        t33 = rd32(sp0 - 0x48u) + 0x18u;
+        wr32(sp0 - 0x48u, t33);
+        t34 = rd32(sp0 - 0x3cu) + 1u;
+        wr32(sp0 - 0x3cu, t34);
+        if ((int32_t)t34 < (int32_t)(uint16_t)rd32(COW_IMG(0x1045b618u)))
+        {
+            loc_38 = t32;
+            loc_48 = t33;
+            loc_3c = t34;
+            goto L_1002f2e6;
+        }
+    COW_AT(1002f442)
+        wr32(sp0 - 0x48u, ebx);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_48 = ebx;
+    }
+    COW_AT(1002f446)
+    wr32(sp0 - 0x3cu, 0u);
+    if (rd16(COW_IMG(0x1045b61au)) == 0u)
+    {
+        ebp = 0xffffffffu;
+    }
+    else
+    {
+    COW_AT(1002f459)
+        wr32(sp0 - 0x34u, 0xffffffecu - edi);
+        eax = 0u;
+        ecx = edi + 0x14u;
+        ebp = 0xffffffffu;
+        loc_3c = 0u;
+        loc_34 = 0xffffffecu - edi;
+L_1002f467: ;
+    COW_AT(1002f467)
+        t35 = rd16(loc_5c + 0x32u);
+        wr16(sp0 - 0x5eu, t35 & 0x80u);
+        if ((t35 & 0x80u) == 0u)
+        {
+            ebx = loc_40;
+    COW_AT(1002f4cf)
+            t40 = rd16(eax * 4u + ebx);
+            wr32(sp0 - 0x38u, t40);
+            t41 = (t40 & 0x7fu) << 4u;
+            wr32(sp0 - 0x4cu, t41);
+            t42 = rd16(eax * 4u + ebx + 2u);
+            eax = t42 & 0x7fu;
+            edx = t42;
+            loc_38 = t40;
+            loc_4c = t41;
+        }
+        else
+        {
+            ebx = loc_40;
+    COW_AT(1002f47f)
+            t36 = rd16(eax * 4u + ebx);
+            wr32(sp0 - 0x38u, t36);
+            t37 = rd16((t36 & 0x7fu) * 2u + rd32(loc_5c + 0x3cu));
+            wr32(sp0 - 0x4cu, t37 << 4u);
+            t38 = rd16(loc_3c * 4u + loc_40 + 2u);
+            wr32(sp0 - 0x28u, t38);
+            t39 = rd16((t38 & 0x7fu) * 2u + rd32(loc_5c + 0x3cu));
+            eax = t39;
+            edx = t38;
+            loc_38 = t36;
+            loc_4c = t37 << 4u;
+        }
+    COW_AT(1002f4ef)
+        if (!(rd8(loc_5c + 0x34u) & 1u))
+        {
+            eax = eax << 4u;
+        }
+        else
+        {
+            eax = eax << 4u;
+            ebx = loc_5c;
+    COW_AT(1002f4fc)
+            if (rd16(sp0 - 0x5eu) == 0u)
+            {
+                esi = loc_38;
+    COW_AT(1002f52d)
+                t44 = edx >> 3u & 0x7f0u;
+                ebp = t44;
+                esi = esi >> 3u & 0x7f0u;
+            }
+            else
+            {
+                esi = loc_38;
+    COW_AT(1002f508)
+                t43 = rd16(rd32(ebx + 0x3cu) + (esi >> 7u & 0x7fu) * 2u);
+                ebp = (uint32_t)rd16(rd32(ebx + 0x3cu) + (edx >> 7u & 0x7fu) * 2u) << 4u;
+                esi = t43 << 4u;
+            }
+        }
+    COW_AT(1002f541)
+        d45 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)));
+        wrf32(sp0 - 0x24u, (float)d45);
+        d46 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+        wrf32(sp0 - 0x20u, (float)d46);
+        d47 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+        wrf32(sp0 - 0x1cu, (float)d47);
+        d48 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+        d49 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+        d50 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)));
+        d51 = fr(g, fr(g, fr(g, fr(g, fr(g, (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(ecx + 8u)) + fr(g, d46 * (double)rdf32(ecx - 8u))) + fr(g, d45 * (double)rdf32(ecx - 0x10u))) + fr(g, d47 * (double)rdf32(ecx))) + fr(g, fr(g, fr(g, fr(g, (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(ecx + 4u)) + fr(g, d48 * (double)rdf32(ecx - 4u))) + fr(g, d49 * (double)rdf32(ecx - 0xcu))) + fr(g, d50 * (double)rdf32(ecx - 0x14u))));
+        wrf32(loc_58, (float)d51);
+        d52 = fr(g, fr(g, fr(g, fr(g, d47 * (double)rdf32(ecx + 0x20u)) + fr(g, d46 * (double)rdf32(ecx + 0x18u))) + fr(g, d45 * (double)rdf32(ecx + 0x10u))) + fr(g, fr(g, fr(g, d48 * (double)rdf32(ecx + 0x1cu)) + fr(g, d49 * (double)rdf32(ecx + 0x14u))) + fr(g, d50 * (double)rdf32(ecx + 0xcu))));
+        wrf32(loc_54, (float)d52);
+        d53 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+        wrf32(sp0 - 0x24u, (float)d53);
+        d54 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+        wrf32(sp0 - 0x20u, (float)d54);
+        d55 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+        wrf32(sp0 - 0x1cu, (float)d55);
+        d56 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+        d57 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+        d58 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+        d59 = fr(g, fr(g, fr(g, fr(g, fr(g, (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(ecx + 8u)) + fr(g, d54 * (double)rdf32(ecx - 8u))) + fr(g, d53 * (double)rdf32(ecx - 0x10u))) + fr(g, d55 * (double)rdf32(ecx))) + fr(g, fr(g, fr(g, fr(g, (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(ecx + 4u)) + fr(g, d56 * (double)rdf32(ecx - 4u))) + fr(g, d57 * (double)rdf32(ecx - 0xcu))) + fr(g, d58 * (double)rdf32(ecx - 0x14u))));
+        wrf32(loc_58 + 4u, (float)d59);
+        d60 = fr(g, fr(g, fr(g, fr(g, d55 * (double)rdf32(ecx + 0x20u)) + fr(g, d54 * (double)rdf32(ecx + 0x18u))) + fr(g, d53 * (double)rdf32(ecx + 0x10u))) + fr(g, fr(g, fr(g, d56 * (double)rdf32(ecx + 0x1cu)) + fr(g, d57 * (double)rdf32(ecx + 0x14u))) + fr(g, d58 * (double)rdf32(ecx + 0xcu))));
+        wrf32(loc_54 + 4u, (float)d60);
+        d61 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+        wrf32(sp0 - 0x24u, (float)d61);
+        d62 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+        wrf32(sp0 - 0x20u, (float)d62);
+        d63 = (double)(float)(double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+        wrf32(sp0 - 0x1cu, (float)d63);
+        d64 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+        d65 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+        d66 = (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+        d67 = fr(g, fr(g, fr(g, fr(g, fr(g, (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(ecx + 8u)) + fr(g, d62 * (double)rdf32(ecx - 8u))) + fr(g, d61 * (double)rdf32(ecx - 0x10u))) + fr(g, d63 * (double)rdf32(ecx))) + fr(g, fr(g, fr(g, fr(g, (double)rdf32(loc_4c * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(ecx + 4u)) + fr(g, d64 * (double)rdf32(ecx - 4u))) + fr(g, d65 * (double)rdf32(ecx - 0xcu))) + fr(g, d66 * (double)rdf32(ecx - 0x14u))));
+        wrf32(loc_58 + 8u, (float)d67);
+        d68 = fr(g, d61 * (double)rdf32(ecx + 0x10u));
+        d69 = fr(g, fr(g, d63 * (double)rdf32(ecx + 0x20u)) + fr(g, d62 * (double)rdf32(ecx + 0x18u)));
+        wr32(sp0 - 0x58u, loc_58 + 0xcu);
+        d70 = fr(g, d65 * (double)rdf32(ecx + 0x14u));
+        d71 = fr(g, d64 * (double)rdf32(ecx + 0x1cu));
+        wr32(sp0 - 0x54u, loc_54 + 0xcu);
+        d72 = fr(g, fr(g, d69 + d68) + fr(g, fr(g, d71 + d70) + fr(g, d66 * (double)rdf32(ecx + 0xcu))));
+        wrf32(loc_54 + 8u, (float)d72);
+        if (!(rd8(loc_5c + 0x34u) & 1u))
+        {
+            loc_58 = loc_58 + 0xcu;
+            loc_54 = loc_54 + 0xcu;
+    COW_AT(1002f970)
+            ebx = loc_48;
+        }
+        else
+        {
+            loc_58 = loc_58 + 0xcu;
+            loc_54 = loc_54 + 0xcu;
+    COW_AT(1002f752)
+            d73 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)));
+            wrf32(sp0 - 0x14u, (float)d73);
+            d74 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+            wrf32(sp0 - 0x10u, (float)d74);
+            d75 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+            wrf32(sp0 - 0xcu, (float)d75);
+            d76 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)));
+            d77 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+            d78 = fr(g, fr(g, fr(g, d76 * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u)) + fr(g, d77 * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 8u))) + fr(g, (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x18u)));
+            d79 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+            d80 = fr(g, fr(g, fr(g, d73 * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 4u)) + fr(g, d74 * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0xcu))) + fr(g, (double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x1cu)));
+            d81 = fr(g, fr(g, d78 + fr(g, d79 * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x10u))) + fr(g, d80 + fr(g, d75 * (double)rdf32(ecx + loc_34 + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x14u))));
+            t82 = rd32(loc_44 + 0x76u);
+            t83 = rd32(COW_IMG(0x1045b618u));
+            wrf32(loc_48, (float)d81);
+            d84 = fr(g, fr(g, fr(g, d73 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x24u)) + fr(g, d75 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x34u))) + fr(g, d74 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x2cu)));
+            d85 = fr(g, fr(g, fr(g, d76 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x20u)) + fr(g, d79 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x30u))) + fr(g, d77 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x28u)));
+            wrf32(loc_50, (float)fr(g, d84 + d85));
+            d86 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+            wrf32(sp0 - 0x14u, (float)d86);
+            d87 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+            wrf32(sp0 - 0x10u, (float)d87);
+            d88 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+            wrf32(sp0 - 0xcu, (float)d88);
+            d89 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+            d90 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+            d91 = fr(g, fr(g, fr(g, d89 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u)) + fr(g, d90 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 8u))) + fr(g, (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x18u)));
+            d92 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+            d93 = fr(g, fr(g, fr(g, d86 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 4u)) + fr(g, d87 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0xcu))) + fr(g, (double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x1cu)));
+            d94 = fr(g, fr(g, d91 + fr(g, d92 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x10u))) + fr(g, d93 + fr(g, d88 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x14u))));
+            wrf32(loc_48 + 4u, (float)d94);
+            d95 = fr(g, fr(g, fr(g, d86 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x24u)) + fr(g, d88 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x34u))) + fr(g, d87 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x2cu)));
+            d96 = fr(g, fr(g, fr(g, d89 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x20u)) + fr(g, d92 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x30u))) + fr(g, d90 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x28u)));
+            wrf32(loc_50 + 4u, (float)fr(g, d95 + d96));
+            d97 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+            wrf32(sp0 - 0x14u, (float)d97);
+            d98 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+            wrf32(sp0 - 0x10u, (float)d98);
+            d99 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+            wrf32(sp0 - 0xcu, (float)d99);
+            d100 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+            d101 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+            d102 = fr(g, fr(g, fr(g, d100 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u)) + fr(g, d101 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 8u))) + fr(g, (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x18u)));
+            d103 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+            d104 = fr(g, fr(g, fr(g, d97 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 4u)) + fr(g, d98 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0xcu))) + fr(g, (double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x1cu)));
+            d105 = fr(g, d104 + fr(g, d99 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x14u)));
+            d106 = fr(g, d102 + fr(g, d103 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x10u)));
+            wr32(sp0 - 0x48u, loc_48 + 0xcu);
+            wrf32(loc_48 + 8u, (float)fr(g, d106 + d105));
+            d107 = fr(g, fr(g, fr(g, d97 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x24u)) + fr(g, d99 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x34u))) + fr(g, d98 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x2cu)));
+            d108 = fr(g, fr(g, fr(g, d100 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x20u)) + fr(g, d103 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x30u))) + fr(g, d101 * (double)rdf32(ecx + loc_34 + t82 + (uint16_t)t83 * 0x18u + 0x28u)));
+            wr32(sp0 - 0x50u, loc_50 + 0xcu);
+            wrf32(loc_50 + 8u, (float)fr(g, d107 + d108));
+            ebx = loc_48 + 0xcu;
+            loc_48 = loc_48 + 0xcu;
+            loc_50 = loc_50 + 0xcu;
+        }
+    COW_AT(1002f974)
+        wr32(sp0 - 0x3cu, loc_3c + 1u);
+        if ((int32_t)(loc_3c + 1u) < (int32_t)rd16(COW_IMG(0x1045b61au)))
+        {
+            eax = loc_3c + 1u;
+            ecx = ecx + 0x38u;
+            loc_3c = loc_3c + 1u;
+            goto L_1002f467;
+        }
+    }
+    COW_AT(1002f991)
+    wr32(sp0 - 0x34u, 0u);
+    if ((int32_t)rd32(loc_44 + 0x60u) <= 0) goto L_1003007e;
+    loc_34 = 0u;
+L_1002f9a8: ;
+    COW_AT(1002f9a8)
+    t109 = rd16(loc_34 * 2u + rd32(loc_44 + 0x5cu));
+    wr32(sp0 - 0x3cu, t109);
+    if ((int32_t)t109 >= (int32_t)(uint16_t)rd32(COW_IMG(0x1045b618u)))
+    {
+        eax = (uint16_t)rd32(COW_IMG(0x1045b618u));
+        ecx = t109;
+    COW_AT(1002fb1d)
+        wr32(sp0 - 0x3cu, ecx - eax);
+        t125 = rd32(loc_5c + 0x3cu);
+        wr32(sp0 - 0x4cu, t125);
+        t126 = rd16(loc_5c + 0x32u);
+        wr16(sp0 - 0x5eu, t126 & 0x80u);
+        if ((t126 & 0x80u) == 0u)
+        {
+            loc_3c = ecx - eax;
+            ecx = ecx - eax;
+            loc_4c = t125;
+    COW_AT(1002fb7a)
+            t131 = rd16(ecx * 4u + loc_40);
+            wr32(sp0 - 0x38u, t131);
+            t132 = rd16(ecx * 4u + loc_40 + 2u);
+            eax = t131 & 0x7fu;
+            edx = t132 & 0x7fu;
+            ebx = t132;
+            loc_38 = t131;
+        }
+        else
+        {
+            edx = t125;
+            loc_3c = ecx - eax;
+            ecx = ecx - eax;
+            loc_4c = t125;
+    COW_AT(1002fb3d)
+            t127 = rd16(ecx * 4u + loc_40);
+            wr32(sp0 - 0x38u, t127);
+            t128 = rd16(edx + (t127 & 0x7fu) * 2u);
+            t129 = rd16(ecx * 4u + loc_40 + 2u);
+            wr32(sp0 - 0x28u, t129);
+            t130 = rd16(loc_4c + (t129 & 0x7fu) * 2u);
+            eax = t128;
+            edx = t130;
+            ebx = t129;
+            loc_38 = t127;
+        }
+    COW_AT(1002fb97)
+        if (!(rd8(loc_5c + 0x34u) & 1u))
+        {
+            eax = eax << 4u;
+            edx = edx << 4u;
+        }
+        else
+        {
+            eax = eax << 4u;
+            edx = edx << 4u;
+    COW_AT(1002fba7)
+            if (rd16(sp0 - 0x5eu) == 0u)
+            {
+    COW_AT(1002fbdb)
+                t134 = ebx >> 3u & 0x7f0u;
+                ebp = t134;
+                esi = loc_38 >> 3u & 0x7f0u;
+            }
+            else
+            {
+    COW_AT(1002fbaf)
+                t133 = rd16(loc_4c + (ebx >> 7u & 0x7fu) * 2u);
+                ebp = t133 << 4u;
+                esi = (uint32_t)rd16(loc_4c + (loc_38 >> 7u & 0x7fu) * 2u) << 4u;
+            }
+        }
+    COW_AT(1002fbf3)
+        d135 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)));
+        wrf32(sp0 - 0x14u, (float)d135);
+        d136 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+        wrf32(sp0 - 0x10u, (float)d136);
+        d137 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+        wrf32(sp0 - 0xcu, (float)d137);
+        d138 = fr(g, fr(g, fr(g, fr(g, d135 * (double)rdf32(edi + loc_3c * 0x38u + 4u)) + fr(g, (double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(edi + loc_3c * 0x38u + 0x1cu))) + fr(g, d137 * (double)rdf32(edi + loc_3c * 0x38u + 0x14u))) + fr(g, d136 * (double)rdf32(edi + loc_3c * 0x38u + 0xcu)));
+        d139 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)));
+        d140 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+        d141 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+        d142 = fr(g, fr(g, fr(g, fr(g, d139 * (double)rdf32(edi + loc_3c * 0x38u)) + fr(g, (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(edi + loc_3c * 0x38u + 0x18u))) + fr(g, d140 * (double)rdf32(edi + loc_3c * 0x38u + 0x10u))) + fr(g, d141 * (double)rdf32(edi + loc_3c * 0x38u + 8u)));
+        wrf32(loc_58, (float)fr(g, d138 + d142));
+        d143 = fr(g, fr(g, fr(g, fr(g, d140 * (double)rdf32(edi + loc_3c * 0x38u + 0x30u)) + fr(g, d141 * (double)rdf32(edi + loc_3c * 0x38u + 0x28u))) + fr(g, d139 * (double)rdf32(edi + loc_3c * 0x38u + 0x20u))) + fr(g, fr(g, fr(g, d135 * (double)rdf32(edi + loc_3c * 0x38u + 0x24u)) + fr(g, d137 * (double)rdf32(edi + loc_3c * 0x38u + 0x34u))) + fr(g, d136 * (double)rdf32(edi + loc_3c * 0x38u + 0x2cu))));
+        wrf32(loc_54, (float)d143);
+        d144 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+        wrf32(sp0 - 0x14u, (float)d144);
+        d145 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+        wrf32(sp0 - 0x10u, (float)d145);
+        d146 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+        wrf32(sp0 - 0xcu, (float)d146);
+        d147 = fr(g, fr(g, fr(g, fr(g, d144 * (double)rdf32(edi + loc_3c * 0x38u + 4u)) + fr(g, (double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(edi + loc_3c * 0x38u + 0x1cu))) + fr(g, d146 * (double)rdf32(edi + loc_3c * 0x38u + 0x14u))) + fr(g, d145 * (double)rdf32(edi + loc_3c * 0x38u + 0xcu)));
+        d148 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+        d149 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+        d150 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+        d151 = fr(g, fr(g, fr(g, fr(g, d148 * (double)rdf32(edi + loc_3c * 0x38u)) + fr(g, (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(edi + loc_3c * 0x38u + 0x18u))) + fr(g, d149 * (double)rdf32(edi + loc_3c * 0x38u + 0x10u))) + fr(g, d150 * (double)rdf32(edi + loc_3c * 0x38u + 8u)));
+        wrf32(loc_58 + 4u, (float)fr(g, d147 + d151));
+        d152 = fr(g, fr(g, fr(g, fr(g, d149 * (double)rdf32(edi + loc_3c * 0x38u + 0x30u)) + fr(g, d150 * (double)rdf32(edi + loc_3c * 0x38u + 0x28u))) + fr(g, d148 * (double)rdf32(edi + loc_3c * 0x38u + 0x20u))) + fr(g, fr(g, fr(g, d144 * (double)rdf32(edi + loc_3c * 0x38u + 0x24u)) + fr(g, d146 * (double)rdf32(edi + loc_3c * 0x38u + 0x34u))) + fr(g, d145 * (double)rdf32(edi + loc_3c * 0x38u + 0x2cu))));
+        wrf32(loc_54 + 4u, (float)d152);
+        d153 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+        wrf32(sp0 - 0x14u, (float)d153);
+        d154 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+        wrf32(sp0 - 0x10u, (float)d154);
+        d155 = (double)(float)(double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+        wrf32(sp0 - 0xcu, (float)d155);
+        d156 = fr(g, fr(g, fr(g, fr(g, d153 * (double)rdf32(edi + loc_3c * 0x38u + 4u)) + fr(g, (double)rdf32(edx * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(edi + loc_3c * 0x38u + 0x1cu))) + fr(g, d155 * (double)rdf32(edi + loc_3c * 0x38u + 0x14u))) + fr(g, d154 * (double)rdf32(edi + loc_3c * 0x38u + 0xcu)));
+        d157 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+        d158 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+        d159 = (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+        d160 = fr(g, fr(g, fr(g, fr(g, d157 * (double)rdf32(edi + loc_3c * 0x38u)) + fr(g, (double)rdf32(eax * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(edi + loc_3c * 0x38u + 0x18u))) + fr(g, d158 * (double)rdf32(edi + loc_3c * 0x38u + 0x10u))) + fr(g, d159 * (double)rdf32(edi + loc_3c * 0x38u + 8u)));
+        wrf32(loc_58 + 8u, (float)fr(g, d156 + d160));
+        wr32(sp0 - 0x54u, loc_54 + 0xcu);
+        d161 = fr(g, d159 * (double)rdf32(edi + loc_3c * 0x38u + 0x28u));
+        d162 = fr(g, d158 * (double)rdf32(edi + loc_3c * 0x38u + 0x30u));
+        wr32(sp0 - 0x58u, loc_58 + 0xcu);
+        d163 = fr(g, fr(g, fr(g, d162 + d161) + fr(g, d157 * (double)rdf32(edi + loc_3c * 0x38u + 0x20u))) + fr(g, fr(g, fr(g, d153 * (double)rdf32(edi + loc_3c * 0x38u + 0x24u)) + fr(g, d155 * (double)rdf32(edi + loc_3c * 0x38u + 0x34u))) + fr(g, d154 * (double)rdf32(edi + loc_3c * 0x38u + 0x2cu))));
+        wrf32(loc_54 + 8u, (float)d163);
+        if (!(rd8(loc_5c + 0x34u) & 1u))
+        {
+            loc_58 = loc_58 + 0xcu;
+            loc_54 = loc_54 + 0xcu;
+    COW_AT(10030062)
+            ebx = loc_48;
+        }
+        else
+        {
+            ecx = loc_3c * 0x38u;
+            loc_58 = loc_58 + 0xcu;
+            loc_54 = loc_54 + 0xcu;
+    COW_AT(1002fe40)
+            d164 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)));
+            wrf32(sp0 - 0x24u, (float)d164);
+            d165 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+            wrf32(sp0 - 0x20u, (float)d165);
+            d166 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+            wrf32(sp0 - 0x1cu, (float)d166);
+            d167 = fr(g, fr(g, fr(g, d165 * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0xcu)) + fr(g, d164 * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 4u))) + fr(g, (double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x1cu)));
+            d168 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x10u);
+            d169 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)));
+            d170 = fr(g, fr(g, fr(g, d168 * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 8u)) + fr(g, d169 * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u))) + fr(g, (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x30u) * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x18u)));
+            d171 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x20u);
+            t172 = rd32(loc_44 + 0x76u);
+            t173 = rd32(COW_IMG(0x1045b618u));
+            d174 = fr(g, fr(g, d167 + fr(g, d166 * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x14u))) + fr(g, d170 + fr(g, d171 * (double)rdf32(ecx + rd32(loc_44 + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u + 0x10u))));
+            wrf32(loc_48, (float)d174);
+            d175 = fr(g, fr(g, fr(g, fr(g, d169 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x20u)) + fr(g, d171 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x30u))) + fr(g, d168 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x28u))) + fr(g, fr(g, fr(g, d166 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x34u)) + fr(g, d165 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x2cu))) + fr(g, d164 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x24u))));
+            wrf32(loc_50, (float)d175);
+            d176 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+            wrf32(sp0 - 0x24u, (float)d176);
+            d177 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+            wrf32(sp0 - 0x20u, (float)d177);
+            d178 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+            wrf32(sp0 - 0x1cu, (float)d178);
+            d179 = fr(g, fr(g, fr(g, d177 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0xcu)) + fr(g, d176 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 4u))) + fr(g, (double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x1cu)));
+            d180 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x14u);
+            d181 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 4u);
+            d182 = fr(g, fr(g, fr(g, d180 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 8u)) + fr(g, d181 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u))) + fr(g, (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x34u) * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x18u)));
+            d183 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x24u);
+            d184 = fr(g, fr(g, d179 + fr(g, d178 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x14u))) + fr(g, d182 + fr(g, d183 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x10u))));
+            wrf32(loc_48 + 4u, (float)d184);
+            d185 = fr(g, fr(g, fr(g, fr(g, d181 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x20u)) + fr(g, d183 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x30u))) + fr(g, d180 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x28u))) + fr(g, fr(g, fr(g, d178 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x34u)) + fr(g, d177 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x2cu))) + fr(g, d176 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x24u))));
+            wrf32(loc_50 + 4u, (float)d185);
+            d186 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+            wrf32(sp0 - 0x24u, (float)d186);
+            d187 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+            wrf32(sp0 - 0x20u, (float)d187);
+            d188 = (double)(float)(double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+            wrf32(sp0 - 0x1cu, (float)d188);
+            d189 = fr(g, fr(g, fr(g, d187 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0xcu)) + fr(g, d186 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 4u))) + fr(g, (double)rdf32(ebp * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x1cu)));
+            d190 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x18u);
+            d191 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 8u);
+            d192 = fr(g, fr(g, fr(g, d190 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 8u)) + fr(g, d191 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u))) + fr(g, (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x38u) * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x18u)));
+            d193 = fr(g, d189 + fr(g, d188 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x14u)));
+            wr32(sp0 - 0x48u, loc_48 + 0xcu);
+            wr32(sp0 - 0x50u, loc_50 + 0xcu);
+            d194 = (double)rdf32(esi * 4u + rd32(COW_IMG(0x10457550u)) + 0x28u);
+            d195 = fr(g, d193 + fr(g, d192 + fr(g, d194 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x10u))));
+            wrf32(loc_48 + 8u, (float)d195);
+            d196 = fr(g, fr(g, fr(g, fr(g, d191 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x20u)) + fr(g, d194 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x30u))) + fr(g, d190 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x28u))) + fr(g, fr(g, fr(g, d188 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x34u)) + fr(g, d187 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x2cu))) + fr(g, d186 * (double)rdf32(ecx + t172 + (uint16_t)t173 * 0x18u + 0x24u))));
+            wrf32(loc_50 + 8u, (float)d196);
+            ebx = loc_48 + 0xcu;
+            loc_48 = loc_48 + 0xcu;
+            loc_50 = loc_50 + 0xcu;
+        }
+    }
+    else
+    {
+        ecx = t109;
+        loc_3c = t109;
+    COW_AT(1002f9cf)
+        t110 = rd16(ecx * 4u + loc_30);
+        wr32(sp0 - 0x28u, t110);
+        t111 = rd32(loc_5c + 0x3cu);
+        wr32(sp0 - 0x38u, t111);
+        t112 = rd16(loc_5c + 0x32u);
+        wr16(sp0 - 0x5eu, t112 & 0x80u);
+        if ((t112 & 0x80u) == 0u)
+        {
+            eax = t110;
+            loc_38 = t111;
+    COW_AT(1002fa1c)
+            t114 = (eax & 0x7fu) << 4u;
+            wr32(sp0 - 0x4cu, t114);
+            loc_4c = t114;
+        }
+        else
+        {
+            eax = t110;
+            loc_38 = t111;
+            loc_28 = t110;
+    COW_AT(1002f9fc)
+            t113 = rd16(loc_38 + (eax & 0x7fu) * 2u);
+            wr32(sp0 - 0x4cu, t113 << 4u);
+            eax = loc_28;
+            ecx = loc_3c;
+            loc_4c = t113 << 4u;
+        }
+    COW_AT(1002fa28)
+        if (rd8(loc_5c + 0x34u) & 1u)
+        {
+    COW_AT(1002fa32)
+            if (rd16(sp0 - 0x5eu) == 0u)
+            {
+    COW_AT(1002fa4f)
+                t115 = eax >> 3u & 0x7f0u;
+                esi = t115;
+            }
+            else
+            {
+    COW_AT(1002fa3a)
+                esi = (uint32_t)rd16(loc_38 + (eax >> 7u & 0x7fu) * 2u) << 4u;
+            }
+        }
+    COW_AT(1002fa59)
+        wr32(sp0 - 0x38u, ecx * 0x18u);
+        t116 = ecx * 0x18u + loc_2c;
+        wr32(sp0 - 0x28u, t116);
+        wr32(sp0 - 0x74u, t116);
+        wr32(sp0 - 0x78u, loc_58);
+        g->esp = sp0 - 0x70u;
+        cow_thiscall(g, COW_IMG(0x10028230u), loc_4c * 4u + rd32(COW_IMG(0x10457550u)), 2, loc_58, t116);
+        t117 = rd32(sp0 - 0x28u) + 0xcu;
+        wr32(sp0 - 0x74u, t117);
+        t118 = rd32(sp0 - 0x54u);
+        wr32(sp0 - 0x78u, t118);
+        cow_thiscall(g, COW_IMG(0x100282c0u), rd32(COW_IMG(0x10457550u)) + rd32(sp0 - 0x4cu) * 4u, 2, t118, t117);
+        t119 = rd32(sp0 - 0x58u) + 0xcu;
+        wr32(sp0 - 0x58u, t119);
+        t120 = rd32(sp0 - 0x54u) + 0xcu;
+        wr32(sp0 - 0x54u, t120);
+        if (!(rd8(rd32(sp0 - 0x5cu) + 0x34u) & 1u))
+        {
+            loc_58 = t119;
+            loc_54 = t120;
+            loc_48 = rd32(sp0 - 0x48u);
+            loc_50 = rd32(sp0 - 0x50u);
+            loc_64 = rd32(sp0 - 0x64u);
+            loc_68 = rd32(sp0 - 0x68u);
+            loc_6c = rd32(sp0 - 0x6cu);
+            loc_70 = rd32(sp0 - 0x70u);
+            loc_5c = rd32(sp0 - 0x5cu);
+            loc_44 = rd32(sp0 - 0x44u);
+            loc_30 = rd32(sp0 - 0x30u);
+            loc_40 = rd32(sp0 - 0x40u);
+            loc_2c = rd32(sp0 - 0x2cu);
+            loc_34 = rd32(sp0 - 0x34u);
+        }
+        else
+        {
+            edx = rd32(sp0 - 0x5cu);
+            loc_58 = t119;
+            loc_54 = t120;
+    COW_AT(1002faca)
+            t121 = rd32(sp0 - 0x38u) + rd32(rd32(sp0 - 0x44u) + 0x76u);
+            wr32(sp0 - 0x74u, t121);
+            wr32(sp0 - 0x78u, ebx);
+            wr32(sp0 - 0x28u, t121);
+            g->esp = sp0 - 0x70u;
+            cow_thiscall(g, COW_IMG(0x10028230u), esi * 4u + rd32(COW_IMG(0x10457550u)), 2, ebx, t121);
+            t122 = rd32(sp0 - 0x28u) + 0xcu;
+            wr32(sp0 - 0x74u, t122);
+            t123 = rd32(sp0 - 0x50u);
+            wr32(sp0 - 0x78u, t123);
+            cow_thiscall(g, COW_IMG(0x100282c0u), esi * 4u + rd32(COW_IMG(0x10457550u)), 2, t123, t122);
+            wr32(sp0 - 0x48u, ebx + 0xcu);
+            t124 = rd32(sp0 - 0x50u) + 0xcu;
+            wr32(sp0 - 0x50u, t124);
+            loc_58 = rd32(sp0 - 0x58u);
+            loc_54 = rd32(sp0 - 0x54u);
+            loc_48 = ebx + 0xcu;
+            ebx = ebx + 0xcu;
+            loc_50 = t124;
+            loc_64 = rd32(sp0 - 0x64u);
+            loc_68 = rd32(sp0 - 0x68u);
+            loc_6c = rd32(sp0 - 0x6cu);
+            loc_70 = rd32(sp0 - 0x70u);
+            loc_5c = rd32(sp0 - 0x5cu);
+            loc_44 = rd32(sp0 - 0x44u);
+            loc_30 = rd32(sp0 - 0x30u);
+            loc_40 = rd32(sp0 - 0x40u);
+            loc_2c = rd32(sp0 - 0x2cu);
+            loc_34 = rd32(sp0 - 0x34u);
+        }
+    }
+    COW_AT(10030066)
+    wr32(sp0 - 0x34u, loc_34 + 1u);
+    if ((int32_t)(loc_34 + 1u) < (int32_t)rd32(loc_44 + 0x60u))
+    {
+        loc_34 = loc_34 + 1u;
+        goto L_1002f9a8;
+    }
+L_1003007e: ;
+    COW_AT(1003007e)
+    g->ebx = loc_64;
+    g->esi = loc_6c;
+    g->edi = loc_70;
+    g->ebp = loc_68;
+    return;
+L_1002f2e6: ;
+    COW_AT(1002f2e6)
+    ecx = rd32(sp0 - 0x30u);
+    loc_64 = rd32(sp0 - 0x64u);
+    loc_68 = rd32(sp0 - 0x68u);
+    loc_6c = rd32(sp0 - 0x6cu);
+    loc_70 = rd32(sp0 - 0x70u);
+    loc_5c = rd32(sp0 - 0x5cu);
+    loc_44 = rd32(sp0 - 0x44u);
+    loc_30 = rd32(sp0 - 0x30u);
+    loc_40 = rd32(sp0 - 0x40u);
+    loc_2c = rd32(sp0 - 0x2cu);
+    goto L_1002f2ea;
+L_100300bb: ;
+    COW_AT(100300bb)
+    COW_AT(100303b0)
+    wr32(sp0 - 0x3cu, in_ebx);
+    wr32(sp0 - 0x40u, in_ebp);
+    wr32(sp0 - 0x44u, in_esi);
+    wr32(sp0 - 0x48u, in_edi);
+    wr32(sp0 - 0x24u, self);
+    t225 = rd32(self + 0x48u);
+    wr32(sp0 - 0x10u, t225);
+    t226 = t225 + rd16(rd32(self + 0x42u)) * 4u;
+    wr32(sp0 - 0x20u, t226);
+    t227 = rd32(rd32(self + 0x5eu) + 0x6eu);
+    wr32(sp0 - 0xcu, t227);
+    wr32(sp0 - 0x18u, 0u);
+    t228 = t227 + rd16(rd32(self + 0x42u)) * 0x18u;
+    wr32(sp0 - 8u, t228);
+    t229 = rd32(rd32(self + 0x5eu) + 0x96u);
+    wr32(sp0 - 0x28u, t229);
+    t230 = rd32(rd32(self + 0x5eu) + 0x9au);
+    wr32(sp0 - 0x1cu, t230);
+    if ((uint16_t)rd32(COW_IMG(0x1045b618u)) == 0u)
+    {
+        ecx = rd32(COW_IMG(0x1045b618u));
+        ebp = self;
+        esi = rd32(self + 0x5eu);
+        loc_3c = in_ebx;
+        loc_40 = in_ebp;
+        loc_44 = in_esi;
+        loc_48 = in_edi;
+        loc_24 = self;
+        loc_10 = t225;
+        loc_20 = t226;
+        loc_c = t227;
+        loc_8 = t228;
+    }
+    else
+    {
+        eax = rd32(rd32(self + 0x5eu) + 0x92u);
+        edx = t225;
+        esi = rd32(self + 0x5eu);
+        edi = rd32(rd32(self + 0x5eu) + 0x8eu);
+        loc_10 = t225;
+        loc_20 = t226;
+        loc_c = t227;
+        loc_8 = t228;
+        loc_28 = t229;
+        loc_1c = t230;
+    COW_AT(1003041c)
+        wr32(sp0 - 0x30u, eax - edi);
+        wr32(sp0 - 0x2cu, loc_1c - edi);
+        wr32(sp0 - 0x28u, loc_28 - edi);
+        ebx = 0u;
+        ebp = self;
+        loc_3c = in_ebx;
+        loc_40 = in_ebp;
+        loc_44 = in_esi;
+        loc_48 = in_edi;
+        loc_24 = self;
+        loc_18 = 0u;
+        loc_28 = loc_28 - edi;
+        loc_30 = eax - edi;
+        loc_2c = loc_1c - edi;
+L_1003043c: ;
+    COW_AT(1003043c)
+        t231 = rd32(ebp + 0x3cu);
+        wr32(sp0 - 0x14u, t231);
+        t232 = rd16(edx + loc_18 * 4u);
+        t233 = rd16(ebp + 0x32u);
+        wr16(sp0 - 0x38u, t233 & 0x80u);
+        if ((t233 & 0x80u) == 0u)
+        {
+            eax = t232;
+            edx = (edx & 0xffff0000u) | (t233 & 0x80u);
+            loc_14 = t231;
+    COW_AT(10030475)
+            ecx = eax & 0x7fu;
+        }
+        else
+        {
+            eax = t232;
+            ecx = t231;
+            loc_14 = t231;
+    COW_AT(1003045d)
+            t234 = rd16(ecx + (eax & 0x7fu) * 2u);
+            ecx = t234;
+            edx = rd16(sp0 - 0x38u);
+            ebp = loc_24;
+        }
+    COW_AT(1003047a)
+        if ((uint16_t)edx == 0u)
+        {
+            ecx = ecx << 4u;
+    COW_AT(1003049e)
+            eax = eax >> 3u & 0x7f0u;
+        }
+        else
+        {
+            ecx = ecx << 4u;
+    COW_AT(10030482)
+            t235 = rd16(loc_14 + (eax >> 7u & 0x7fu) * 2u);
+            eax = t235 << 4u;
+            ebp = loc_24;
+        }
+    COW_AT(100304a6)
+        wr32(sp0 - 0x38u, eax);
+        wr32(sp0 - 0x4cu, edi + loc_30);
+        wr32(sp0 - 0x50u, edi);
+        wr32(sp0 - 0x54u, ebx + loc_c);
+        t236 = ecx * 4u + rd32(COW_IMG(0x10457550u));
+        wr32(sp0 - 0x58u, t236);
+        g->cf = edi + loc_30 < loc_30;
+        g->pf = PARITY((uint8_t)(edi + loc_30));
+        g->af = (loc_30 ^ edi ^ edi + loc_30) >> 4u & 1u;
+        g->zf = edi + loc_30 == 0u;
+        g->sf = (int32_t)(edi + loc_30) < 0;
+        g->of = ((loc_30 ^ edi + loc_30) & (edi ^ edi + loc_30)) >> 0x1fu;
+        g->esp = sp0 - 0x48u;
+        cow_cdecl(g, COW_IMG(0x100309b0u), 4, t236, ebx + loc_c, edi, edi + loc_30);
+        t237 = edi + rd32(sp0 - 0x2cu);
+        wr32(sp0 - 0x5cu, t237);
+        t238 = edi + rd32(sp0 - 0x28u);
+        wr32(sp0 - 0x60u, t238);
+        t239 = ebx + rd32(esi + 0x76u);
+        wr32(sp0 - 0x64u, t239);
+        t240 = rd32(COW_IMG(0x10457550u)) + rd32(sp0 - 0x38u) * 4u;
+        wr32(sp0 - 0x68u, t240);
+        g->cf = ebx + rd32(esi + 0x76u) < rd32(esi + 0x76u);
+        g->pf = PARITY((uint8_t)(ebx + rd32(esi + 0x76u)));
+        g->af = (rd32(esi + 0x76u) ^ ebx ^ ebx + rd32(esi + 0x76u)) >> 4u & 1u;
+        g->zf = ebx + rd32(esi + 0x76u) == 0u;
+        g->sf = (int32_t)(ebx + rd32(esi + 0x76u)) < 0;
+        g->of = ((rd32(esi + 0x76u) ^ ebx + rd32(esi + 0x76u)) & (ebx ^ ebx + rd32(esi + 0x76u))) >> 0x1fu;
+        g->esp = sp0 - 0x58u;
+        cow_cdecl(g, COW_IMG(0x100309b0u), 4, t240, t239, t238, t237);
+        t241 = rd32(sp0 - 0x18u) + 1u;
+        t242 = rd32(sp0 - 0x18u);
+        wr32(sp0 - 0x18u, t241);
+        if ((int32_t)(t242 + 1u) < (int32_t)(uint16_t)rd32(COW_IMG(0x1045b618u)))
+        {
+            ebx = ebx + 0x18u;
+            edi = edi + 0xcu;
+            loc_18 = t241;
+            goto L_10030438;
+        }
+        ecx = rd32(COW_IMG(0x1045b618u));
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+    }
+    COW_AT(10030518)
+    t243 = (uint16_t)ecx * 0xcu + rd32(esi + 0x96u);
+    wr32(sp0 - 0x28u, t243);
+    t244 = (uint16_t)ecx * 0xcu + rd32(esi + 0x9au);
+    wr32(sp0 - 0x1cu, t244);
+    wr32(sp0 - 0x18u, 0u);
+    if (rd16(COW_IMG(0x1045b61au)) == 0u)
+    {
+        eax = ((uint16_t)ecx * 0xcu & 0xffff0000u) | rd16(COW_IMG(0x1045b61au));
+    }
+    else
+    {
+        edx = (uint16_t)ecx * 0xcu + rd32(esi + 0x92u);
+        edi = (uint16_t)ecx * 0xcu + rd32(esi + 0x8eu);
+        loc_28 = t243;
+        loc_1c = t244;
+    COW_AT(10030562)
+        wr32(sp0 - 0x14u, 0u);
+        wr32(sp0 - 0x2cu, loc_1c - edi);
+        wr32(sp0 - 0x30u, edx - edi);
+        wr32(sp0 - 0x28u, loc_28 - edi);
+        ebx = 0u;
+        loc_18 = 0u;
+        loc_28 = loc_28 - edi;
+        loc_14 = 0u;
+        loc_2c = loc_1c - edi;
+        loc_30 = edx - edi;
+L_10030580: ;
+    COW_AT(10030580)
+        t245 = rd32(ebp + 0x3cu);
+        wr32(sp0 - 4u, t245);
+        t246 = rd16(ebp + 0x32u);
+        wr16(sp0 - 0x38u, t246 & 0x80u);
+        if ((t246 & 0x80u) == 0u)
+        {
+            ebp = (ebp & 0xffff0000u) | (t246 & 0x80u);
+            loc_4 = t245;
+    COW_AT(100305d8)
+            t251 = rd16(ebx * 4u + loc_20);
+            t252 = (t251 & 0x7fu) << 4u;
+            wr32(sp0 - 0x34u, t252);
+            t253 = rd16(ebx * 4u + loc_20 + 2u);
+            eax = t251;
+            ecx = t253;
+            edx = t253 & 0x7fu;
+            loc_34 = t252;
+        }
+        else
+        {
+            edx = t245;
+            loc_4 = t245;
+    COW_AT(10030597)
+            t247 = rd16(ebx * 4u + loc_20);
+            t248 = rd16(edx + (t247 & 0x7fu) * 2u);
+            wr32(sp0 - 0x34u, t248 << 4u);
+            t249 = rd16(ebx * 4u + loc_20 + 2u);
+            t250 = rd16(edx + (t249 & 0x7fu) * 2u);
+            eax = t247;
+            ecx = t249;
+            edx = t250;
+            ebx = loc_18;
+            ebp = (t250 & 0xffff0000u) | rd16(sp0 - 0x38u);
+            loc_34 = t248 << 4u;
+        }
+    COW_AT(100305fa)
+        wr32(sp0 - 0x1cu, edx << 4u);
+        if ((uint16_t)ebp == 0u)
+        {
+            edx = edx << 4u;
+    COW_AT(10030632)
+            t255 = eax >> 3u & 0x7f0u;
+            t256 = ecx >> 3u & 0x7f0u;
+            wr32(sp0 - 0x18u, t256);
+            ebp = t255;
+            loc_18 = t256;
+        }
+        else
+        {
+            loc_1c = edx << 4u;
+    COW_AT(10030606)
+            t254 = (uint32_t)rd16(loc_4 + (ecx >> 7u & 0x7fu) * 2u) << 4u;
+            wr32(sp0 - 0x18u, t254);
+            edx = loc_1c;
+            ebp = (uint32_t)rd16(loc_4 + (eax >> 7u & 0x7fu) * 2u) << 4u;
+            loc_18 = t254;
+        }
+    COW_AT(10030649)
+        wr32(sp0 - 0x4cu, edi + loc_30);
+        wr32(sp0 - 0x50u, edi);
+        wr32(sp0 - 0x54u, loc_14 + loc_8);
+        t257 = edx * 4u + rd32(COW_IMG(0x10457550u));
+        wr32(sp0 - 0x58u, t257);
+        t258 = loc_34 * 4u + rd32(COW_IMG(0x10457550u));
+        wr32(sp0 - 0x5cu, t258);
+        g->cf = loc_14 + loc_8 < loc_14;
+        g->pf = PARITY((uint8_t)(loc_14 + loc_8));
+        g->af = (loc_14 ^ loc_8 ^ loc_14 + loc_8) >> 4u & 1u;
+        g->zf = loc_14 + loc_8 == 0u;
+        g->sf = (int32_t)(loc_14 + loc_8) < 0;
+        g->of = ((loc_14 ^ loc_14 + loc_8) & (loc_8 ^ loc_14 + loc_8)) >> 0x1fu;
+        g->esp = sp0 - 0x48u;
+        cow_cdecl(g, COW_IMG(0x10030a40u), 5, t258, t257, loc_14 + loc_8, edi, edi + loc_30);
+        t259 = edi + rd32(sp0 - 0x2cu);
+        wr32(sp0 - 0x60u, t259);
+        t260 = edi + rd32(sp0 - 0x28u);
+        wr32(sp0 - 0x64u, t260);
+        t261 = rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u;
+        wr32(sp0 - 0x68u, t261);
+        t262 = rd32(COW_IMG(0x10457550u)) + rd32(sp0 - 0x18u) * 4u;
+        wr32(sp0 - 0x6cu, t262);
+        t263 = ebp * 4u + rd32(COW_IMG(0x10457550u));
+        wr32(sp0 - 0x70u, t263);
+        g->cf = rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u < rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u;
+        g->pf = PARITY((uint8_t)(rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u));
+        g->af = (rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u ^ rd32(sp0 - 0x14u) ^ rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u) >> 4u & 1u;
+        g->zf = rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u == 0u;
+        g->sf = (int32_t)(rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u) < 0;
+        g->of = ((rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u ^ rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u) & (rd32(sp0 - 0x14u) ^ rd32(esi + 0x76u) + rd32(sp0 - 0x14u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u)) >> 0x1fu;
+        g->eax = t263;
+        g->esp = sp0 - 0x5cu;
+        t264 = cow_cdecl(g, COW_IMG(0x10030a40u), 5, t263, t262, t261, t260, t259);
+        t265 = rd32(sp0 - 0x14u) + 0x38u;
+        wr32(sp0 - 0x14u, t265);
+        wr32(sp0 - 0x18u, ebx + 1u);
+        if ((int32_t)(ebx + 1u) < (int32_t)rd16(COW_IMG(0x1045b61au)))
+        {
+            ebp = rd32(sp0 - 0x24u);
+            edi = edi + 0xcu;
+            loc_3c = rd32(sp0 - 0x3cu);
+            loc_40 = rd32(sp0 - 0x40u);
+            loc_44 = rd32(sp0 - 0x44u);
+            loc_48 = rd32(sp0 - 0x48u);
+            loc_24 = rd32(sp0 - 0x24u);
+            loc_10 = rd32(sp0 - 0x10u);
+            loc_20 = rd32(sp0 - 0x20u);
+            loc_c = rd32(sp0 - 0xcu);
+            loc_18 = ebx + 1u;
+            ebx = ebx + 1u;
+            loc_8 = rd32(sp0 - 8u);
+            loc_28 = rd32(sp0 - 0x28u);
+            loc_14 = t265;
+            loc_2c = rd32(sp0 - 0x2cu);
+            loc_30 = rd32(sp0 - 0x30u);
+            goto L_10030580;
+        }
+        eax = (t264 & 0xffff0000u) | rd16(COW_IMG(0x1045b61au));
+        ebp = rd32(sp0 - 0x24u);
+    COW_AT(100306e0)
+        ecx = rd32(COW_IMG(0x1045b618u));
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+    }
+    COW_AT(100306e6)
+    wr32(sp0 - 0x14u, 0u);
+    t266 = (uint16_t)eax * 0xcu + (uint16_t)ecx * 0xcu + rd32(esi + 0x96u);
+    wr32(sp0 - 0x28u, t266);
+    if ((int32_t)rd32(esi + 0x60u) > 0)
+    {
+        edx = (uint16_t)eax * 0xcu + (uint16_t)ecx * 0xcu + rd32(esi + 0x92u);
+        ebx = (uint16_t)eax * 0xcu + (uint16_t)ecx * 0xcu + rd32(esi + 0x8eu);
+        edi = (uint16_t)eax * 0xcu + (uint16_t)ecx * 0xcu + rd32(esi + 0x9au);
+        loc_28 = t266;
+    COW_AT(10030734)
+        wr32(sp0 - 0x18u, ebx);
+        wr32(sp0 - 0x30u, edx - ebx);
+        wr32(sp0 - 0x2cu, edi - ebx);
+        wr32(sp0 - 0x28u, loc_28 - ebx);
+        loc_18 = ebx;
+        loc_28 = loc_28 - ebx;
+        loc_14 = 0u;
+        loc_30 = edx - ebx;
+        loc_2c = edi - ebx;
+L_10030756: ;
+    COW_AT(10030756)
+        if ((int32_t)rd16(loc_14 * 2u + rd32(esi + 0x5cu)) >= (int32_t)(uint16_t)ecx)
+        {
+            eax = rd16(loc_14 * 2u + rd32(esi + 0x5cu));
+            ecx = (uint16_t)ecx;
+    COW_AT(10030839)
+            t278 = rd32(ebp + 0x3cu);
+            wr32(sp0 - 4u, t278);
+            t279 = rd16(ebp + 0x32u);
+            wr16(sp0 - 0x38u, t279 & 0x80u);
+            if ((t279 & 0x80u) == 0u)
+            {
+                eax = eax - ecx;
+                loc_4 = t278;
+    COW_AT(10030888)
+                t283 = rd16(eax * 4u + loc_20);
+                t284 = (t283 & 0x7fu) << 4u;
+                wr32(sp0 - 0x34u, t284);
+                t285 = rd16(eax * 4u + loc_20 + 2u);
+                ecx = t283;
+                edx = t285;
+                ebp = t285 & 0x7fu;
+                loc_34 = t284;
+            }
+            else
+            {
+                eax = eax - ecx;
+                edi = t278;
+                loc_4 = t278;
+    COW_AT(10030852)
+                t280 = rd16(eax * 4u + loc_20);
+                t281 = rd16(edi + (t280 & 0x7fu) * 2u);
+                wr32(sp0 - 0x34u, t281 << 4u);
+                t282 = rd16(eax * 4u + loc_20 + 2u);
+                ecx = t280;
+                edx = t282;
+                ebx = loc_18;
+                ebp = rd16(edi + (t282 & 0x7fu) * 2u);
+                loc_34 = t281 << 4u;
+            }
+    COW_AT(100308aa)
+            wr32(sp0 - 0x1cu, ebp << 4u);
+            if (rd16(sp0 - 0x38u) == 0u)
+            {
+                ebp = ebp << 4u;
+    COW_AT(100308eb)
+                t288 = ecx >> 3u & 0x7f0u;
+                wr32(sp0 - 0x38u, t288);
+                t289 = edx >> 3u & 0x7f0u;
+                wr32(sp0 - 0x18u, t289);
+                loc_18 = t289;
+                loc_38 = t288;
+            }
+            else
+            {
+                loc_1c = ebp << 4u;
+    COW_AT(100308b9)
+                t286 = rd16(loc_4 + (ecx >> 7u & 0x7fu) * 2u);
+                wr32(sp0 - 0x38u, t286 << 4u);
+                t287 = (uint32_t)rd16(loc_4 + (edx >> 7u & 0x7fu) * 2u) << 4u;
+                wr32(sp0 - 0x18u, t287);
+                ebp = loc_1c;
+                loc_18 = t287;
+                loc_38 = t286 << 4u;
+            }
+    COW_AT(10030905)
+            wr32(sp0 - 0x4cu, ebx + loc_30);
+            wr32(sp0 - 0x50u, ebx);
+            t290 = eax * 0x38u + loc_8;
+            wr32(sp0 - 0x54u, t290);
+            t291 = ebp * 4u + rd32(COW_IMG(0x10457550u));
+            wr32(sp0 - 0x58u, t291);
+            t292 = loc_34 * 4u + rd32(COW_IMG(0x10457550u));
+            wr32(sp0 - 0x5cu, t292);
+            g->cf = (eax * 8u - eax) >> 0x1du & 1u;
+            g->pf = PARITY((uint8_t)(eax * 0x38u));
+            g->af = (eax * 8u ^ eax ^ eax * 8u - eax) >> 4u & 1u;
+            g->zf = eax * 0x38u == 0u;
+            g->sf = (int32_t)(eax * 0x38u) < 0;
+            g->of = eax * 0x38u >> 0x1fu ^ ((eax * 8u - eax) >> 0x1du & 1u);
+            g->esp = sp0 - 0x48u;
+            cow_cdecl(g, COW_IMG(0x10030a40u), 5, t292, t291, t290, ebx, ebx + loc_30);
+            t293 = ebx + rd32(sp0 - 0x2cu);
+            wr32(sp0 - 0x60u, t293);
+            t294 = ebx + rd32(sp0 - 0x28u);
+            wr32(sp0 - 0x64u, t294);
+            t295 = eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u;
+            wr32(sp0 - 0x68u, t295);
+            t296 = rd32(COW_IMG(0x10457550u)) + rd32(sp0 - 0x18u) * 4u;
+            wr32(sp0 - 0x6cu, t296);
+            t297 = rd32(COW_IMG(0x10457550u)) + rd32(sp0 - 0x38u) * 4u;
+            wr32(sp0 - 0x70u, t297);
+            g->cf = eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u < eax * 0x38u + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u;
+            g->pf = PARITY((uint8_t)(eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u));
+            g->af = (eax * 0x38u + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u ^ rd32(esi + 0x76u) ^ eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u) >> 4u & 1u;
+            g->zf = eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u == 0u;
+            g->sf = (int32_t)(eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u) < 0;
+            g->of = ((eax * 0x38u + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u ^ eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u) & (rd32(esi + 0x76u) ^ eax * 0x38u + rd32(esi + 0x76u) + (uint16_t)rd32(COW_IMG(0x1045b618u)) * 0x18u)) >> 0x1fu;
+            g->esp = sp0 - 0x5cu;
+            cow_cdecl(g, COW_IMG(0x10030a40u), 5, t297, t296, t295, t294, t293);
+            ebp = rd32(sp0 - 0x24u);
+        }
+        else
+        {
+            eax = rd16(loc_14 * 2u + rd32(esi + 0x5cu));
+            edi = loc_14;
+    COW_AT(10030771)
+            t267 = rd32(ebp + 0x3cu);
+            wr32(sp0 - 4u, t267);
+            t268 = rd16(eax * 4u + loc_10);
+            t269 = rd16(ebp + 0x32u);
+            wr16(sp0 - 0x38u, t269 & 0x80u);
+            if ((t269 & 0x80u) == 0u)
+            {
+                ecx = t268;
+                edi = (edi & 0xffff0000u) | (t269 & 0x80u);
+                loc_4 = t267;
+    COW_AT(100307aa)
+                edx = ecx & 0x7fu;
+            }
+            else
+            {
+                ecx = t268;
+                edx = t267;
+                loc_4 = t267;
+    COW_AT(10030792)
+                t270 = rd16(edx + (ecx & 0x7fu) * 2u);
+                edx = t270;
+                ebp = loc_24;
+                edi = rd16(sp0 - 0x38u);
+            }
+    COW_AT(100307af)
+            wr32(sp0 - 0x34u, edx << 4u);
+            if ((uint16_t)edi == 0u)
+            {
+                edx = edx << 4u;
+    COW_AT(100307d6)
+                ecx = ecx >> 3u & 0x7f0u;
+            }
+            else
+            {
+                loc_34 = edx << 4u;
+    COW_AT(100307bb)
+                t271 = rd16(loc_4 + (ecx >> 7u & 0x7fu) * 2u);
+                ecx = t271 << 4u;
+                edx = loc_34;
+            }
+    COW_AT(100307df)
+            wr32(sp0 - 0x38u, ecx);
+            wr32(sp0 - 0x4cu, ebx + loc_30);
+            wr32(sp0 - 0x50u, ebx);
+            t272 = eax * 0x18u + loc_c;
+            wr32(sp0 - 0x54u, t272);
+            t273 = edx * 4u + rd32(COW_IMG(0x10457550u));
+            wr32(sp0 - 0x58u, t273);
+            g->cf = eax * 3u >> 0x1du & 1u;
+            g->pf = PARITY((uint8_t)(eax * 0x18u));
+            g->af = 0u;
+            g->zf = eax * 0x18u == 0u;
+            g->sf = (int32_t)(eax * 0x18u) < 0;
+            g->of = eax * 0x18u >> 0x1fu ^ (eax * 3u >> 0x1du & 1u);
+            g->esp = sp0 - 0x48u;
+            cow_cdecl(g, COW_IMG(0x100309b0u), 4, t273, t272, ebx, ebx + loc_30);
+            t274 = ebx + rd32(sp0 - 0x2cu);
+            wr32(sp0 - 0x5cu, t274);
+            t275 = ebx + rd32(sp0 - 0x28u);
+            wr32(sp0 - 0x60u, t275);
+            t276 = eax * 0x18u + rd32(esi + 0x76u);
+            wr32(sp0 - 0x64u, t276);
+            t277 = rd32(COW_IMG(0x10457550u)) + rd32(sp0 - 0x38u) * 4u;
+            wr32(sp0 - 0x68u, t277);
+            g->cf = eax * 0x18u + rd32(esi + 0x76u) < rd32(esi + 0x76u);
+            g->pf = PARITY((uint8_t)(eax * 0x18u + rd32(esi + 0x76u)));
+            g->af = (rd32(esi + 0x76u) ^ eax * 0x18u ^ eax * 0x18u + rd32(esi + 0x76u)) >> 4u & 1u;
+            g->zf = eax * 0x18u + rd32(esi + 0x76u) == 0u;
+            g->sf = (int32_t)(eax * 0x18u + rd32(esi + 0x76u)) < 0;
+            g->of = ((rd32(esi + 0x76u) ^ eax * 0x18u + rd32(esi + 0x76u)) & (eax * 0x18u ^ eax * 0x18u + rd32(esi + 0x76u))) >> 0x1fu;
+            g->esp = sp0 - 0x58u;
+            cow_cdecl(g, COW_IMG(0x100309b0u), 4, t277, t276, t275, t274);
+        }
+    COW_AT(1003097f)
+        t298 = rd32(sp0 - 0x14u) + 1u;
+        t299 = rd32(sp0 - 0x14u);
+        wr32(sp0 - 0x14u, t298);
+        wr32(sp0 - 0x18u, ebx + 0xcu);
+        if ((int32_t)(t299 + 1u) < (int32_t)rd32(esi + 0x60u))
+        {
+            loc_14 = t298;
+            loc_18 = ebx + 0xcu;
+            ebx = ebx + 0xcu;
+            goto L_10030750;
+        }
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_48 = rd32(sp0 - 0x48u);
+    }
+    COW_AT(1003099a)
+    g->ebx = loc_3c;
+    g->esi = loc_44;
+    g->edi = loc_48;
+    g->ebp = loc_40;
+    return;
+L_1003029c: ;
+    COW_AT(1003029c)
+    ecx = rd32(COW_IMG(0x1045b618u));
+    edx = rd32(sp0 - 0x14u);
+    loc_4 = rd32(sp0 - 4u);
+    loc_20 = rd32(sp0 - 0x20u);
+    loc_24 = rd32(sp0 - 0x24u);
+    loc_28 = rd32(sp0 - 0x28u);
+    loc_2c = rd32(sp0 - 0x2cu);
+    loc_c = rd32(sp0 - 0xcu);
+    loc_14 = rd32(sp0 - 0x14u);
+    loc_8 = rd32(sp0 - 8u);
+    loc_1c = rd32(sp0 - 0x1cu);
+    goto L_100302a6;
+L_10030438: ;
+    COW_AT(10030438)
+    edx = rd32(sp0 - 0x10u);
+    loc_3c = rd32(sp0 - 0x3cu);
+    loc_40 = rd32(sp0 - 0x40u);
+    loc_44 = rd32(sp0 - 0x44u);
+    loc_48 = rd32(sp0 - 0x48u);
+    loc_24 = rd32(sp0 - 0x24u);
+    loc_10 = rd32(sp0 - 0x10u);
+    loc_20 = rd32(sp0 - 0x20u);
+    loc_c = rd32(sp0 - 0xcu);
+    loc_8 = rd32(sp0 - 8u);
+    loc_28 = rd32(sp0 - 0x28u);
+    loc_30 = rd32(sp0 - 0x30u);
+    loc_2c = rd32(sp0 - 0x2cu);
+    goto L_1003043c;
+L_10030750: ;
+    COW_AT(10030750)
+    ecx = rd32(COW_IMG(0x1045b618u));
+    loc_3c = rd32(sp0 - 0x3cu);
+    loc_40 = rd32(sp0 - 0x40u);
+    loc_44 = rd32(sp0 - 0x44u);
+    loc_48 = rd32(sp0 - 0x48u);
+    loc_24 = rd32(sp0 - 0x24u);
+    loc_10 = rd32(sp0 - 0x10u);
+    loc_20 = rd32(sp0 - 0x20u);
+    loc_c = rd32(sp0 - 0xcu);
+    loc_8 = rd32(sp0 - 8u);
+    loc_28 = rd32(sp0 - 0x28u);
+    loc_30 = rd32(sp0 - 0x30u);
+    loc_2c = rd32(sp0 - 0x2cu);
+    goto L_10030756;
+}
+
+#ifdef COW_BLOCK_ENTRY
+/* BLOCK ENTRY (judge 14): the guest made to agree with what the unit assumes at a block, before both
+   sides start there (tools/cow/cowdiff.c, --pin-entry). 0: not a block the unit can start at. */
+int cow_entry_fix_1002f1d0(Guest* g, uint32_t at)
+{
+    const uint32_t sp0 = g->esp;
+    switch (at)
+    {
+    case 0x1002f1dcu:
+    {
+        uint32_t eax;
+        uint32_t ecx;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        self = g->esi;
+        in_edi = g->edi;
+        in_esi = rd32(sp0 - 4u);
+        g->esp = sp0 - 4u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f1e5u:
+    {
+        uint32_t eax;
+        uint32_t ecx;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        self = g->esi;
+        in_edi = g->edi;
+        g->esp = sp0 - 4u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f1edu:
+    {
+        uint32_t eax;
+        uint32_t ecx;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        self = g->esi;
+        in_edi = g->edi;
+        in_esi = rd32(sp0 - 4u);
+        g->esp = sp0 - 4u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f200u:
+    {
+        uint32_t eax;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        eax = g->eax;
+        self = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        esi = g->esi;
+        in_edi = g->edi;
+        g->esp = sp0;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f241u:
+    {
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_5c;
+        uint32_t loc_6c;
+        self = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        in_ebp = rd32(sp0 - 0x68u);
+        in_ebx = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f293u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_6c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        in_ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        in_ebx = rd32(sp0 - 0x64u);
+        self = rd32(sp0 - 0x5cu);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        g->esp = sp0 - 0x70u;
+        wr32(sp0 - 0x68u, in_ebp);
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f2d8u:
+    {
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_6c;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        in_ebp = rd32(sp0 - 0x68u);
+        in_ebx = rd32(sp0 - 0x64u);
+        self = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        g->esp = sp0 - 0x70u;
+        g->eax = 0u;
+        g->ebp = 0xffffffffu;
+        g->esi = 0xffffffffu;
+        wr32(sp0 - 0x3cu, 0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f2e6u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f2eau:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f313u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f331u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f33du:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f343u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f34bu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f360u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f36au:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f3c2u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f40cu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f442u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f446u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        g->esp = sp0 - 0x70u;
+        g->ebp = 0xffffffffu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f459u:
+    {
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_38;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        g->esp = sp0 - 0x70u;
+        g->eax = 0u;
+        g->ebp = 0xffffffffu;
+        wr32(sp0 - 0x3cu, 0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f467u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f47fu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f4cfu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f4efu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f4fcu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f508u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f52du:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f541u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f752u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f970u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f974u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f991u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f9a8u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f9cfu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002f9fcu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fa1cu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fa28u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fa32u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fa3au:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fa4fu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fa59u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002facau:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fb1du:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fb3du:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fb7au:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fb97u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fba7u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fbafu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fbdbu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fbf3u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1002fe40u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030062u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030066u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003007eu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_4c;
+        uint32_t loc_50;
+        uint32_t loc_54;
+        uint32_t loc_58;
+        uint32_t loc_5c;
+        uint32_t loc_64;
+        uint32_t loc_68;
+        uint32_t loc_6c;
+        uint32_t loc_70;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_70 = rd32(sp0 - 0x70u);
+        loc_6c = rd32(sp0 - 0x6cu);
+        loc_68 = rd32(sp0 - 0x68u);
+        loc_64 = rd32(sp0 - 0x64u);
+        loc_5c = rd32(sp0 - 0x5cu);
+        loc_58 = rd32(sp0 - 0x58u);
+        loc_54 = rd32(sp0 - 0x54u);
+        loc_50 = rd32(sp0 - 0x50u);
+        loc_4c = rd32(sp0 - 0x4cu);
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        g->esp = sp0 - 0x70u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100300b0u:
+    {
+        uint32_t eax;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_4;
+        eax = g->eax;
+        self = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        in_esi = g->esi;
+        in_edi = g->edi;
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100300b6u:
+    {
+        uint32_t eax;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_4;
+        eax = g->eax;
+        self = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        in_esi = g->esi;
+        in_edi = g->edi;
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100300bbu:
+    {
+        uint32_t eax;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_4;
+        eax = g->eax;
+        self = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        in_esi = g->esi;
+        in_edi = g->edi;
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100300c0u:
+    {
+        uint32_t eax;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_4;
+        eax = g->eax;
+        self = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        in_esi = g->esi;
+        in_edi = g->edi;
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030114u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_1c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x2cu);
+        in_esi = rd32(sp0 - 0x28u);
+        in_ebp = rd32(sp0 - 0x24u);
+        in_ebx = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        g->esi = 0u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030124u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x2cu);
+        in_esi = rd32(sp0 - 0x28u);
+        in_ebp = rd32(sp0 - 0x24u);
+        in_ebx = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030138u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x2cu);
+        in_esi = rd32(sp0 - 0x28u);
+        in_ebp = rd32(sp0 - 0x24u);
+        in_ebx = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030143u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x2cu);
+        in_esi = rd32(sp0 - 0x28u);
+        in_ebp = rd32(sp0 - 0x24u);
+        in_ebx = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030185u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_18;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_18 = rd32(sp0 - 0x18u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030189u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100301bbu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        g->esi = 0u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100301cdu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100301d7u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100301f8u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030205u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003024cu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_18;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_18 = rd32(sp0 - 0x18u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030256u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030290u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        wr32(sp0 - 0x10u, 0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003029cu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_18;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_10 = rd32(sp0 - 0x10u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100302a6u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100302bdu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100302d1u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100302dcu:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        g->af = (uint8_t)(0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030307u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030316u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030336u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030340u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030378u:
+    {
+        uint32_t eax;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t self;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003039bu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x2cu;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100303b0u:
+    {
+        uint32_t eax;
+        uint32_t edx;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_4;
+        eax = g->eax;
+        self = g->ecx;
+        edx = g->edx;
+        in_ebx = g->ebx;
+        in_ebp = g->ebp;
+        in_esi = g->esi;
+        in_edi = g->edi;
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003041cu:
+    {
+        uint32_t eax;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t in_ebp;
+        uint32_t in_ebx;
+        uint32_t self;
+        uint32_t in_edi;
+        uint32_t in_esi;
+        uint32_t loc_10;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_28;
+        uint32_t loc_4;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        self = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        in_edi = rd32(sp0 - 0x48u);
+        in_esi = rd32(sp0 - 0x44u);
+        in_ebp = rd32(sp0 - 0x40u);
+        in_ebx = rd32(sp0 - 0x3cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        g->ebx = 0u;
+        wr32(sp0 - 0x24u, self);
+        wr32(sp0 - 0x18u, 0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030438u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_18;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_18 = rd32(sp0 - 0x18u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003043cu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003045du:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030475u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003047au:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030482u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003049eu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100304a6u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030518u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030562u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        g->ebx = 0u;
+        wr32(sp0 - 0x18u, 0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030580u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030597u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100305d8u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100305fau:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030606u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030632u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030649u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100306e0u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100306e6u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030734u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        wr32(sp0 - 0x14u, 0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030750u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030756u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030771u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030792u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100307aau:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100307afu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100307bbu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100307d6u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100307dfu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        g->af = (uint8_t)(0u);
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030839u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030852u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030888u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100308aau:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100308b9u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x100308ebu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10030905u:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_2c;
+        uint32_t loc_30;
+        uint32_t loc_34;
+        uint32_t loc_38;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_38 = rd32(sp0 - 0x38u);
+        loc_34 = rd32(sp0 - 0x34u);
+        loc_30 = rd32(sp0 - 0x30u);
+        loc_2c = rd32(sp0 - 0x2cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003097fu:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    case 0x1003099au:
+    {
+        uint32_t eax;
+        uint32_t ebp;
+        uint32_t ebx;
+        uint32_t ecx;
+        uint32_t edi;
+        uint32_t edx;
+        uint32_t esi;
+        uint32_t loc_10;
+        uint32_t loc_14;
+        uint32_t loc_18;
+        uint32_t loc_1c;
+        uint32_t loc_20;
+        uint32_t loc_24;
+        uint32_t loc_28;
+        uint32_t loc_3c;
+        uint32_t loc_4;
+        uint32_t loc_40;
+        uint32_t loc_44;
+        uint32_t loc_48;
+        uint32_t loc_8;
+        uint32_t loc_c;
+        eax = g->eax;
+        ecx = g->ecx;
+        edx = g->edx;
+        ebx = g->ebx;
+        ebp = g->ebp;
+        esi = g->esi;
+        edi = g->edi;
+        loc_48 = rd32(sp0 - 0x48u);
+        loc_44 = rd32(sp0 - 0x44u);
+        loc_40 = rd32(sp0 - 0x40u);
+        loc_3c = rd32(sp0 - 0x3cu);
+        loc_28 = rd32(sp0 - 0x28u);
+        loc_24 = rd32(sp0 - 0x24u);
+        loc_20 = rd32(sp0 - 0x20u);
+        loc_1c = rd32(sp0 - 0x1cu);
+        loc_18 = rd32(sp0 - 0x18u);
+        loc_14 = rd32(sp0 - 0x14u);
+        loc_10 = rd32(sp0 - 0x10u);
+        loc_c = rd32(sp0 - 0xcu);
+        loc_8 = rd32(sp0 - 8u);
+        loc_4 = rd32(sp0 - 4u);
+        g->esp = sp0 - 0x48u;
+        (void)sp0;
+        return 1;
+    }
+    }
+    return 0;
+}
+#endif
+
+/* COW_ADAPTER BEGIN */
+void cow_adapter_1002f1d0(Guest* g)
+{
+    const uint32_t sp0 = COW_ENTRY_SP0(g);
+    cow_fn_1002f1d0(g);
+    g->esp = sp0;
+    rt_return(g, g->eax, 0u);
+}
+/* COW_ADAPTER END */

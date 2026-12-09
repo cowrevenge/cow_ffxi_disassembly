@@ -1,0 +1,89 @@
+{
+  "comment": "Hand-written cowdiff states for f_1022d290 (silver, 69/70 sites, contract strict, thiscall with eight stack arguments). The one site no state ever reached is the jump-table dispatch 0x1022d2e7: `t3 = [[0x1022d35c] + edx*4]`, and the harness's recompiler models that table with the three targets the unit's own switch lists (build/table_at.py read them from the image: index 0 -> 0x1022d2ee, 1 -> 0x1022d2f5, 2 -> 0x1022d2fc, 3 -> 0x1022d2f5; index 4 is past the table and is nop padding). edx is `[arg1+4]`, reached only when `[arg1+4] <= 3` (the `if (... > 3u)` at 0x1022d2c9 takes the other way out), and arg1 is the FIRST STACK ARGUMENT - which the state generator fuzzes, so every one of the 2000 states faulted reading [arg1] and the dispatch was never ticked. An out-of-range index would also trap RT_BADJUMP on the original (docs/cow/BADJUMP.md counts this unit among the 17). So these states name arg1 as a real object with an in-range index and the other seven arguments as writable bytes: the site is then reached the honest way, from the entry, through the branch that selects it, and both sides walk the same table entry. The unit's own cow_entry_fix_ also gained the nine blocks this session (the inputs the code overwrote are now said by their registers), but no block-start state is needed for the coverage: the entry reaches every one of them.",
+  "states": [
+    {
+      "note": "table index 1: [arg1+4] = 1, so the dispatch walks to 0x1022d2f5 (loc_4 = (uint8_t)self | 0x200); [arg1+8].bl is zero so 0x1022d301 takes the short way and [arg1+0x27] zero takes the 0x1022d323 branch out",
+      "nargs": 8,
+      "args": ["@arena+0x40", "@arena+0x400", "@arena+0x404", "@arena+0x408", "@arena+0x500", "@arena+0x40c", "@arena+0x410", "@arena+0x414"],
+      "regs": { "ecx": "0", "eax": "0", "ebx": "0", "edx": "0", "esi": "0", "edi": "0" },
+      "mem": [
+        { "where": "arena", "off": "0x40", "bytes": "10000000" },
+        { "where": "arena", "off": "0x44", "bytes": "01000000" },
+        { "where": "arena", "off": "0x48", "bytes": "00000000" },
+        { "where": "arena", "off": "0x4c", "bytes": "00000000" },
+        { "where": "arena", "off": "0x50", "bytes": "00000000" },
+        { "where": "arena", "off": "0x54", "bytes": "00000000" },
+        { "where": "arena", "off": "0x58", "bytes": "00000000" },
+        { "where": "arena", "off": "0x67", "bytes": "00" },
+        { "where": "arena", "off": "0x58", "bytes": "00" },
+        { "where": "arena", "off": "0x27", "bytes": "00000000" }
+      ]
+    },
+    {
+      "note": "table index 2, the one the entry's own logic hides: [arg1+4] = 2 makes 0x1022d2c2 store 0 back over it, so this is the dispatch with the selector still 2; [arg1+8].bl non-zero so 0x1022d30c runs the and bl,0xf0 / or bl,dl pair, [arg1+0x27] non-zero so 0x1022d31c reads [arg1+0x18] instead",
+      "nargs": 8,
+      "args": ["@arena+0x80", "@arena+0x420", "@arena+0x424", "@arena+0x428", "@arena+0x510", "@arena+0x42c", "@arena+0x430", "@arena+0x434"],
+      "regs": { "ecx": "0xff", "eax": "0", "ebx": "0x5a", "edx": "0", "esi": "0", "edi": "0" },
+      "mem": [
+        { "where": "arena", "off": "0x80", "bytes": "0f000000" },
+        { "where": "arena", "off": "0x84", "bytes": "02000000" },
+        { "where": "arena", "off": "0x88", "bytes": "7f000000" },
+        { "where": "arena", "off": "0x8c", "bytes": "00000000" },
+        { "where": "arena", "off": "0x90", "bytes": "00000000" },
+        { "where": "arena", "off": "0x94", "bytes": "00000000" },
+        { "where": "arena", "off": "0x98", "bytes": "2a" },
+        { "where": "arena", "off": "0xa7", "bytes": "01" }
+      ]
+    },
+    {
+      "note": "the dispatch itself, started at 0x1022d2e7 with edx ALREADY 2: from the entry that index cannot survive (0x1022d2c2 stores 0 over [arg1+4] when it is 2, so the walk below it always sees 0), which is why 0x1022d2fc - `mov byte ptr [esp + 0xd], 3`, the case that sets loc_4 = (uint8_t)self | 0x300 - is the one site no generated state ever ticked. The unit's cow_entry_fix_1022d290 says this block (judge 14): it takes ecx/edx/ebx/esi from the state and puts the three popped registers back where the epilogue will read them. The table entry the index selects is read from the image, so the original's `jmp [0x1022d35c + 2*4]` and the unit's `case 0x1022d2fcu` walk the same way out.",
+      "entry": "0x1022d2e7",
+      "nargs": 8,
+      "args": ["@arena+0x140", "@arena+0x460", "@arena+0x464", "@arena+0x468", "@arena+0x530", "@arena+0x46c", "@arena+0x470", "@arena+0x474"],
+      "regs": { "eax": "0", "ecx": "0x33", "edx": "2", "ebx": "0x77", "esi": "0", "edi": "0" },
+      "mem": [
+        { "where": "arena", "off": "0x140", "bytes": "0f000000" },
+        { "where": "arena", "off": "0x144", "bytes": "02000000" },
+        { "where": "arena", "off": "0x148", "bytes": "00000000" },
+        { "where": "arena", "off": "0x14c", "bytes": "00000000" },
+        { "where": "arena", "off": "0x150", "bytes": "00000000" },
+        { "where": "arena", "off": "0x154", "bytes": "00000000" },
+        { "where": "arena", "off": "0x158", "bytes": "00" },
+        { "where": "arena", "off": "0x167", "bytes": "00" }
+      ]
+    },
+    {
+      "note": "and the same block start with the byte at [arg1+8] non-zero and [arg1+0x27] non-zero, so the walk past 0x1022d2fc goes through 0x1022d30c (the and bl,0xf0 / or bl,dl pair) and 0x1022d31c (which reads [arg1+0x18]) instead of the short way out",
+      "entry": "0x1022d2e7",
+      "nargs": 8,
+      "args": ["@arena+0x180", "@arena+0x480", "@arena+0x484", "@arena+0x488", "@arena+0x540", "@arena+0x48c", "@arena+0x490", "@arena+0x494"],
+      "regs": { "eax": "0", "ecx": "0x0f", "edx": "2", "ebx": "0xf5", "esi": "0", "edi": "0" },
+      "mem": [
+        { "where": "arena", "off": "0x180", "bytes": "10000000" },
+        { "where": "arena", "off": "0x184", "bytes": "02000000" },
+        { "where": "arena", "off": "0x188", "bytes": "5c000000" },
+        { "where": "arena", "off": "0x18c", "bytes": "00000000" },
+        { "where": "arena", "off": "0x190", "bytes": "00000000" },
+        { "where": "arena", "off": "0x194", "bytes": "00000000" },
+        { "where": "arena", "off": "0x198", "bytes": "2a" },
+        { "where": "arena", "off": "0x1a7", "bytes": "01" }
+      ]
+    },
+    {
+      "note": "table index 0 (the fourth entry repeats 0x1022d2f5, so index 3 would prove the same walk): [arg1+4] = 0 selects 0x1022d2ee, and [arg1] under 16 so the `((int32_t)rd32(arg1) >= 16) - 1u & rd32(arg1)` mask at 0x1022d2e0 comes out as 0 rather than the object itself",
+      "nargs": 8,
+      "args": ["@arena+0xc0", "@arena+0x440", "@arena+0x444", "@arena+0x448", "@arena+0x520", "@arena+0x44c", "@arena+0x450", "@arena+0x454"],
+      "regs": { "ecx": "0x11", "eax": "0", "ebx": "0", "edx": "0", "esi": "0", "edi": "0" },
+      "mem": [
+        { "where": "arena", "off": "0xc0", "bytes": "0f000000" },
+        { "where": "arena", "off": "0xc4", "bytes": "00000000" },
+        { "where": "arena", "off": "0xc8", "bytes": "01000000" },
+        { "where": "arena", "off": "0xcc", "bytes": "00000000" },
+        { "where": "arena", "off": "0xd0", "bytes": "00000000" },
+        { "where": "arena", "off": "0xd4", "bytes": "00000000" },
+        { "where": "arena", "off": "0xd8", "bytes": "00" },
+        { "where": "arena", "off": "0xe7", "bytes": "00" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+ "comment": "synthesized by tools/cow/rise/seek.py through tools/cow/aim.py - states that take the branches random states do not; regenerated, never hand-edited",
+ "states": [
+  {
+   "note": "seek: starts at 10303a77",
+   "entry": "0x10303a77",
+   "args": [
+    "@heap+0x4040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "ebp": "0x0",
+    "edi": "heap+0x40"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "keep": "5c04289d451b5421:0:1"
+  },
+  {
+   "note": "seek: drives to 10303a77",
+   "args": [
+    "@heap+0x40",
+    "0",
+    "0",
+    "0"
+   ],
+   "stubs": [
+    {
+     "target": "0x10303456",
+     "eax": "heap+0xc040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ],
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x89",
+     "bytes": "01"
+    },
+    {
+     "where": "heap",
+     "off": "0x1c4",
+     "bytes": "&heap+0x4040"
+    },
+    {
+     "where": "heap",
+     "off": "0x4050",
+     "bytes": "&heap+0x8040"
+    }
+   ],
+   "keep": "5c04289de352cdd2:1:1"
+  },
+  {
+   "note": "aim: starts at block 10303a77, objects in ecx+esi+edi, arguments objects",
+   "args": [
+    "@heap+0x14040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "heap+0x8040",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10303a77",
+   "keep": "5c0428dced6d4a58:103:1"
+  },
+  {
+   "note": "aim: starts at block 10303a77, objects in eax+edx+esi+edi, arguments objects",
+   "args": [
+    "@heap+0x14040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "0x0",
+    "edx": "heap+0xc040",
+    "ebx": "0x0",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10303a77",
+   "keep": "5c0428e0a2ba247e:109:1"
+  },
+  {
+   "note": "aim: starts at block 10303a77, objects in ebx+esi+edi, arguments objects",
+   "args": [
+    "@heap+0x14040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x10040",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10303a77",
+   "keep": "5c0428e45806fea4:115:1"
+  },
+  {
+   "note": "aim: starts at block 10303a77, objects in eax+ecx+ebx+esi+edi, arguments objects",
+   "args": [
+    "@heap+0x14040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "heap+0x8040",
+    "edx": "0x0",
+    "ebx": "heap+0x10040",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10303a77",
+   "keep": "5c0428e80d53d8ca:121:1"
+  },
+  {
+   "note": "aim: starts at block 10303a77, objects in ecx+edx+ebx+esi+edi, arguments objects",
+   "args": [
+    "@heap+0x14040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "heap+0x8040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x10040",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10303a77",
+   "keep": "5c0428ebc2a0b2f0:127:1"
+  },
+  {
+   "note": "aim: starts at block 10303a77, objects in eax+ecx+edx, arguments objects (mended)",
+   "args": [
+    "@heap+0x1d8040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "heap+0x8040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x1dc040",
+    "edi": "heap+0x1d4040"
+   },
+   "entry": "0x10303a77",
+   "keep": "5c0428a54dec821e:13:1"
+  },
+  {
+   "note": "aim: starts at block 10303a77, objects in ecx+edx, arguments objects (mended)",
+   "args": [
+    "@heap+0x1d4040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "heap+0x1dc040",
+    "ecx": "heap+0x8040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x1d8040",
+    "edi": "heap+0x1d0040"
+   },
+   "entry": "0x10303a77",
+   "keep": "5c0428a4117d8ebc:11:1"
+  }
+ ],
+ "unit": "a110fa801cea3ff6f1aa654e603493855bd0876f"
+}

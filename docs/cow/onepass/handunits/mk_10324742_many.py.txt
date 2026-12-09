@@ -1,0 +1,92 @@
+"""Hand-built states for 10324742 - one case of a numeric-token scanner (638 B, 37 instructions).
+
+The entry is a byte-classifier: it looks at BL and hands the scanner's next state to the dispatcher at
+0x1032472f in EAX. It has no memory of its own beyond two writes to the CALLER's frame at [ebp-0x28] (the
+sign flag, 0 for '+' and 0x8000 for '-'), so a state has to supply three things and no more:
+
+  ebx  the character being classified (only the low byte is read, and the digit test is SIGNED)
+  edi  the scanner's cursor - the dispatcher reads *edi, so it has to point at bytes that exist
+  ebp  the caller's frame base - the '+'/'-' branches store through [ebp-0x28]
+
+`[0x103d023c] = 1` and `[0x103d0240] = 0x2e` are read out of the image (build/rawread.py), not assumed: the
+decimal point really is '.', and the mode word selects the single-threaded side of the dispatcher.
+
+Every path ends in a jump into another generated function, so the states that come back clean depend on that
+function returning - which is exactly what COWDIFF PINSTATE reports, state by state.
+
+  python build/mk_10324742_many.py && python build/try_pair.py 10324742 build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+CUR = 0x9000          # the scanner's cursor lives at heap+0x9000
+FRAME = 0x2100        # ebp: [ebp-0x28] = heap+0x20d8, inside the pinned block
+DIGITS = b'1234567890'
+
+
+def state(note, ch, cursor=DIGITS[:8], eax=0, edx=0, ebx=None, entry=None):
+    """one state. `ch` is the character BL holds; `cursor` is the byte string the scanner's EDI points at
+    (the dispatcher reads *edi before it switches on the state we hand it, so it has to be real bytes)."""
+    buf = bytearray(cursor[:32])
+    while len(buf) % 4:
+        buf += b'\x00'
+    mem = [{'where': 'heap', 'off': hex(CUR), 'bytes': bytes(buf).hex()}]
+    # the frame the two sign branches write through ([ebp-0x28]), plus room either side of it
+    mem.append({'where': 'heap', 'off': hex(FRAME - 0x40), 'bytes': (b'\x00' * 32).hex()})
+    st = {'note': note,
+          'args': ['0', '0', '0', '0'],
+          'regs': {'ebx': hex(ch if ebx is None else ebx),
+                   'edi': 'heap+0x%x' % CUR, 'ebp': 'heap+0x%x' % FRAME,
+                   'eax': hex(eax), 'edx': hex(edx)},
+          'mem': mem}
+    if entry:
+        st['entry'] = hex(entry)
+    return st
+
+
+S = []
+
+# every character class the entry tests, with the cursor left on a digit so the dispatcher has something to
+# consume (it reads *edi before it switches on the state we hand it)
+for ch, why in ((ord('0'), "'0' - the digit branch: state 3 and the cursor steps back"),
+                (ord('5'), "'5' - a digit that is not '0', so the 0x30 case is not taken first"),
+                (ord('9'), "'9' - the upper end of the signed digit test"),
+                (0x2e, "'.' - the decimal point from [0x103d0240]"),
+                (0x2b, "'+' - writes [ebp-0x28] = 0 and goes to state 2"),
+                (0x2d, "'-' - writes [ebp-0x28] = 0x8000 and goes to state 2"),
+                (ord('e'), "'e' - an exponent: not a digit, not a sign, so the not-a-digit handler"),
+                (0x20, "space - the same handler, a different leftover in eax"),
+                (0x00, "NUL - the end of the token")):
+    S.append(state('char %r' % chr(ch) if ch < 256 else 'char 0x%02x' % ch, ch, DIGITS[:8]))
+    S.append(state('char %02x on a NUL cursor' % ch, ch, b'\x00'))
+
+# the '0' character is special: it falls through to 1032480b, which forwards the value in EDX unchanged, so
+# EDX has to be observed
+for v in (0, 1, 7, 0x1000, 0xffffffff):
+    S.append(state("'0' forwarding edx=0x%08x" % v, ord('0'), DIGITS[:8], edx=v))
+
+# the signedness of the digit test, which an unsigned model would get wrong at the top of the byte
+for ch in (0x30, 0x31, 0x39, 0x3a, 0x7f, 0x80, 0xff):
+    S.append(state('boundary bl=0x%02x' % ch, ch, DIGITS[:8]) if ch < 0x80 else
+           state('high bl=0x%02x (signed: negative, so not a digit)' % ch, ch, DIGITS[:8]))
+
+# the block at 0x103249b2 has no in-range predecessor, so it is entered directly (judge 14)
+for a in (0, 9, 10, 11, 0xffffffff):
+    S.append(state('block 103249b2 with eax=%d' % a, ord('0'), DIGITS[:8], eax=a, entry=0x103249b2))
+
+# the cursor on each of the dispatcher's states, so the byte it reads behind us varies
+for n in range(1, 9):
+    S.append(state('cursor %d digits then NUL' % n, ord('1'), DIGITS[:n]))
+
+out = os.path.join('build', 'seeds_near', '10324742.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 10324742 written by hand (build/mk_10324742_many.py) - the entry reads '
+                          'only bl/edi/ebp/edx/eax, so these vary exactly those',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

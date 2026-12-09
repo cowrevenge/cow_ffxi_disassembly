@@ -1,0 +1,136 @@
+"""Hand-built states for 10281850 - the texture-handle cache (388 B, 123 instructions, 7 calls).
+
+Four knobs reach every branch:
+  [0x109a261c]  the live-record count: 0 -> take a new slot; a matching record -> the found path;
+                0x200 -> the "max 512 text" refusal, which is the only path that returns -1
+  a1            the first key AND the branch selector at 1028194f: zero creates the texture now (the virtual
+                call through [0x1066941c]'s slot 0x50), non-zero hands the record to 0x10281530
+  a4            the third key AND the format word: 4 -> 0x15, 3 -> 0x16, 2 -> 0x33, 1 -> 0x29 or 0x32 by
+                whether the device's 0x2d0 word is zero, anything else leaves the local at zero
+  EDI on entry  lands in the record's 0x1c word (the machine reads its own `push edi` slot back), so a
+                distinctive value there is what proves that field
+
+The virtual call follows the pairing rule: the object's vtable slot holds a FAKE address AND a --stub names
+that same FAKE, with pop 8 for its eight arguments. An unpaired FAKE same-crashes both sides and buys no
+coverage, because coverage from a state that did not end clean is thrown away.
+
+A heap address can only be NAMED in a pin, never written as a number (the base is the harness's own), so every
+pointer field here uses the address-of form: `"bytes": "&heap+0x2000"`.
+
+  python build/mk_10281850_many.py && python build/try_pair.py 10281850 build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+IMG = 0x10000000
+COUNT = 0x109a261c
+TABLE = 0x1099d61c             # the pointer the search starts from
+FIELD = 0x1099d618             # the table's real base (rec-4 of element 0)
+DEVICE = 0x1099d200            # -> the object whose +0x2d0 picks 0x29 / 0x32
+TEXTER = 0x1066941c            # -> the object with the vtable
+STRIDE = 0x28
+OBJ = 0x2000                   # heap+0x2000 the texturer object, +0x2100 its vtable
+DEV = 0x2400                   # heap+0x2400 the device, +0x2d0 the word it tests
+FAKE = 0xC0DE0010              # the slot-0x50 target, paired with the --stub below
+CHUNK = 8                      # dwords per mem write: a single write over ~32 bytes does not take
+
+
+def w(v):
+    return struct.pack('<I', v & 0xffffffff)
+
+
+def words(pairs, n):
+    """n dwords, taking the values from {index: int-or-bytes}"""
+    b = bytearray()
+    for i in range(n):
+        v = pairs.get(i, 0)
+        b += v if isinstance(v, (bytes, bytearray)) else w(v)
+    return bytes(b)
+
+
+def chunks(off, data):
+    """lay `data` at image offset `off`, in writes the harness will actually honour"""
+    return [{'where': 'image', 'off': hex(off + i), 'bytes': data[i:i + CHUNK * 4].hex()}
+            for i in range(0, len(data), CHUNK * 4)]
+
+
+def rec(a1, a2, a4, fmt=0xffffffff, h1=0, h2=0, tail=0, edi=0):
+    """one 0x28-byte record, in the machine's own field order"""
+    return words({0: a1, 1: a2, 2: a4, 3: h1, 4: h2, 5: fmt, 7: tail, 8: edi}, STRIDE // 4)
+
+
+def state(note, a1, a2, a4, count=0, recs=(), device_word=0, edi=0, create=False):
+    mem = chunks(COUNT - IMG, w(count))
+    if recs:
+        blob = b''.join(recs)
+        mem += chunks(TABLE - IMG, blob)
+        # rec-4 of element i is element i-1's last word, and element 0's sits one below the table, so the
+        # 102818ef store reaches the same window: lay the record bytes at FIELD as well
+        mem += chunks(FIELD - IMG, blob)
+    # the device pointer and, on the create path, the texturer object and its vtable
+    mem.append({'where': 'image', 'off': hex(DEVICE - IMG), 'bytes': '&heap+0x%x' % DEV})
+    mem.append({'where': 'heap', 'off': hex(DEV + 0x2d0), 'bytes': w(device_word).hex()})
+    if create:
+        mem.append({'where': 'image', 'off': hex(TEXTER - IMG), 'bytes': '&heap+0x%x' % OBJ})
+        mem.append({'where': 'heap', 'off': hex(OBJ), 'bytes': '&heap+0x%x' % (OBJ + 0x100)})
+        mem.append({'where': 'heap', 'off': hex(OBJ + 0x100 + 0x50), 'bytes': w(FAKE).hex()})
+    st = {'note': note,
+          'args': [hex(a1), hex(a2), '0', hex(a4)],
+          'regs': {'edi': hex(edi), 'ebx': '0', 'esi': '0', 'ebp': '0'},
+          'mem': mem}
+    if create:
+        st['stubs'] = [{'target': hex(FAKE), 'eax': '0x0', 'pop': '0x8', 'nargs': 8}]
+    return st
+
+
+S = []
+
+# ---- the refusal: the table is full --------------------------------------------------
+S.append(state('cache full -> "max 512 text", returns -1', 1, 2, 4, count=0x200))
+
+# ---- a fresh slot, every format selector ---------------------------------------------
+for a4, want in ((4, 0x15), (3, 0x16), (2, 0x33), (1, 0x29), (0, 0), (5, 0), (99, 0)):
+    S.append(state('new slot a4=%d -> the %02x format word, handed to 0x10281530' % (a4, want),
+                   0x11, 0x22, a4, count=0))
+# a4 == 1 with the device word non-zero takes the other half of the 0x29/0x32 pair
+S.append(state('new slot a4=1 with the device 0x2d0 word set -> 0x32', 0x11, 0x22, 1,
+               count=0, device_word=1))
+
+# ---- the create path (a1 == 0 selects it, because eax at 1028194f is a1) --------------
+S.append(state('create: a1=0 -> "creating texture", the slot-0x50 virtual call, EDI into rec+0x1c',
+               0, 0x22, 4, count=0, create=True, edi=0xA5A5A5A5))
+S.append(state('create: a1=0 a4=1 with the device word set', 0, 0x22, 1, count=0,
+               create=True, device_word=7, edi=0x5A5A5A5A))
+
+# ---- the found path: a record whose four search fields match ---------------------------
+for a4, want in ((4, 0x15), (2, 0x33), (1, 0x29)):
+    S.append(state('found: a matching record at index 0, a4=%d' % a4,
+                   0x11, 0x22, a4, count=1, recs=[rec(0x11, 0x22, a4, fmt=0xffffffff)]))
+# ... and ones it has to walk past, so the loop edge and the format-word rejection both run
+S.append(state('search misses one record then takes slot 1', 0x11, 0x22, 4, count=1,
+               recs=[rec(0x99, 0x88, 0x77, fmt=0xffffffff)]))
+S.append(state('search misses two records (the non -1 format word also rejects)',
+               0x11, 0x22, 4, count=2,
+               recs=[rec(0x99, 0x88, 0x77, fmt=0xffffffff), rec(0x11, 0x22, 4, fmt=0x15)]))
+S.append(state('search hits the SECOND record', 0x11, 0x22, 4, count=2,
+               recs=[rec(0x99, 0x88, 0x77, fmt=0xffffffff), rec(0x11, 0x22, 4, fmt=0xffffffff)]))
+
+# ---- the count is signed: a negative count skips the search loop entirely --------------
+S.append(state('count negative -> the search loop is skipped, slot 0 is taken', 0x11, 0x22, 4,
+               count=0xffffffff))
+
+# ---- a1 == 0 with a4 == 0: both selectors at once --------------------------------------
+S.append(state('a1=0 a4=0 -> create, format word left at zero', 0, 0, 0, count=0, create=True,
+               edi=0x12345678))
+
+out = os.path.join('build', 'seeds_near', '10281850.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 10281850 written by hand (build/mk_10281850_many.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

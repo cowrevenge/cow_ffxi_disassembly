@@ -1,0 +1,90 @@
+"""Hand-built states for 10320a3b - the import trampoline (13 B, 3 instructions).
+
+The entry reads two guest words and does nothing else:
+
+  [0x109b28c8]   the argument it pushes - pinned, and varied, because it is the only input the row has
+  [0x103292cc]   the import slot it calls through - deliberately NOT pinned: the prover binds the image's
+                 unbound hint/name slots to thunks before any state runs, and a pin that named something else
+                 would make both sides die in rt_call_indirect, which is agreement without being proof
+
+So a state is a value for the global, plus the entry's registers (the machine publishes them with REGS_STORE
+before the indirect call, so what the import sees is part of the state).
+
+The argument is most often a pointer into zeroed heap or stack, because the import may well dereference it - a
+plain integer would make every state a same-crash and the row would sit at `no clean state` while being
+perfectly modelled. A handful of scalars are kept for the case where it is a flag or a count, and each shape is
+repeated because the clean floor (GOLD_CLEAN=100 comparable states) has to be carried by the designed set: the
+pinned states run first, and the row breaks out as soon as it has them with every block reached.
+
+  python build/mk_10320a3b_many.py && python build/try_pair.py 10320a3b build/handunits
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+GLOBAL = 0x109b28c8
+IMG = 0x10000000
+BUF = 0x3000            # a zeroed buffer the import may dereference
+
+
+def w(v):
+    import struct
+    return struct.pack('<I', v & 0xffffffff).hex()
+
+
+def state(note, arg, extra_regs=None):
+    """One state. `arg` is what the guest word at 0x109b28c8 holds when the entry runs: either a scalar or the
+    address-of form for a buffer the import may dereference."""
+    mem = [{'where': 'heap', 'off': hex(BUF), 'bytes': ('00' * 0x20)}]
+    if isinstance(arg, str):
+        value = arg.replace('@', '&')             # the address-of form: bytes '&heap+0x3000' writes the
+                                                  # ADDRESS of that region, which is what the pushed argument
+                                                  # has to be for the import to dereference it
+    else:
+        value = w(arg)
+    mem.append({'where': 'image', 'off': hex(GLOBAL - IMG), 'bytes': value})
+    return {'note': note,
+            'args': ['0', '0', '0', '0'],
+            'regs': dict({'eax': '0', 'ecx': '0', 'edx': '0', 'ebx': '0',
+                          'esi': '0', 'edi': '0', 'ebp': '0'}, **(extra_regs or {})),
+            'mem': mem}
+
+
+S = []
+
+# ---- the argument as a pointer the import can dereference ---------------------------------
+for i, where in enumerate(('@heap+0x%x' % BUF, '@heap+0x%x' % (BUF + 0x100), '@stack+0x20',
+                           '@stack+0x40', '@heap+0x%x' % (BUF + 0x200))):
+    S.append(state('argument = %s' % where, where,
+                   extra_regs={'eax': hex(i), 'edi': '0x103467b0'}))
+
+# ---- the argument as a scalar (a flag, a count, a handle) ----------------------------------
+for v in (0, 1, 2, 3, 4, 7, 8, 0x10, 0x20, 0x100, 0x1000, 0xffff, 0xffffffff, 0x80000000,
+          0x7fffffff, 0x0099fffc, 0x103d023c, 12, 24, 60):
+    S.append(state('argument = %#x' % v, v))
+
+# ---- the entry registers, because REGS_STORE hands them to the import ----------------------
+for i, regs in enumerate(({'eax': '0x1'}, {'ecx': '0x0099fffc'}, {'edx': '0x80000000'},
+                          {'ebx': '0x103467b0'}, {'esi': 'heap+0x%x' % BUF},   # --pin-reg takes the BARE region
+                          {'edi': '0xffffffff'}, {'ebp': 'stack+0x40'},
+                          {'eax': '0xffffffff', 'ecx': '0xffffffff', 'edx': '0xffffffff'},
+                          {'ebx': '0x1031b24e', 'esi': '0x10320a47'},
+                          {'eax': '0', 'ecx': '1', 'edx': '2', 'ebx': '3', 'esi': '4', 'edi': '5'})):
+    S.append(state('entry registers set %d: %s' % (i, ','.join(sorted(regs))), 0, extra_regs=regs))
+
+# ---- repeats: each state restores the world, so a second identical call is a real test that
+# ---- the import answered the same way twice (a shim with internal state would show up here)
+for i in range(20):
+    S.append(state('repeat pointer argument %d' % i, '@heap+0x%x' % BUF))
+for i in range(20):
+    S.append(state('repeat scalar argument %d' % i, i))
+
+out = os.path.join('build', 'seeds_near', '10320a3b.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 10320a3b written by hand (build/mk_10320a3b_many.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

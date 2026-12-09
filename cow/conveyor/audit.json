@@ -1,0 +1,74 @@
+{
+ "judge": "1650084a7206",
+ "kill_rate": 100.0,
+ "kinds": {
+  "bump-constant": {
+   "blind": 0,
+   "killed": 7,
+   "missed": 0,
+   "unresolved": 1
+  },
+  "bump-return": {
+   "blind": 0,
+   "killed": 4,
+   "missed": 0,
+   "unresolved": 0
+  },
+  "drop-store": {
+   "blind": 0,
+   "killed": 4,
+   "missed": 0,
+   "unresolved": 0
+  },
+  "flip-compare": {
+   "blind": 0,
+   "killed": 3,
+   "missed": 0,
+   "unresolved": 0
+  },
+  "pop-more": {
+   "blind": 0,
+   "killed": 7,
+   "missed": 0,
+   "unresolved": 0
+  },
+  "ret-flip": {
+   "blind": 0,
+   "killed": 5,
+   "missed": 0,
+   "unresolved": 0
+  },
+  "stray-store": {
+   "blind": 0,
+   "killed": 8,
+   "missed": 0,
+   "unresolved": 0
+  }
+ },
+ "line": "AUDIT OK: must-kill 20 of 20 died at once; logic 18 killed; 0 missed at the standard depth; 1 unresolved; logic kill rate 100.0% of 18 resolved; 20 unit(s) sampled",
+ "logic": {
+  "killed": 18,
+  "made": 19,
+  "missed": [],
+  "unresolved": [
+   {
+    "blocks": "16/16",
+    "contract": "strict",
+    "entry": "100f04d0",
+    "kind": "bump-constant",
+    "line": "if (rd32(COW_IMG(0x104df771u)) != 0u)",
+    "tier": "gold",
+    "why": ""
+   }
+  ]
+ },
+ "must": {
+  "blind": [],
+  "died": 20,
+  "made": 20
+ },
+ "reading": "blind: wrong on every input and it passed twice - the judge is not comparing. missed: passed the standard depth, failed with every state run - a real bug the judge let through. unresolved: passed both - no difference a caller can see, or none these inputs reach; `line` is the changed line.",
+ "result": "OK",
+ "units": 20,
+ "when": "2026-12-09 12:43:40"
+}

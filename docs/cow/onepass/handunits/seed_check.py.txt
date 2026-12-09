@@ -1,0 +1,44 @@
+"""Why did the prover run this row with NO pins?
+
+Table mode gets its pins from the generated batch header, and a seed file the loader cannot read quietly
+becomes `pinned=0` with every state fuzzed - which looks exactly like "this row has no clean state". This
+loads cow/seeds/<entry>.json (and build/seeds_near/<entry>.json if that is what is installed) through
+tools/cow/cowdiff.py's own _seed_states and says what the harness would actually see.
+
+  python build/seed_check.py 102bc97e
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+import cowdiff                                                     # noqa: E402
+
+e = sys.argv[1].lower().replace('0x', '')
+for p in (os.path.join('cow', 'seeds', '%s.json' % e),
+          os.path.join('build', 'seeds_near', '%s.json' % e)):
+    if not os.path.isfile(p):
+        print('%s: absent' % p)
+        continue
+    try:
+        doc = json.load(open(p, encoding='utf-8'))
+    except Exception as exc:                                        # noqa: BLE001
+        print('%s: DOES NOT PARSE: %s' % (p, exc))
+        continue
+    print('%s: %d states, %d B' % (p, len(doc.get('states', [])), os.path.getsize(p)))
+    try:
+        built = cowdiff._seed_states(doc)
+        print('   _seed_states -> %d pin command lines' % len(built))
+        for note, cmd in built[:1]:
+            print('   first: %s' % note)
+            print('   cmd: %s' % ' '.join(cmd)[:600])
+    except Exception as exc:                                        # noqa: BLE001
+        print('   _seed_states RAISED: %r  <-- the harness would run this row unpinned' % exc)
+    try:
+        print('   stub_targets -> %s' % (cowdiff.stub_targets(e),))
+    except Exception as exc:                                        # noqa: BLE001
+        print('   stub_targets RAISED: %r' % exc)

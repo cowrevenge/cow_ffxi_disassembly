@@ -1,0 +1,287 @@
+{
+ "date": "2026-12-09",
+ "judge": "1650084a7206",
+ "note": "rows closed by BEST GUESS, not judge-proven. Never counted as proven C. See worklog 409-410.",
+ "rows": {
+  "1000d400": {
+   "blocks": "29/170",
+   "clean": 1430,
+   "judge_said": "weak",
+   "note": "needs the guest EFLAGS/CPUID model (the ID bit cannot survive pushfd/popfd) - ask V",
+   "size": 504,
+   "states": 2000,
+   "unit": true
+  },
+  "100dbf20": {
+   "blocks": "61/64",
+   "clean": 1299,
+   "judge_said": "silver",
+   "note": "hand unit; 3 sites are runtime-dead (both clamp arms unreachable) - ask U (dead_sites)",
+   "size": 175,
+   "states": 2008,
+   "unit": true
+  },
+  "10128507": {
+   "blocks": "73/98",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "NOT a function start: the previous entry jumps into its middle; pops ebp it never pushes",
+   "size": 285,
+   "states": 2010,
+   "unit": true
+  },
+  "101c2ef9": {
+   "blocks": "43/70",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "NOT a function start: the previous entry jumps into its middle; pops ebp it never pushes",
+   "size": 209,
+   "states": 2000,
+   "unit": true
+  },
+  "1020f210": {
+   "blocks": "6/6",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "no clean state; coverage 6/6 complete; the flow walk abandons (ask X) and samecrash never reaches 100",
+   "size": 17,
+   "states": 2000,
+   "unit": true
+  },
+  "102bcb20": {
+   "blocks": "48/48",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "instrumented original ends in RT_BADJUMP at a byte no range owns (libpng/D3DX8 region)",
+   "size": 124,
+   "states": 339,
+   "unit": true
+  },
+  "102cc6d0": {
+   "blocks": "181/181",
+   "clean": 21,
+   "judge_said": "fail/memory",
+   "note": "ATRAC3 filter bank: memory mismatch on float payloads; coverage 181/181, waits on the x87 model",
+   "size": 604,
+   "states": 2000,
+   "unit": true
+  },
+  "102cea40": {
+   "blocks": "130/130",
+   "clean": 18,
+   "judge_said": "fail/memory",
+   "note": "ATRAC3 filter bank: memory mismatch on float payloads; coverage 130/130, waits on the x87 model",
+   "size": 450,
+   "states": 2000,
+   "unit": true
+  },
+  "102dbb3e": {
+   "blocks": "6/12",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "recomp fall-through/range class: side A traps on a byte no range owns",
+   "size": 27,
+   "states": 2000,
+   "unit": true
+  },
+  "102dc580": {
+   "blocks": "4/4",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "no clean state; coverage 4/4 complete; side A traps, samecrash never reaches the door",
+   "size": 11,
+   "states": 230,
+   "unit": true
+  },
+  "102e74df": {
+   "blocks": "20/26",
+   "clean": 2000,
+   "judge_said": "silver",
+   "note": "needs CPUID to report extended leaves (mov eax,0x80000000; cpuid) - ask V",
+   "size": 56,
+   "states": 2000,
+   "unit": true
+  },
+  "102ef234": {
+   "blocks": "14/14",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "recomp fall-through/range class: side A traps on a byte no range owns",
+   "size": 29,
+   "states": 216,
+   "unit": true
+  },
+  "10315136": {
+   "blocks": "4/4",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT (ask X)",
+   "size": 11,
+   "states": 2000,
+   "unit": true
+  },
+  "10315da2": {
+   "blocks": "4/4",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT (ask X)",
+   "size": 11,
+   "states": 2000,
+   "unit": true
+  },
+  "10316dae": {
+   "blocks": "10/10",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT (ask X: the flow walk abandons, so noreturn() says False)",
+   "size": 12,
+   "states": 2000,
+   "unit": true
+  },
+  "10317251": {
+   "blocks": "5/9",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: the R60nn runtime-error reporter (searches the table at 0x103d2ea8)",
+   "size": 23,
+   "states": 2000,
+   "unit": true
+  },
+  "10317730": {
+   "blocks": "0/11",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "no clean state; return-address-slot gate (ask P)",
+   "size": 31,
+   "states": 2000,
+   "unit": true
+  },
+  "10319fc8": {
+   "blocks": "0/33",
+   "clean": 0,
+   "judge_said": "noisy/memory",
+   "note": "MSVC 6 CRT: TlsAlloc path (ask S: g_tls_used not restored between sides)",
+   "size": 84,
+   "states": 2000,
+   "unit": true
+  },
+  "1031ae50": {
+   "blocks": "5/16",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: ftst/fnstsw classify tail; the gate needs the IE bit, never set by the model",
+   "size": 47,
+   "states": 2000,
+   "unit": true
+  },
+  "1031b22b": {
+   "blocks": "0/17",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: FPU control-word probe; the gate needs fnstsw to set PE, which the model never does",
+   "size": 42,
+   "states": 2000,
+   "unit": true
+  },
+  "1031b616": {
+   "blocks": "0/31",
+   "clean": 0,
+   "judge_said": "noisy/memory",
+   "note": "MSVC 6 CRT: HeapCreate path (ask S: g_next_heap not restored between sides)",
+   "size": 93,
+   "states": 2000,
+   "unit": true
+  },
+  "10320a3b": {
+   "blocks": "4/4",
+   "clean": 12,
+   "judge_said": "noisy/eax",
+   "note": "MSVC 6 CRT: SetUnhandledExceptionFilter path (ask S: g_top_filter)",
+   "size": 13,
+   "states": 2000,
+   "unit": true
+  },
+  "10321738": {
+   "blocks": "3/3",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: termination-family tail",
+   "size": 8,
+   "states": 2000,
+   "unit": true
+  },
+  "1032179f": {
+   "blocks": "3/3",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: termination-family tail",
+   "size": 8,
+   "states": 2000,
+   "unit": true
+  },
+  "1032181c": {
+   "blocks": "20/25",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: scoped body calling the _ptd hook at [eax+0x60] under SEH",
+   "size": 72,
+   "states": 2000,
+   "unit": true
+  },
+  "10321868": {
+   "blocks": "6/6",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: _except_handler3 epilog stub handing off to the R60nn reporter",
+   "size": 21,
+   "states": 2000,
+   "unit": true
+  },
+  "10321895": {
+   "blocks": "21/22",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: scoped body calling the report hook global [0x103d2ea0] under SEH",
+   "size": 61,
+   "states": 2000,
+   "unit": true
+  },
+  "103218d6": {
+   "blocks": "6/6",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC 6 CRT: _except_handler3 epilog stub handing off to the CRT term tail",
+   "size": 21,
+   "states": 2000,
+   "unit": true
+  },
+  "10321bf1": {
+   "blocks": "120/133",
+   "clean": 1999,
+   "judge_said": "noisy/memory",
+   "note": "MSVC 6 CRT __crtGetEnvironmentStringsA: the two sides disagree about memory A allocated (--self)",
+   "size": 306,
+   "states": 2000,
+   "unit": true
+  },
+  "10326e60": {
+   "blocks": "28/28",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC C++ library std_Xlen (throws length_error): RT_BADJUMP, recomp range class",
+   "size": 89,
+   "states": 2000,
+   "unit": true
+  },
+  "1032708c": {
+   "blocks": "28/28",
+   "clean": 0,
+   "judge_said": "fail/no clean state",
+   "note": "MSVC C++ library std_Xran (throws out_of_range): RT_BADJUMP, recomp range class",
+   "size": 89,
+   "states": 2000,
+   "unit": true
+  }
+ },
+ "verdicts_refreshed": true
+}

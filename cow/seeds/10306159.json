@@ -1,0 +1,65 @@
+{
+ "comment": "hand states for 10306159 (the two-mode byte coder). The image byte at 0x103ce448 picks the mode, and each mode's inner decode loop (1030622d, 10306348) was never on a clean path because every word it reads comes from a chain the fuzz cannot name: arg1 -> the object at +0x1a0 -> four table pointers, arg1+0x5c (whose low three bits are the inner count), arg2 -> three descriptor dwords, and arg4 -> a cursor the body walks with rd32(). One object per role, each pointing at one shared zeroed block (heap+0x9c00), makes every derived index 0 and every read land in committed memory, and the call to 0x10305db3 is answered so the tail after it is verified instead of faulted.",
+ "states": [
+  {
+   "note": "hand: the mode the byte at 0x103ce448 SELECTS (nonzero) - walks 103061ae..1030622d and its decode loop",
+   "entry": "0x10306159",
+   "nargs": 6,
+   "args": ["@heap+0x9000", "@heap+0x9200", "0", "@heap+0x9d00", "1", "0"],
+   "regs": {
+    "eax": "0", "ecx": "0", "edx": "0", "ebx": "0", "esi": "0", "edi": "0", "ebp": "0"
+   },
+   "stubs": [
+    { "target": "0x10305db3", "eax": "heap+0x9c00", "pop": "0", "nargs": 5 }
+   ],
+   "mem": [
+    { "where": "image", "off": "0x3ce448", "bytes": "01" },
+    { "where": "heap", "off": "0x905c", "bytes": "01000000" },
+    { "where": "heap", "off": "0x911c", "bytes": "&heap+0x9600" },
+    { "where": "heap", "off": "0x91a0", "bytes": "&heap+0x9300" },
+    { "where": "heap", "off": "0x9200", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9204", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9208", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9308", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x930c", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x9310", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x9314", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x9c00", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9d00", "bytes": "&heap+0x9500" },
+    { "where": "heap", "off": "0x9500", "bytes": "00000000" },
+    { "where": "heap", "off": "0x9600", "bytes": "00000000" },
+    { "where": "heap", "off": "0x9700", "bytes": "00000000000000000000000000000000" }
+   ]
+  },
+  {
+   "note": "hand: the mode the byte at 0x103ce448 does NOT select (zero) - walks 1030629b..103062fe and its decode loop to 1030635e",
+   "entry": "0x10306159",
+   "nargs": 6,
+   "args": ["@heap+0x9000", "@heap+0x9200", "0", "@heap+0x9d00", "1", "0"],
+   "regs": {
+    "eax": "0", "ecx": "0", "edx": "0", "ebx": "0", "esi": "0", "edi": "0", "ebp": "0"
+   },
+   "stubs": [
+    { "target": "0x10305db3", "eax": "heap+0x9c00", "pop": "0", "nargs": 5 }
+   ],
+   "mem": [
+    { "where": "image", "off": "0x3ce448", "bytes": "00" },
+    { "where": "heap", "off": "0x905c", "bytes": "01000000" },
+    { "where": "heap", "off": "0x911c", "bytes": "&heap+0x9600" },
+    { "where": "heap", "off": "0x91a0", "bytes": "&heap+0x9300" },
+    { "where": "heap", "off": "0x9200", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9204", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9208", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9308", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x930c", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x9310", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x9314", "bytes": "&heap+0x9700" },
+    { "where": "heap", "off": "0x9c00", "bytes": "&heap+0x9c00" },
+    { "where": "heap", "off": "0x9d00", "bytes": "&heap+0x9500" },
+    { "where": "heap", "off": "0x9500", "bytes": "00000000" },
+    { "where": "heap", "off": "0x9600", "bytes": "00000000" },
+    { "where": "heap", "off": "0x9700", "bytes": "00000000000000000000000000000000" }
+   ]
+  }
+ ]
+}

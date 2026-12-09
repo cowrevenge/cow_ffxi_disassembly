@@ -1,0 +1,70 @@
+"""Is the 0x10488f3c disagreement my unit, or is it a global that is not restored between states?
+
+The same image word, at the same address, poisoned two unrelated rows (10139b00's string helpers and
+10152150's message registry), and the pair of values printed for it CHANGED between runs of the same binary:
+`44ef32af/53dfbda7` then `0d6b6d9f/f33bd0c1`. A deterministic model cannot do that. The WORLD FIX comment in
+cowdiff.c says the judge restores every page committed when the snapshot is taken - so a page committed LATER
+(lazily, by a callee) is not in the snapshot, carries side A's evolution into side B, and carries from every
+state into the next.
+
+Test: run ONE state N times. The states are identical, so any difference in the reported value between them is
+by construction not the unit's fault - it is state leaking across the boundary the judge is supposed to restore.
+
+  python build/repeat_state.py 10152150 build/handunits
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import cow_row_state as R                                       # noqa: E402
+
+E = sys.argv[1].lower().replace('0x', '')
+SRCDIR = sys.argv[2] if len(sys.argv) > 2 else 'build/handunits'
+N = int(os.environ.get('N', '6'))
+
+one = json.load(open(os.path.join('build', 'seeds_near', '%s.json' % E), encoding='utf-8'))['states']
+# pick a state that reaches the callees (a text pointer set), so the writer runs
+pick = next((s for s in one if any('heap+0x9000' in str(a) for a in s.get('args', []))), one[0])
+reps = []
+for i in range(N):
+    s = json.loads(json.dumps(pick))
+    s['note'] = 'repeat %d of the same state (build/repeat_state.py)' % i
+    reps.append(s)
+
+unit = os.path.join('src', 'lifted', 'cow_%s.c' % E)
+seed = os.path.join('cow', 'seeds', '%s.json' % E)
+bak = seed + '.repeat_bak'
+had = os.path.isfile(seed)
+try:
+    shutil.copy2(os.path.join(SRCDIR, 'cow_%s.c' % E), unit)
+    if had:
+        shutil.copyfile(seed, bak)
+    with open(seed, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump({'comment': 'the same state repeated (build/repeat_state.py)', 'states': reps},
+                  fh, indent=1)
+    scratch = os.path.join('build', 'scratch_%s.json' % E)
+    if os.path.isfile(scratch):
+        os.remove(scratch)
+    R.drop_stale_chunk(E)
+    R.cmd_grade(E)
+    out = R._run(E, str(N + 2), COWDIFF_PINS=1)
+    open(os.path.join('build', 'repeat_%s.txt' % E), 'w', encoding='utf-8').write(out)
+    for line in out.split('\n'):
+        if 'PINSTATE' in line or 'COWDIFF FAIL' in line or 'COWDIFF PASS' in line:
+            print('  %s' % line.strip()[:260])
+finally:
+    if os.path.isfile(unit):
+        os.remove(unit)
+    if had:
+        shutil.move(bak, seed)
+    elif os.path.isfile(seed):
+        os.remove(seed)
+    print('tree after restore: %s' % (subprocess.run(['git', 'status', '--porcelain'],
+                                                     capture_output=True, text=True).stdout.strip()
+                                      or 'CLEAN'))

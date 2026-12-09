@@ -1,0 +1,31 @@
+# Parked lift patterns - measured, and not fixable by the change the queue suggests.
+# Remove a line to offer the pattern again. See tools/cow/loopy/patterns.py for the ranking.
+
+# partial_register_write (residue ~2,184): the width model already landed and released the liftable part
+# (~2,260 units, 86% of those that compile). The residue is NOT mis-alignment: a 200-unit census
+# (tools/cow/ghidra/lift_partial_diag.py) shows ~200/200 with n_C = 0 - Ghidra discarded registers the
+# generated body writes repeatedly (mostly eax), and returns are bare, so no assignment exists to align.
+# Releasing them ships wrong eax. Needs the generated body used as SEMANTICS, not as plumbing.
+partial_register_write
+
+# argcount_mismatch (~2,134): parked 2026-11-07 after measuring, not after guessing. The refusal fires only
+# while a call site's pushed words are guessed. Census of 250 refused units (lift_pushdiag.py): of ~1,300
+# sites, 1,095 guessed as 'unnameable'. What wrote the register we could not name (last write BEFORE the
+# call - the first version of that census said 528 'pop', which was my own bug: it took the last write
+# ANYWHERE, so epilogue pops after the call shadowed the real producer):
+#   lea <r>,[esp+IMM] ~180   g->esp at the call is wrong, the pushes move it
+#   mov <r>,dwordptr[...] ~110  memory operand - _operand_expr refuses it on purpose, and rightly
+#   mov <r>,<r> ~90              poisoned transitively by one unnameable source
+#   pop <r> ~97, never-written ~41
+# So the fix is materialising each pushed word into a local at PUSH time, which the lifted body cannot
+# express in general (Ghidra turned the pushes into call arguments; there is no push position to place a
+# statement at). That is a design change, not a pattern tweak. The two cheap answers were both tried and
+# both failed: g->reg fallback = 20/207 = 10% pass; 'never written' narrowing = 837->833, a no-op.
+argcount_mismatch
+# x87_not_modelled (1,605) parked 2026-11-07. Every sub-form is named and priced, and none is a knob turn:
+# the first slice (shallow scratch) shipped, the two cheap widenings were measured and killed (depth 2: 2 of
+# 1,605; fild: 46 of 300 admitted, then 2 of 17 PASSED the proof even after the int32_t cast rule shipped),
+# and the rest each need separate design - a real FP-stack model, the condition codes for fcom/fcomp,
+# helpers layout/x87.h does not have, control-word rounding for fistp. Unpark when one of those is designed,
+# not before. See cow/wip/loop-notes.md and the queue action, which records the same.
+x87_not_modelled

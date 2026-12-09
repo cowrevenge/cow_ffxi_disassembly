@@ -1,0 +1,96 @@
+"""Candidate states for 10128507 (285 B, 97 insns, 2 cdecl calls, contract ret=strict).
+
+What the machine needs to be handed, from the instructions (tools/cow/cow_row_facts.py 10128507):
+
+    eax on entry        = the number of units to produce (the loop runs while i < eax-1 ... it stores eax-1
+                          in [sp0+0x10] and compares the counter against it)
+    ebp on entry        = the 16-bit OUTPUT POINTER (never set here - this is the `unaff_EBP` the lifter
+                          refuses the row for)
+    [sp0+8]  (arg2)     = the input string
+    [sp0+0x14] (arg5)   = a byte buffer the copy path advances, [sp0+0x18] (arg6) its remaining count
+    [sp0+0xc]/[sp0+0x10] = the loop counter and limit, which the entry KEEPS IN THE CALLER'S ARGUMENT SLOTS
+    arg1 ([sp0+4])      = becomes the return address, because 3 pushes meet 4 pops and a `ret`
+
+Escape bytes are chosen so the class table at 0x1012863c (read, not guessed: [0,1,5*43,2,2,2,3,3,3,2,4,144...])
+lands on each of the six in-range cases, plus the `ja` fall-through: the index is `(signed)byte + 5`, so
+0xfb->0, 0xfc->1, 0x00->5, 0x28->2, 0x2b->3, 0x2e->4, 0x39->62 (>0x3d, the ja path).
+
+Pins are laid down in <=32-byte chunks - a single mem write longer than that does not take (learned on
+1002cb80, where everything past 0x9020 faulted with code=e000000e).
+
+  python build/mk_10128507_seed.py && python build/try_pair.py 10128507 build/handunits
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+IN, OUT16, OUTB = 0x9000, 0x9400, 0x9600
+
+
+def chunks(base, data, size=16):
+    """one `mem` entry per `size` bytes - a single long pinned write does not take"""
+    out = []
+    for c in range(0, len(data), size):
+        out.append({'where': 'heap', 'off': '0x%x' % (base + c), 'bytes': data[c:c + size]})
+    return out
+
+
+def hx(b):
+    return bytes(b).hex()
+
+
+def state(label, inp, count=4, edx='0x0', a5=True, a6=8, out16_fill=None):
+    mem = chunks(IN, hx(inp + [0x00, 0x00, 0x00]))
+    if out16_fill is not None:
+        mem += chunks(OUT16, hx(out16_fill))
+    return {'note': 'manual 10128507: ' + label,
+            'args': ['0', '@heap+0x%x' % IN, '0', '0',
+                     ('@heap+0x%x' % OUTB) if a5 else '0', str(a6)],
+            'regs': {'eax': str(count), 'ecx': 'heap+0x2000', 'edx': edx,
+                     'ebx': 'heap+0x2100', 'esi': 'heap+0x2100', 'edi': 'heap+0x2100',
+                     'ebp': 'heap+0x%x' % OUT16},
+            'mem': mem}
+
+
+cands = []
+# the immediate exits
+cands.append(state('count-1 == 0: the tail only', [0x41], count=1))
+cands.append(state('empty input: tail with i == 0', [0x00], count=3))
+# the two complement forms
+cands.append(state('0x1e form (edx = 0xff00 - eax)', [0x1e, 0x41, 0x00], count=3, edx='0x12345678'))
+cands.append(state('0x1f form (edx = 0xfe00 - eax)', [0x1f, 0x22, 0x00], count=3))
+# each in-range class of the 0x7f escape: index = (signed)byte + 5
+for byte, cls in ((0xfb, 0), (0xfc, 1), (0x00, 5), (0x28, 2), (0x2b, 3), (0x2e, 4)):
+    cands.append(state('0x7f class %d' % cls, [0x7f, byte, 0x41, 0x00], count=4,
+                       out16_fill=[0x11, 0x22, 0x33, 0x44]))
+# the ja path (index 62 > 0x3d) and a couple of out-of-range classes for the same-crash path
+cands.append(state('0x7f with index 62: the ja path (edx untouched)', [0x7f, 0x39, 0x41, 0x00], count=3,
+                   edx='0xdeadbeef'))
+# the generic path, with and without the byte copy enabled
+cands.append(state('generic chars, no copy (a5 = 0)', [0x41, 0x42, 0x00], count=3, a5=False))
+cands.append(state('generic chars, copy enabled (a5, a6=8)', [0x41, 0x42, 0x00], count=3, a6=8))
+cands.append(state('generic chars, copy budget 1', [0x41, 0x42, 0x00], count=3, a6=1))
+cands.append(state('generic chars, copy budget 0', [0x41, 0x42, 0x00], count=3, a6=0))
+# class 1 sets bl, so the NEXT iteration's generic path takes the copy
+cands.append(state('0x7f class 1 then generic (bl set, copy runs)', [0x7f, 0xfc, 0x41, 0x42, 0x00],
+                   count=4, a6=4))
+cands.append(state('0x7f class 0 then generic (bl cleared, no copy)', [0x7f, 0xfb, 0x41, 0x42, 0x00],
+                   count=4, a6=4))
+# longer runs so the loop-back edge and the counter slots in the caller's args are exercised
+cands.append(state('four mixed units', [0x7f, 0x28, 0x1e, 0x07, 0x1f, 0x08, 0x41, 0x00], count=5, a6=6))
+cands.append(state('count 8 over a short string', [0x41, 0x00], count=8))
+cands.append(state('edx carried in from the caller', [0x41, 0x00], count=2, edx='0xffffffff'))
+
+out = {'comment': 'candidate states for 10128507 by build/mk_10128507_seed.py - eax on entry is the unit '
+                  'count and ebp on entry is the 16-bit output pointer (the unaff_EBP the lifter refuses), '
+                  'so a state has to supply both',
+       'states': cands}
+path = os.path.join('build', 'seeds_near', '10128507.json')
+os.makedirs(os.path.dirname(path), exist_ok=True)
+with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump(out, fh, indent=1)
+print('wrote %s (%d candidate states)' % (path, len(cands)))

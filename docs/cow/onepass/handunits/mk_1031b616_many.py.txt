@@ -1,0 +1,126 @@
+"""Hand-built states for 1031b616 - the 0x1000-byte reservation and platform decision (93 B, 30 insns).
+
+The entry has five calls and the path through it is decided by three answers, so a state names them:
+
+  [0x103290bc]  the reservation import. Pinned to a FAKE and PAIRED with a --stub: the FAKE is what the unit
+                and the original both jump through (rt_call_indirect answers it on both sides, cowdiff.c:570),
+                and eax is the block it hands back. eax = 0 is the reservation-failed path; any non-zero value
+                is stored to the global at 0x109f8404 and later pushed as the argument of the release call.
+  0x1031b4ce    the platform question - its answer (3, 2, or neither) picks the branch.
+  0x1031b7ed    asked when the answer is 3, with 0x3f8 pushed.
+  0x1031c756    asked when the answer is 2.
+  [0x10329178]  the release import, pinned to a second FAKE and paired, reached only after a zero answer.
+
+An unpaired FAKE would crash both sides identically and buy no coverage (coverage from a non-clean state is
+discarded), so every FAKE named here has a stub naming the same address.
+
+[sp0+4] is the entry's own stack argument: it is what `cmp dword ptr [esp + 8], eax` reads for the sete, and it
+is also the fourth word the reservation is handed, so both values are varied.
+
+  python build/mk_1031b616_many.py && python build/try_pair.py 1031b616 build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+IMG = 0x10000000
+SLOT_ALLOC = 0x103290bc
+SLOT_FREE = 0x10329178
+FAKE_ALLOC = 0xC0DE0010
+FAKE_FREE = 0xC0DE0014
+BLOCK = 0x5000            # the heap offset the reservation "returns"
+CALLEE_VER = 0x1031b4ce
+CALLEE_3F8 = 0x1031b7ed
+CALLEE_2 = 0x1031c756
+
+
+def w(v):
+    return struct.pack('<I', v & 0xffffffff).hex()
+
+
+def state(note, alloc_eax=BLOCK, ver=3, r3f8=0, r2=0, arg=0, regs=None, extra=()):
+    mem = [{'where': 'image', 'off': hex(SLOT_ALLOC - IMG), 'bytes': w(FAKE_ALLOC)},
+           {'where': 'image', 'off': hex(SLOT_FREE - IMG), 'bytes': w(FAKE_FREE)},
+           # somewhere for the block pointer to point, so a callee that touches it reads the same both sides
+           {'where': 'heap', 'off': hex(BLOCK), 'bytes': ('00' * 32)},
+           {'where': 'heap', 'off': hex(BLOCK + 0x20), 'bytes': ('00' * 32)}]
+    mem += list(extra)
+    stubs = [
+        {'target': hex(FAKE_ALLOC), 'eax': hex(alloc_eax & 0xffffffff), 'pop': '0x10', 'nargs': 4},
+        {'target': hex(FAKE_FREE), 'eax': '0x1', 'pop': '0xc', 'nargs': 3},
+        {'target': hex(CALLEE_VER), 'eax': hex(ver), 'pop': '0x0', 'nargs': 0},
+        {'target': hex(CALLEE_3F8), 'eax': hex(r3f8), 'pop': '0x0', 'nargs': 1},
+        {'target': hex(CALLEE_2), 'eax': hex(r2), 'pop': '0x0', 'nargs': 0},
+    ]
+    return {'note': note,
+            'args': [hex(arg & 0xffffffff), '0', '0', '0'],
+            'nargs': 1,
+            'regs': dict({'eax': '0', 'ecx': '0', 'edx': '0', 'ebx': '0',
+                          'esi': '0', 'edi': '0', 'ebp': '0'}, **(regs or {})),
+            'mem': mem, 'stubs': stubs}
+
+
+S = []
+
+# ---- the reservation fails: store 0, return 0, nobody is asked anything ----------------------
+for a in (0, 1):
+    S.append(state('reservation fails, arg %#x' % a, alloc_eax=0, arg=a))
+
+# ---- platform 3: the 0x3f8 question answers zero -> release and return 0 / non-zero -> return 1
+for v in (1, 2, 0x20):
+    S.append(state('arg %#x, ver 3 answered by 1 -> the release path' % v, ver=3, r3f8=0, arg=v))
+    S.append(state('arg %#x, ver 3 answered by 0 -> return 1' % v, ver=3, r3f8=1, arg=v))
+# ---- platform 2: the same two shapes through 0x1031c756 --------------------------------------
+for v in (1, 2, 0x20):
+    S.append(state('arg %#x, ver 2 answered by 1 -> the release path' % v, ver=2, r2=0, arg=v))
+    S.append(state('arg %#x, ver 2 answered by 0 -> return 1' % v, ver=2, r2=1, arg=v))
+# ---- any other platform answer: return 1 without asking --------------------------------------
+for v in (0, 1, 4, 5, 0xff, 0xffffffff):
+    S.append(state('arg 0, ver %#x -> return 1' % v, ver=v, arg=0))
+
+# ---- the sete's input, and what the block pointer looks like ---------------------------------
+for a in (0, 1, 0x80000000, 0xffffffff, 0x1000, BLOCK):
+    for blk in (BLOCK, 0x5100, 0x6000, 0x10000):
+        S.append(state('arg %#x, block %#x, ver 3' % (a, blk), alloc_eax=blk, ver=3, r3f8=0, arg=a))
+
+# ---- entry registers: REGS_STORE hands them to all five calls ---------------------------------
+for i, regs in enumerate(({'eax': '0x7fffffff'}, {'ecx': '0x0099fffc'}, {'edx': '0x80000000'},
+                          {'ebx': '0x103467b0'}, {'esi': '0x1'}, {'edi': '0xffffffff'},
+                          {'ebp': 'stack+0x40'}, {'eax': '1', 'ecx': '2', 'edx': '3'},
+                          {'esi': 'heap+0x5000'}, {'edi': 'heap+0x5100'})):
+    S.append(state('entry registers set %d' % i, ver=3, r3f8=0, regs=regs))
+
+# ---- the globals keep what the calls answered, so vary the answers across the whole range -----
+for v in range(0, 12):
+    S.append(state('ver %d answered %d' % (v % 4, v), ver=v % 4, r3f8=v, r2=v, arg=v))
+
+# ---- repeats: each state restores the world, so a second identical run is a real test that the
+# ---- globals at 0x109f8404 / 0x109f8408 come back exactly.
+#
+# WHY THE SET IS THIS BIG, and it is the reason for the whole designed-state floor: the reservation import is
+# STATEFUL. Left alone, its bound thunk hands the allocating side a fresh address, so a fuzz state stores one
+# pointer in the global on side A and a different one on side B - `store=value A:1/000a2000 B:1/000a3000` -
+# which is a mismatch no unit can avoid, because it is not the unit's answer. A pinned state answers the same
+# call with the same eax, so it cannot drift; and the row's gate breaks out as soon as it has GOLD_CLEAN(100)
+# comparable states with complete coverage and nothing mismatched, which happens INSIDE the pinned block. So
+# the designed set has to be larger than 100 and must cover every block: below the fuzz states are reached,
+# the row is decided by states that cannot lie.
+for i in range(24):
+    S.append(state('repeat platform 3 release %d' % i, ver=3, r3f8=0, arg=i & 1,
+                   alloc_eax=(BLOCK + 0x100 * (i % 6))))
+    S.append(state('repeat platform other %d' % i, ver=7, arg=i,
+                   alloc_eax=(BLOCK + 0x40 * (i % 9))))
+for i in range(10):
+    S.append(state('repeat platform 2 release %d' % i, ver=2, r2=0, arg=i & 1))
+    S.append(state('repeat reservation fails %d' % i, alloc_eax=0, arg=i & 1, ver=i))
+
+out = os.path.join('build', 'seeds_near', '1031b616.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 1031b616 written by hand (build/mk_1031b616_many.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

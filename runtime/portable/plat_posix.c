@@ -1,0 +1,704 @@
+/* The platform layer on POSIX hosts (R3.1): arm64 macOS first, Linux as a by-product. See plat.h.
+ *
+ * Waiting on an address: macOS 14.4+ has os_sync_wait_on_address (the supported form of the
+ * __ulock calls libc++ uses); Linux has futex. Address space: one PROT_NONE reservation; commit
+ * is mprotect, decommit maps fresh zero pages over the range, as Win32's decommit + commit gives
+ * zeroed memory back.
+ *
+ * The browser (Emscripten, wasm32): no address space to reserve. Guest addresses are linear-memory
+ * addresses (guest.h without RT_GUEST_WINDOW; gwin.c keeps the host's region below the images), so
+ * commit grows the memory to cover the range and decommit zeroes it (wasm memory never shrinks).
+ * Waiting is Emscripten's futex (Atomics.wait). */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <math.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <time.h>
+#include <unistd.h>
+
+#if defined(__APPLE__)
+#include <os/os_sync_wait_on_address.h>
+#include <sys/sysctl.h>
+#elif defined(__EMSCRIPTEN__)
+#include <emscripten/emscripten.h>
+#include <emscripten/heap.h>
+#include <emscripten/threading.h>
+#include "httpfs_web.h"
+#else
+#include <linux/futex.h>
+#include <sys/syscall.h>
+#include <sys/sysinfo.h>
+#endif
+
+#include "plat.h"
+#include "runtime.h"
+
+const char plat_path_sep = '/';
+
+/* The browser: the game install and host64's files are the local server's (httpfs_web.c), read only;
+ * everything else (the data folder) is Emscripten's file system. */
+#if defined(__EMSCRIPTEN__)
+#define HTTP(path) httpfs_owns(path)
+#else
+#define HTTP(path) 0
+typedef struct HttpFile HttpFile;
+typedef struct HttpDir HttpDir;
+#endif
+
+#if defined(__EMSCRIPTEN__)
+void* plat_reserve(size_t size)
+{
+    (void)size;
+    return NULL; /* gwin.c's flat mode never reserves */
+}
+
+int plat_commit(void* p, size_t size)
+{
+    size_t end = (size_t)(uintptr_t)p + size;
+    return end <= emscripten_get_heap_size() || emscripten_resize_heap(end);
+}
+
+void plat_decommit(void* p, size_t size)
+{
+    memset(p, 0, size);
+}
+
+/* The host's malloc (sbrk) may not grow into the guest's part of memory: linked with
+ * -Wl,--wrap=sbrk, every sbrk comes here first. */
+void* __real_sbrk(intptr_t increment);
+void* __wrap_sbrk(intptr_t increment)
+{
+    uintptr_t now = (uintptr_t)__real_sbrk(0);
+    if (increment > 0 && now + (uintptr_t)increment > PLAT_HOST_TOP)
+    {
+        errno = ENOMEM;
+        return (void*)-1;
+    }
+    return __real_sbrk(increment);
+}
+#else
+void* plat_reserve(size_t size)
+{
+    void* p = mmap(NULL, size, PROT_NONE, MAP_PRIVATE | MAP_ANON | MAP_NORESERVE, -1, 0);
+    return p == MAP_FAILED ? NULL : p;
+}
+
+int plat_commit(void* p, size_t size)
+{
+    return mprotect(p, size, PROT_READ | PROT_WRITE) == 0;
+}
+
+void plat_decommit(void* p, size_t size)
+{
+    mmap(p, size, PROT_NONE, MAP_PRIVATE | MAP_ANON | MAP_NORESERVE | MAP_FIXED, -1, 0);
+}
+#endif
+
+int plat_write_watch = 0;
+
+long plat_write_watch_take(void* base, size_t size, void** out, size_t cap)
+{
+    (void)base; (void)size; (void)out; (void)cap;
+    return -1; /* no write tracking here: the caller finds the pages itself */
+}
+
+/* --- threads ------------------------------------------------------------------------------------- */
+uint32_t plat_thread_id(void)
+{
+#if defined(__APPLE__)
+    uint64_t id = 0;
+    pthread_threadid_np(NULL, &id);
+    return (uint32_t)id;
+#elif defined(__EMSCRIPTEN__)
+    return (uint32_t)(uintptr_t)pthread_self();
+#else
+    /* once per thread: gettid is a system call, and the critical sections (kobj.c) and the profile's
+     * per-shim timing (thunk.c) ask on every call - with FFXI_PROFILE, about 1.3 million times a second
+     * in a crowd */
+    static RT_TLS uint32_t t_id;
+    if (!t_id)
+        t_id = (uint32_t)syscall(SYS_gettid);
+    return t_id;
+#endif
+}
+
+typedef struct ThreadStart
+{
+    void (*fn)(void*);
+    void* arg;
+} ThreadStart;
+
+static void* thread_entry(void* p)
+{
+    ThreadStart s = *(ThreadStart*)p;
+    free(p);
+    s.fn(s.arg);
+    return NULL;
+}
+
+int plat_thread_start(void (*fn)(void*), void* arg)
+{
+    ThreadStart* s = (ThreadStart*)malloc(sizeof *s);
+    if (!s)
+        return 0;
+    s->fn = fn;
+    s->arg = arg;
+    pthread_attr_t a;
+    pthread_attr_init(&a);
+    pthread_attr_setdetachstate(&a, PTHREAD_CREATE_DETACHED);
+#if defined(__EMSCRIPTEN__)
+    /* only the C shadow stack (locals whose address is taken): wasm keeps its own call stack, and
+     * gate 0 measured 20 KB of native stack at most */
+    pthread_attr_setstacksize(&a, 1u << 20);
+#else
+    pthread_attr_setstacksize(&a, 8u << 20); /* translated frames are large; Windows gives 1 MB+ and grows */
+#endif
+    pthread_t t;
+    int r = pthread_create(&t, &a, thread_entry, s);
+    pthread_attr_destroy(&a);
+    if (r)
+    {
+        free(s);
+        return 0;
+    }
+    return 1;
+}
+
+/* THE HARNESS NEVER WAITS AS LONG AS THE GUEST ASKED TO. A guest Sleep / WaitForSingleObject /
+   MsgWaitForMultipleObjects / select names a duration nobody in this process can satisfy: the event has no
+   author, the socket has no peer, the message queue has no user. While the thread waits it is in the kernel
+   with the guest unlocked, so clock() does not advance, the translated-instruction counter never runs, and no
+   in-process budget can reach the state - which is the whole reason a row that only waits is booked `hang`
+   with the prover saying "parked in a host call", instead of being graded at all. Every internal poll in this
+   tree is 5 or 10 ms, far under this bound, so only a wait a STATE asked for is touched.
+   COW_HOST_WAIT_MAX_MS raises it for a supervised run that wants the real pacing. */
+static uint32_t host_wait_cap_ms(void)
+{
+    static int asked;
+    static uint32_t cap = 20u;
+    if (!asked)
+    {
+        const char* e = getenv("COW_HOST_WAIT_MAX_MS");
+        asked = 1;
+        if (e && *e)
+        {
+            unsigned long v = strtoul(e, NULL, 10);
+            if (v > cap)
+                cap = (uint32_t)(v > 0xFFFFFFFEul ? 0xFFFFFFFEul : v);
+        }
+    }
+    return cap;
+}
+
+void plat_sleep_ms(uint32_t ms)
+{
+    if (ms > host_wait_cap_ms())
+        ms = host_wait_cap_ms();   /* the old code made INFINITE `for (;;) pause();` - an
+                                      unkillable busy-loop on the macOS build, and no budget can
+                                      reach it */
+    if (ms == ~0u)
+    {
+        for (;;)
+            pause();
+    }
+    struct timespec t = { (time_t)(ms / 1000), (long)(ms % 1000) * 1000000L };
+    while (nanosleep(&t, &t) != 0 && errno == EINTR)
+    {
+    }
+}
+
+void plat_yield(void)
+{
+    sched_yield();
+}
+
+/* --- waiting on an address ------------------------------------------------------------------------ */
+void plat_wait32(volatile uint32_t* addr, uint32_t expected)
+{
+#if defined(__APPLE__)
+    os_sync_wait_on_address((void*)addr, expected, 4, OS_SYNC_WAIT_ON_ADDRESS_NONE);
+#elif defined(__EMSCRIPTEN__)
+    emscripten_futex_wait(addr, expected, INFINITY);
+#else
+    syscall(SYS_futex, addr, FUTEX_WAIT_PRIVATE, expected, NULL, NULL, 0);
+#endif
+}
+
+void plat_wait32_ms(volatile uint32_t* addr, uint32_t expected, uint32_t ms)
+{
+    {
+        uint32_t cap = host_wait_cap_ms();
+        if (ms == ~0u || ms > cap)
+            ms = cap;                        /* see plat_sleep_ms: never wait the guest's wait */
+    }
+    if (ms == ~0u)
+    {
+        plat_wait32(addr, expected);
+        return;
+    }
+#if defined(__APPLE__)
+    os_sync_wait_on_address_with_timeout((void*)addr, expected, 4, OS_SYNC_WAIT_ON_ADDRESS_NONE, OS_CLOCK_MACH_ABSOLUTE_TIME,
+        (uint64_t)ms * 1000000u);
+#elif defined(__EMSCRIPTEN__)
+    emscripten_futex_wait(addr, expected, (double)ms);
+#else
+    struct timespec t = { (time_t)(ms / 1000), (long)(ms % 1000) * 1000000L };
+    syscall(SYS_futex, addr, FUTEX_WAIT_PRIVATE, expected, &t, NULL, 0);
+#endif
+}
+
+void plat_wake_all32(volatile uint32_t* addr)
+{
+#if defined(__APPLE__)
+    os_sync_wake_by_address_all((void*)addr, 4, OS_SYNC_WAKE_BY_ADDRESS_NONE);
+#elif defined(__EMSCRIPTEN__)
+    emscripten_futex_wake(addr, 0x7FFFFFFF);
+#else
+    syscall(SYS_futex, addr, FUTEX_WAKE_PRIVATE, 0x7FFFFFFF, NULL, NULL, 0);
+#endif
+}
+
+/* --- atomics and time ------------------------------------------------------------------------------- */
+uint32_t plat_atomic_add32(volatile uint32_t* p, uint32_t v)
+{
+    return __atomic_fetch_add(p, v, __ATOMIC_SEQ_CST);
+}
+
+uint32_t plat_atomic_cas32(volatile uint32_t* p, uint32_t expected, uint32_t desired)
+{
+    __atomic_compare_exchange_n(p, &expected, desired, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+    return expected; /* the old value either way */
+}
+
+uint64_t rt_monotonic_ns(void)
+{
+#if defined(__EMSCRIPTEN__)
+    /* performance.now() straight: Emscripten's clock_gettime goes through JS with 64-bit (BigInt)
+     * arguments and was most of the game thread's busy time (the guest lock's quantum, the game's
+     * timers, the profile's per-call timing all read this) */
+    return (uint64_t)(emscripten_get_now() * 1e6);
+#endif
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return (uint64_t)t.tv_sec * 1000000000u + (uint64_t)t.tv_nsec;
+}
+
+uint64_t plat_wall_ms(void)
+{
+    struct timespec t;
+    clock_gettime(CLOCK_REALTIME, &t);
+    return (uint64_t)t.tv_sec * 1000u + (uint64_t)t.tv_nsec / 1000000u;
+}
+
+unsigned char* plat_read_file(const char* path, size_t* size)
+{
+#if defined(__EMSCRIPTEN__)
+    if (HTTP(path))
+        return httpfs_read_all(path, size);
+#endif
+    FILE* f = fopen(path, "rb");
+    if (!f)
+        return NULL;
+    fseek(f, 0, SEEK_END);
+    long n = ftell(f);
+    fseek(f, 0, SEEK_SET);
+    unsigned char* buf = (unsigned char*)malloc(n > 0 ? (size_t)n : 1);
+    if (buf && fread(buf, 1, (size_t)n, f) != (size_t)n)
+    {
+        free(buf);
+        buf = NULL;
+    }
+    fclose(f);
+    if (buf)
+        *size = (size_t)n;
+    return buf;
+}
+
+void plat_debug(const char* text)
+{
+    fputs(text, stderr);
+}
+
+/* --- files ---------------------------------------------------------------------------------------- */
+static RT_TLS PlatError t_error;
+
+PlatError plat_error(void)
+{
+    return t_error;
+}
+
+/* errno to PlatError; ENOENT is "file" or "path" depending on whether the parent exists */
+static void set_error(const char* path)
+{
+    switch (errno)
+    {
+    case ENOENT:
+    {
+        t_error = PLAT_NOT_FOUND;
+        if (path)
+        {
+            char parent[1400];
+            snprintf(parent, sizeof parent, "%s", path);
+            char* s = strrchr(parent, '/');
+            struct stat st;
+            if (s && s != parent)
+            {
+                *s = 0;
+                if (stat(parent, &st) != 0 || !S_ISDIR(st.st_mode))
+                    t_error = PLAT_PATH_NOT_FOUND;
+            }
+        }
+        break;
+    }
+    case ENOTDIR:
+    case ENAMETOOLONG: t_error = PLAT_PATH_NOT_FOUND; break;
+    case EACCES:
+    case EPERM:
+    case EROFS:
+    case EISDIR: t_error = PLAT_ACCESS; break;
+    case EEXIST: t_error = PLAT_EXISTS; break;
+    case ENOTEMPTY: t_error = PLAT_NOT_EMPTY; break;
+    default: t_error = PLAT_FAILED; break;
+    }
+}
+
+struct PlatFile
+{
+    int fd;
+    HttpFile* h; /* the browser's served files */
+};
+
+PlatFile* plat_file_open(const char* path, int flags)
+{
+#if defined(__EMSCRIPTEN__)
+    if (HTTP(path))
+    {
+        int64_t size;
+        int dir;
+        if (!httpfs_stat(path, &size, &dir))
+        {
+            t_error = (flags & PLAT_CREATE) ? PLAT_ACCESS : PLAT_NOT_FOUND;
+            return NULL;
+        }
+        HttpFile* h = (flags & (PLAT_WRITE | PLAT_TRUNCATE | PLAT_EXCL)) || dir ? NULL : httpfs_open(path);
+        if (!h)
+        {
+            t_error = PLAT_ACCESS;
+            return NULL;
+        }
+        PlatFile* f = (PlatFile*)calloc(1, sizeof *f);
+        f->fd = -1, f->h = h;
+        t_error = PLAT_OK;
+        return f;
+    }
+#endif
+    int rw = (flags & PLAT_READ) && (flags & PLAT_WRITE) ? O_RDWR : (flags & PLAT_WRITE) ? O_WRONLY : O_RDONLY;
+    int o = rw | ((flags & PLAT_CREATE) ? O_CREAT : 0) | ((flags & PLAT_EXCL) ? O_CREAT | O_EXCL : 0) |
+        ((flags & PLAT_TRUNCATE) ? O_TRUNC : 0);
+    int fd = open(path, o | O_CLOEXEC, 0644);
+    if (fd < 0)
+    {
+        set_error(path);
+        return NULL;
+    }
+    struct stat st;
+    if (fstat(fd, &st) == 0 && S_ISDIR(st.st_mode)) /* CreateFile does not open directories */
+    {
+        close(fd);
+        t_error = PLAT_ACCESS;
+        return NULL;
+    }
+    PlatFile* f = (PlatFile*)calloc(1, sizeof *f);
+    f->fd = fd;
+    t_error = PLAT_OK;
+    return f;
+}
+
+int64_t plat_file_read(PlatFile* f, void* buf, uint32_t n)
+{
+#if defined(__EMSCRIPTEN__)
+    if (f->h)
+    {
+        int64_t r = httpfs_read(f->h, buf, n);
+        if (r < 0)
+            t_error = PLAT_FAILED;
+        return r;
+    }
+#endif
+    ssize_t r;
+    do
+        r = read(f->fd, buf, n);
+    while (r < 0 && errno == EINTR);
+    if (r < 0)
+        set_error(NULL);
+    return r;
+}
+
+int64_t plat_file_write(PlatFile* f, const void* buf, uint32_t n)
+{
+    if (f->h)
+    {
+        t_error = PLAT_ACCESS;
+        return -1;
+    }
+    ssize_t r;
+    do
+        r = write(f->fd, buf, n);
+    while (r < 0 && errno == EINTR);
+    if (r < 0)
+        set_error(NULL);
+    return r;
+}
+
+int64_t plat_file_seek(PlatFile* f, int64_t offset, int whence)
+{
+#if defined(__EMSCRIPTEN__)
+    if (f->h)
+        return httpfs_seek(f->h, offset, whence);
+#endif
+    off_t r = lseek(f->fd, (off_t)offset, whence == 1 ? SEEK_CUR : whence == 2 ? SEEK_END : SEEK_SET);
+    if (r < 0)
+        set_error(NULL);
+    return r;
+}
+
+int64_t plat_file_size(PlatFile* f)
+{
+#if defined(__EMSCRIPTEN__)
+    if (f->h)
+        return httpfs_size(f->h);
+#endif
+    struct stat st;
+    return fstat(f->fd, &st) == 0 ? (int64_t)st.st_size : -1;
+}
+
+int plat_file_truncate(PlatFile* f)
+{
+    if (f->h)
+        return 0;
+    off_t at = lseek(f->fd, 0, SEEK_CUR);
+    return at >= 0 && ftruncate(f->fd, at) == 0;
+}
+
+int plat_file_flush(PlatFile* f)
+{
+    if (f->h)
+        return 1;
+    return fsync(f->fd) == 0;
+}
+
+void plat_file_close(PlatFile* f)
+{
+#if defined(__EMSCRIPTEN__)
+    if (f->h)
+        httpfs_close(f->h);
+    else
+#endif
+        close(f->fd);
+    free(f);
+}
+
+static uint64_t ts_ms(struct timespec t) { return (uint64_t)t.tv_sec * 1000u + (uint64_t)t.tv_nsec / 1000000u; }
+
+int plat_stat(const char* path, PlatStat* st)
+{
+#if defined(__EMSCRIPTEN__)
+    if (HTTP(path))
+    {
+        int64_t size;
+        int dir;
+        if (!httpfs_stat(path, &size, &dir))
+        {
+            t_error = PLAT_NOT_FOUND;
+            return 0;
+        }
+        memset(st, 0, sizeof *st);
+        st->is_dir = dir, st->readonly = 1, st->size = (uint64_t)size;
+        return 1;
+    }
+#endif
+    struct stat s;
+    if (stat(path, &s) != 0)
+    {
+        set_error(path);
+        return 0;
+    }
+    st->is_dir = S_ISDIR(s.st_mode);
+    st->readonly = access(path, W_OK) != 0;
+    st->size = (uint64_t)s.st_size;
+#if defined(__APPLE__)
+    st->ctime_ms = ts_ms(s.st_birthtimespec);
+    st->atime_ms = ts_ms(s.st_atimespec);
+    st->mtime_ms = ts_ms(s.st_mtimespec);
+#else
+    st->ctime_ms = ts_ms(s.st_ctim);
+    st->atime_ms = ts_ms(s.st_atim);
+    st->mtime_ms = ts_ms(s.st_mtim);
+#endif
+    return 1;
+}
+
+int plat_mkdir(const char* path)
+{
+    if (HTTP(path))
+    {
+        t_error = PLAT_ACCESS;
+        return 0;
+    }
+    if (mkdir(path, 0755) == 0)
+        return 1;
+    set_error(path);
+    return 0;
+}
+
+int plat_rmdir(const char* path)
+{
+    if (HTTP(path))
+    {
+        t_error = PLAT_ACCESS;
+        return 0;
+    }
+    if (rmdir(path) == 0)
+        return 1;
+    set_error(path);
+    return 0;
+}
+
+int plat_unlink(const char* path)
+{
+    if (HTTP(path))
+    {
+        t_error = PLAT_ACCESS;
+        return 0;
+    }
+    if (unlink(path) == 0)
+        return 1;
+    set_error(path);
+    return 0;
+}
+
+int plat_rename(const char* from, const char* to)
+{
+    if (HTTP(from) || HTTP(to))
+    {
+        t_error = PLAT_ACCESS;
+        return 0;
+    }
+    if (rename(from, to) == 0)
+        return 1;
+    set_error(from);
+    return 0;
+}
+
+struct PlatDir
+{
+    DIR* d;
+    HttpDir* h;
+};
+
+PlatDir* plat_dir_open(const char* path)
+{
+#if defined(__EMSCRIPTEN__)
+    if (HTTP(path))
+    {
+        HttpDir* h = httpfs_dir_open(path);
+        if (!h)
+        {
+            t_error = PLAT_PATH_NOT_FOUND;
+            return NULL;
+        }
+        PlatDir* p = (PlatDir*)calloc(1, sizeof *p);
+        p->h = h;
+        return p;
+    }
+#endif
+    DIR* d = opendir(path);
+    if (!d)
+    {
+        set_error(path);
+        return NULL;
+    }
+    PlatDir* p = (PlatDir*)calloc(1, sizeof *p);
+    p->d = d;
+    return p;
+}
+
+const char* plat_dir_next(PlatDir* d)
+{
+#if defined(__EMSCRIPTEN__)
+    if (d->h)
+        return httpfs_dir_next(d->h);
+#endif
+    for (struct dirent* e; (e = readdir(d->d));)
+        if (strcmp(e->d_name, ".") && strcmp(e->d_name, ".."))
+            return e->d_name;
+    return NULL;
+}
+
+void plat_dir_close(PlatDir* d)
+{
+#if defined(__EMSCRIPTEN__)
+    if (d->h)
+        httpfs_dir_close(d->h);
+    else
+#endif
+        closedir(d->d);
+    free(d);
+}
+
+/* --- time and memory ------------------------------------------------------------------------------- */
+void plat_split_time(uint64_t ms, int local, PlatTime* t)
+{
+    time_t s = (time_t)(ms / 1000);
+    struct tm tm;
+    if (local)
+        localtime_r(&s, &tm);
+    else
+        gmtime_r(&s, &tm);
+    t->year = tm.tm_year + 1900;
+    t->month = tm.tm_mon + 1;
+    t->day_of_week = tm.tm_wday;
+    t->day = tm.tm_mday;
+    t->hour = tm.tm_hour;
+    t->minute = tm.tm_min;
+    t->second = tm.tm_sec;
+    t->ms = (int)(ms % 1000);
+}
+
+int32_t plat_utc_bias_minutes(void)
+{
+    time_t now = time(NULL);
+    struct tm tm;
+    localtime_r(&now, &tm);
+    return (int32_t)(-tm.tm_gmtoff / 60); /* Win32: UTC = local + bias */
+}
+
+void plat_memory(uint64_t* total, uint64_t* avail)
+{
+#if defined(__APPLE__)
+    uint64_t mem = 0;
+    size_t len = sizeof mem;
+    sysctlbyname("hw.memsize", &mem, &len, NULL, 0);
+    *total = mem;
+    *avail = mem / 2; /* the guest only uses this for a "memory load" figure */
+#elif defined(__EMSCRIPTEN__)
+    *total = 4ull << 30; /* wasm32's whole memory */
+    *avail = *total - emscripten_get_heap_size();
+#else
+    struct sysinfo si;
+    sysinfo(&si);
+    *total = (uint64_t)si.totalram * si.mem_unit;
+    *avail = (uint64_t)si.freeram * si.mem_unit;
+#endif
+}

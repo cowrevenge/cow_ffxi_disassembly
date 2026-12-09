@@ -1,0 +1,529 @@
+{
+ "comment": "hand state for 102a2ce0 (the seven-argument setup sequence). Every state the fuzz made - 2000 of them - faulted at the same word: the entry scales arg3 by 48, reads [arg2+0x18] and [arg1+0x40], calls 0x102a1ee0 and immediately dereferences what it answered at +0x20. A random answer is never a pointer, so no random state ever saw the rest of the function. This state names the two objects the head reads, keeps arg3 at 0 so the [arg1+0x40] base is used unmoved, and answers all sixteen of the row's pinned-answerable callees with distinct writable heap objects, so the writes the chain makes ([eax+0x20] twice) land in memory the state owns and the block after each call is verified instead of faulted.",
+ "states": [
+  {
+   "note": "hand: entry state with the two objects the head reads and every callee answered with an object",
+   "entry": "0x102a2ce0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9100",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x102a1ee0",
+     "eax": "heap+0x9200",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10283e20",
+     "eax": "heap+0x9210",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1028f610",
+     "eax": "heap+0x9220",
+     "pop": "0",
+     "nargs": 3
+    },
+    {
+     "target": "0x102a2a70",
+     "eax": "heap+0x9230",
+     "pop": "0",
+     "nargs": 3
+    },
+    {
+     "target": "0x102a2a50",
+     "eax": "heap+0x9240",
+     "pop": "0",
+     "nargs": 2
+    },
+    {
+     "target": "0x10283f90",
+     "eax": "heap+0x9250",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102824e0",
+     "eax": "heap+0x9260",
+     "pop": "0",
+     "nargs": 4
+    },
+    {
+     "target": "0x10282490",
+     "eax": "heap+0x9270",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102972f0",
+     "eax": "heap+0x9280",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10284b40",
+     "eax": "heap+0x9290",
+     "pop": "0",
+     "nargs": 2
+    },
+    {
+     "target": "0x10281c40",
+     "eax": "heap+0x92a0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10297310",
+     "eax": "heap+0x92b0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10297ee0",
+     "eax": "heap+0x92c0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102826e0",
+     "eax": "heap+0x92d0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102a1f40",
+     "eax": "heap+0x92e0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10283240",
+     "eax": "heap+0x92f0",
+     "pop": "0",
+     "nargs": 0
+    }
+   ],
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9040",
+     "bytes": "&heap+0x9600"
+    },
+    {
+     "where": "heap",
+     "off": "0x9600",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9200",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9210",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9220",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9230",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9240",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9250",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9260",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9270",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9280",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9290",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92a0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92b0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92c0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92d0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92e0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92f0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa000",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9024",
+     "bytes": "&heap+0xa000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa000",
+     "bytes": "&heap+0xa000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa040",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa100",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0xa100"
+    },
+    {
+     "where": "heap",
+     "off": "0xa200",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0xa200"
+    },
+    {
+     "where": "heap",
+     "off": "0x9100",
+     "bytes": "&heap+0xa300"
+    },
+    {
+     "where": "heap",
+     "off": "0xa300",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "hand: entry state with the two objects the head reads and every callee answered with an object | the branch twin: argument word 4 = 1",
+   "entry": "0x102a2ce0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9100",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x102a1ee0",
+     "eax": "heap+0x9200",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10283e20",
+     "eax": "heap+0x9210",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1028f610",
+     "eax": "heap+0x9220",
+     "pop": "0",
+     "nargs": 3
+    },
+    {
+     "target": "0x102a2a70",
+     "eax": "heap+0x9230",
+     "pop": "0",
+     "nargs": 3
+    },
+    {
+     "target": "0x102a2a50",
+     "eax": "heap+0x9240",
+     "pop": "0",
+     "nargs": 2
+    },
+    {
+     "target": "0x10283f90",
+     "eax": "heap+0x9250",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102824e0",
+     "eax": "heap+0x9260",
+     "pop": "0",
+     "nargs": 4
+    },
+    {
+     "target": "0x10282490",
+     "eax": "heap+0x9270",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102972f0",
+     "eax": "heap+0x9280",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10284b40",
+     "eax": "heap+0x9290",
+     "pop": "0",
+     "nargs": 2
+    },
+    {
+     "target": "0x10281c40",
+     "eax": "heap+0x92a0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10297310",
+     "eax": "heap+0x92b0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10297ee0",
+     "eax": "heap+0x92c0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102826e0",
+     "eax": "heap+0x92d0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x102a1f40",
+     "eax": "heap+0x92e0",
+     "pop": "0",
+     "nargs": 1
+    },
+    {
+     "target": "0x10283240",
+     "eax": "heap+0x92f0",
+     "pop": "0",
+     "nargs": 0
+    }
+   ],
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9040",
+     "bytes": "&heap+0x9600"
+    },
+    {
+     "where": "heap",
+     "off": "0x9600",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9200",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9210",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9220",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9230",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9240",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9250",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9260",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9270",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9280",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9290",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92a0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92b0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92c0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92d0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92e0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x92f0",
+     "bytes": "00000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa000",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9024",
+     "bytes": "&heap+0xa000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa000",
+     "bytes": "&heap+0xa000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa040",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xa100",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0xa100"
+    },
+    {
+     "where": "heap",
+     "off": "0xa200",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0xa200"
+    },
+    {
+     "where": "heap",
+     "off": "0x9100",
+     "bytes": "&heap+0xa300"
+    },
+    {
+     "where": "heap",
+     "off": "0xa300",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  }
+ ]
+}

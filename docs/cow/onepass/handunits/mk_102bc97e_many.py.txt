@@ -1,0 +1,154 @@
+"""Hand-built states for 102bc97e - the script-line command-word parser (140 B, 42 instructions).
+
+Two inputs decide everything: the flag pair at [obj+0x6c] and the text at `str`.
+
+  [obj+0x6c] & 0xc0000 == 0   the line is passed through untouched - no scan, no copy
+  [obj+0x6c] & 0x80000         TRIM: the word is copied into this function's own frame at [ebp-0x10]
+  [obj+0x6c] & 0x40000         without TRIM it only advances the pointer, it does not copy
+  str[0] == '#'                the word runs from +1 to the first space in the next fourteen bytes
+  str[0] != '#'                TRIM instead fabricates the word "0"
+
+The shapes worth pinning are the ones the counter arithmetic makes observable, because the terminator index is
+the counter register rather than the count:
+
+  "#foo bar"  TRIM  ->  buffer "foo", terminator at buffer[3]
+  "# x"       TRIM  ->  the scan stops at offset 1, `dec eax` gives 0, the copy is skipped with the counter
+                        still 0, so the word is the EMPTY string (buffer[0] = 0), not buffer[1] = 0
+  "#"         TRIM  ->  no space at all, so the scan runs out at 15 and copies fourteen bytes
+  "#foo"      no TRIM, 0x40000 only -> esi simply becomes str+eax with nothing copied
+
+[obj+0x40] is the optional hook: zero on most states, and on the paired ones a FAKE with a --stub naming it
+(pop 0, because 102bc9f7 is followed by `pop ecx / pop ecx`, so the callee pops nothing). The tail call to
+0x102bcb20 is the machine's own function and runs identically on both sides, so it is not stubbed.
+
+  python build/mk_102bc97e_many.py && python build/try_pair.py 102bc97e build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+OBJ = 0x2000          # the object at heap+0x2000
+STR = 0x9000          # the script line at heap+0x9000
+CB_FAKE = 0xC0DE0010  # [obj+0x40] when the hook is opened, paired with the --stub
+CHUNK = 8             # dwords per mem write
+
+
+def w(v):
+    return struct.pack('<I', v & 0xffffffff)
+
+
+def state(note, text, flags=0, hook=False, obj_extra=None, regs=None, eax=0, ecx=0, edx=0, tail_eax=0):
+    buf = bytearray(text.encode('latin-1') if isinstance(text, str) else bytes(text))
+    while len(buf) < 0x20:
+        buf += b'\x00'
+    mem = [{'where': 'heap', 'off': hex(STR + i), 'bytes': bytes(buf[i:i + 0x20]).hex()}
+           for i in range(0, 0x20, 0x10)]
+    # the object: +0x40 the hook, +0x6c the flags, and the rest zeroed so the tail callee has a world
+    ob = bytearray(0x80)
+    ob[0x6c:0x70] = w(flags)
+    if hook:
+        ob[0x40:0x44] = w(CB_FAKE)          # a FAKE is an absolute address, so the raw form is right HERE
+    for off, val in (obj_extra or {}).items():
+        ob[off:off + 4] = w(val)
+    mem += [{'where': 'heap', 'off': hex(OBJ + i), 'bytes': bytes(ob[i:i + CHUNK * 4]).hex()}
+            for i in range(0, 0x80, CHUNK * 4)]
+    st = {'note': note,
+          'args': ['@heap+0x%x' % OBJ, '@heap+0x%x' % STR, '0', '0'],
+          # the callee at 0x102bcb20 is handed this function's ebx/esi/ebp/esp through g (REGS_STORE), and the
+          # two pushes at 102bc984/102bc988 save the entry's ebx/esi for the pops to give back - so the entry
+          # values of the callee-saved registers are part of the state, and are varied rather than left zero.
+          'regs': dict({'ebx': hex(eax), 'esi': hex(ecx), 'edi': hex(edx), 'ebp': '0'}, **(regs or {})),
+          'mem': mem,
+          # NOT stubbed, and this is the finding: 0x102bcb20 formats the word through 0x10314d95 (strlen /
+          # vsnprintf family) and then 0x103161a8, and that chain dereferences a stream object that does not
+          # exist in a prover image, so every state - pinned or fuzzed - same-crashes at bad=00000008. A --stub
+          # would be the answer, but judge2.pin_stub_list only lets a PIN answer a callee whose purge is
+          # decidable and which does not touch x87, and the printf family fails that, so the stub is not on the
+          # row's answerable list. Putting it in the seed anyway does not merely fail to answer: the row runs
+          # with pinned=0, every designed state is dropped, and the record reads `no clean state` as though the
+          # unit had no states at all. build/seed_check.py is what tells the two apart.
+          }
+    if hook:
+        # pop 0: 102bc9fb's `pop ecx / pop ecx` are the CALLER's, so the hook itself pops nothing
+        st['stubs'].append({'target': hex(CB_FAKE), 'eax': '0x0', 'pop': '0x0', 'nargs': 2})
+    return st
+
+
+S = []
+
+# ---- no parse flags at all: the line goes through untouched ---------------------------
+for t in ('#foo bar', 'plain', '', '#'):
+    S.append(state('flags 0, line %r -> passed through' % t, t, flags=0))
+
+# ---- 0x40000 without TRIM: the pointer moves, nothing is copied ------------------------
+S.append(state('0x40000, "#foo bar" -> esi = str+4, no copy', '#foo bar', flags=0x40000))
+S.append(state('0x40000, "#foo" (no space) -> the scan runs out at 15', '#foo', flags=0x40000))
+S.append(state('0x40000, not a # -> unchanged', 'plain', flags=0x40000))
+
+# ---- TRIM: the copy, and the terminator-index subtleties -------------------------------
+S.append(state('TRIM, "#foo bar" -> buffer "foo"', '#foo bar', flags=0x80000))
+S.append(state('TRIM, "# x" -> count becomes 0, the copy is skipped, word is EMPTY', '# x',
+               flags=0x80000))
+S.append(state('TRIM, "#" -> no space, the scan exhausts at 15, fourteen bytes copied', '#',
+               flags=0x80000))
+S.append(state('TRIM, "#abcdefghijklmno" -> the space search hits its 15 limit',
+               '#abcdefghijklmno', flags=0x80000))
+S.append(state('TRIM, "0123456789" -> no #, so the word is fabricated as "0"', '0123456789',
+               flags=0x80000))
+S.append(state('TRIM, "" -> no #, fabricated "0"', '', flags=0x80000))
+S.append(state('TRIM, " " -> no #, fabricated "0"', ' ', flags=0x80000))
+S.append(state('TRIM, "# " -> space at offset 1, empty word', '# ', flags=0x80000))
+S.append(state('TRIM, "#a b" -> one-byte word', '#a b', flags=0x80000))
+S.append(state('TRIM, "#ab cd ef" -> the FIRST space wins', '#ab cd ef', flags=0x80000))
+
+# ---- both bits, and the hook opened on a representative few ----------------------------
+for t in ('#foo bar', 'plain', '#', '# x'):
+    S.append(state('0xc0000 with the hook, line %r' % t, t, flags=0xc0000, hook=True))
+S.append(state('0xc0000, no hook, "#foo bar"', '#foo bar', flags=0xc0000))
+S.append(state('0xc0000, no hook, not a #', 'hello world', flags=0xc0000))
+# only the low bit of the pair, which fails the outer test entirely
+S.append(state('flags 0x100 (neither bit) -> untouched', '#foo bar', flags=0x100))
+S.append(state('flags 0x80000 only, not a #, long line', 'averyveryverylongline', flags=0x80000))
+# a space beyond the fourteen-byte window must NOT be found
+S.append(state('space at offset 15 - outside the scan, so the word runs to 14 bytes',
+               '#abcdefghijklm op', flags=0x80000))
+
+# ---- the sweep that carries the clean floor: GOLD_CLEAN is 100 COMPARABLE states, pinned ones run first, so
+# ---- the designed set has to supply them. Every flag combination x a text family x the hook closed or open,
+# ---- with the callee-saved entry registers varied because the unit publishes them to g before both calls.
+TEXTS = ['#foo bar', 'plain', '', '#', '# ', '#a b', '#ab cd ef', '#abcdefghijklmno',
+         '#one two three', '0', '0 1 2', '#x', '#  double space', '#tab\there',
+         '#UPPER lower', '#1234 5678', 'no-hash-at-all-here', '#a' * 12 + ' b']
+for flags in (0x0, 0x40000, 0x80000, 0xc0000, 0x100, 0x100000, 0xc0100):
+    for t in TEXTS:
+        S.append(state('sweep flags %#x line %r' % (flags, t), t, flags=flags))
+for t in TEXTS[:8]:
+    S.append(state('sweep hook flags 0xc0000 line %r' % t, t, flags=0xc0000, hook=True))
+    S.append(state('sweep hook flags 0x80000 line %r' % t, t, flags=0x80000, hook=True))
+for i, (a, b, c) in enumerate(((0, 0, 0), (0x1000, 0x2000, 0x3000), (0xffffffff, 1, 2),
+                               (0x0099fffc, 0x103467b0, 0x80000000), (1, 0x40, 0x100))):
+    for t in ('#foo bar', 'plain', '# x'):
+        S.append(state('sweep saved regs %#x/%#x/%#x line %r' % (a, b, c, t), t,
+                       flags=0x80000, eax=a, ecx=b, edx=c, hook=(i % 2 == 0)))
+# the tail hook's ANSWER is what this function returns (its `ret` publishes eax with REGS_STORE and the unit
+# never writes eax after the call), so the answer is varied: a unit that returned something it computed itself
+# would differ on these.
+for tail in (0, 1, 0x7fffffff, 0xffffffff, 0x10000, 0x40000000):
+    S.append(state('tail hook answers %#x' % tail, '#foo bar', flags=0xc0000, tail_eax=tail))
+    S.append(state('tail hook answers %#x, no #, TRIM' % tail, 'plain', flags=0x80000, tail_eax=tail))
+for sp in range(1, 15):                              # where the first space sits decides the copied length
+    S.append(state('space at offset %d' % sp, '#' + ('z' * sp) + ' tail', flags=0x80000))
+    S.append(state('space at offset %d, no TRIM' % sp, '#' + ('z' * sp) + ' tail', flags=0x40000))
+for i in range(6):                                    # repeats: each state restores the world, so a second
+    S.append(state('repeat TRIM copy %d' % i, '#foo bar', flags=0xc0000, hook=True))
+
+out = os.path.join('build', 'seeds_near', '102bc97e.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 102bc97e written by hand (build/mk_102bc97e_many.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

@@ -1,0 +1,26 @@
+# tools/cow/cow_adapter_dupes.allowlist
+#
+# Entries whose DUPLICATE cow_adapter_<hex> definition is known, evidenced, and awaiting the user's decision.
+# They are grandfathered here for ONE reason: so the checker can sit on the build path and catch a SIXTH arriving,
+# instead of failing every build until ask K is approved - and a guard that breaks the build is a guard that gets
+# switched off. This is not a pardon. These five still produce `LNK2005: cow_adapter_<hex> already defined` the
+# moment a whole-image build carries both halves.
+#
+# Origin: relift commit 278a7d059 (2026-12-04, "relift: 7 rows the ledger calls done had no unit at all") lifted
+# rows the ledger calls `done` on the premise that they had no unit, because its test looked only at src/lifted and
+# missed the human unit that the ledger `file` column and runtime/cow/cow_wraps.c name. See
+# docs/cow/onepass/WORKLOG.md 163 (found, LNK2005 proved with a real link.exe), 166 (prospective, not present:
+# the whole-image outputs on disk predate the clash), 168 (this checker).
+#
+# Removing a line here does not fix anything - it only stops hiding it. The fix is ask K:
+#   python build/remove_dup_adapters.py          # dry run: asserts the human unit owns the symbol
+#   python build/remove_dup_adapters.py --apply  # deletes the redundant machine copy
+# then delete this file, because an empty allow list should mean "nothing left to hide".
+#
+# `python tools/cow/cow_adapter_dupes.py --no-allow-list` always reports the truth regardless of what is here.
+
+100dbeb0   # src/lifted/cow_100dbeb0.c  +  src/net/cow_100dbeb0_net_clock_pump_frame.c  (ledger: src/net, human)
+100dbfe0   # src/lifted/cow_100dbfe0.c  +  src/net/cow_100dbfe0_net_clock_record_sample.c
+100dc1b0   # src/lifted/cow_100dc1b0.c  +  src/net/cow_100dc1b0_net_clock_set_drift.c
+1015ee40   # src/lifted/cow_1015ee40.c  +  src/ui/cow_1015ee40_open_main_menu.c
+102d9502   # src/lifted/cow_102d9502.c  +  src/geom/cow_102d9502_plane_from_three_points.c

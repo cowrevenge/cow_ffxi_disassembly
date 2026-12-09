@@ -1,0 +1,8129 @@
+{
+ "comment": "synthesized by tools/cow/rise/seek.py through tools/cow/aim.py - states that take the branches random states do not; regenerated, never hand-edited",
+ "states": [
+  {
+   "entry": "0x103213de",
+   "note": "frame as objects 0 at 103213de, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "@heap+0x108040",
+    "@heap+0x10c040",
+    "@heap+0x110040",
+    "@heap+0x114040"
+   ],
+   "regs": {
+    "eax": "heap+0x190040",
+    "ecx": "heap+0x194040",
+    "edx": "heap+0x198040",
+    "ebx": "heap+0x19c040",
+    "esi": "heap+0x100040",
+    "edi": "heap+0x104040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x188040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x18c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x103213ce",
+   "note": "frame as objects 2 at 103213ce, calls answer 0x0, globals as DllMain left them autostub2 0x0 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x28040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x2c040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x30040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x34040"
+    },
+    {
+     "where": "heap",
+     "off": "0x34040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x34050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x34054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1f0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1f0054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x1032142b",
+   "note": "frame as objects 2 at 1032142b, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "0x00500008",
+     "off": "0x0",
+     "bytes": "&heap+0x20040"
+    },
+    {
+     "where": "heap",
+     "off": "0x20050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x20054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x1",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x1",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x1",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x1",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x1",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x1",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x20040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x24040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "0x00500008",
+     "off": "0x0",
+     "bytes": "&heap+0x28040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28040",
+     "bytes": "&heap+0x1f0040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x20040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x24040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x3137e4",
+     "bytes": "&heap+0x28040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28040",
+     "bytes": "&heap+0x1f0040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    },
+    {
+     "where": "heap",
+     "off": "0x20040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x24040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x28040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28040",
+     "bytes": "&heap+0x1f0040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 1 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0",
+   "args": [
+    "@heap+0x160040",
+    "@heap+0x164040",
+    "@heap+0x168040",
+    "@heap+0x16c040"
+   ],
+   "regs": {
+    "eax": "heap+0x148040",
+    "ecx": "heap+0x14c040",
+    "edx": "heap+0x150040",
+    "ebx": "heap+0x154040",
+    "esi": "heap+0x158040",
+    "edi": "heap+0x15c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 0 at 10321403, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "@heap+0x138040",
+    "@heap+0x13c040",
+    "@heap+0x140040",
+    "@heap+0x144040"
+   ],
+   "regs": {
+    "eax": "heap+0x120040",
+    "ecx": "heap+0x124040",
+    "edx": "heap+0x128040",
+    "ebx": "heap+0x12c040",
+    "esi": "heap+0x130040",
+    "edi": "heap+0x134040",
+    "ebp": "heap+0x20040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x11c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 3 at 10321403, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "@heap+0x190040",
+    "@heap+0x194040",
+    "@heap+0x198040",
+    "@heap+0x19c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x38040",
+    "esi": "heap+0x24040",
+    "edi": "heap+0x30040",
+    "ebp": "heap+0x28040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x170040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x174040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x188040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x18c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 3 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "@heap+0x190040",
+    "@heap+0x194040",
+    "@heap+0x198040",
+    "@heap+0x19c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x38040",
+    "esi": "heap+0x24040",
+    "edi": "heap+0x30040",
+    "ebp": "heap+0x28040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x170040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x174040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x188040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x18c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 3 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1",
+   "args": [
+    "@heap+0x190040",
+    "@heap+0x194040",
+    "@heap+0x198040",
+    "@heap+0x19c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x38040",
+    "esi": "heap+0x24040",
+    "edi": "heap+0x30040",
+    "ebp": "heap+0x28040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x170040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x174040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x188040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x18c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 3 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0",
+   "args": [
+    "@heap+0x190040",
+    "@heap+0x194040",
+    "@heap+0x198040",
+    "@heap+0x19c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x38040",
+    "esi": "heap+0x24040",
+    "edi": "heap+0x30040",
+    "ebp": "heap+0x28040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x170040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x174040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x188040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x18c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 3 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1",
+   "args": [
+    "@heap+0x190040",
+    "@heap+0x194040",
+    "@heap+0x198040",
+    "@heap+0x19c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x38040",
+    "esi": "heap+0x24040",
+    "edi": "heap+0x30040",
+    "ebp": "heap+0x28040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x170040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x174040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x188040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x18c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 0 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "@heap+0x138040",
+    "@heap+0x13c040",
+    "@heap+0x140040",
+    "@heap+0x144040"
+   ],
+   "regs": {
+    "eax": "heap+0x120040",
+    "ecx": "heap+0x124040",
+    "edx": "heap+0x128040",
+    "ebx": "heap+0x12c040",
+    "esi": "heap+0x130040",
+    "edi": "heap+0x134040",
+    "ebp": "heap+0x20040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x11c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 3 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "@heap+0x190040",
+    "@heap+0x194040",
+    "@heap+0x198040",
+    "@heap+0x19c040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x38040",
+    "esi": "heap+0x24040",
+    "edi": "heap+0x30040",
+    "ebp": "heap+0x28040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x170040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x174040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x188040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x18c040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 1 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "@heap+0x160040",
+    "@heap+0x164040",
+    "@heap+0x168040",
+    "@heap+0x16c040"
+   ],
+   "regs": {
+    "eax": "heap+0x148040",
+    "ecx": "heap+0x14c040",
+    "edx": "heap+0x150040",
+    "ebx": "heap+0x154040",
+    "esi": "heap+0x158040",
+    "edi": "heap+0x15c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x20040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x24040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "0x00993f24",
+     "off": "0x0",
+     "bytes": "&heap+0x28040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28040",
+     "bytes": "&heap+0x1f0040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x20040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x24040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x3137e4",
+     "bytes": "&heap+0x28040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x28054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1f0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1f0054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 0x1 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x1",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 0x0",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 0x1",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 0x1",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x1",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 3 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040",
+   "args": [
+    "@heap+0x128040",
+    "@heap+0x12c040",
+    "@heap+0x130040",
+    "@heap+0x134040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "&heap+0x18c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "&heap+0x190040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "&heap+0x194040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "&heap+0x198040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "&heap+0x19c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "&heap+0x100040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "&heap+0x104040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "&heap+0x108040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&heap+0x10c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "&heap+0x110040"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "&heap+0x114040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 2 at 10321403, calls answer 0x0, globals as DllMain left them autostub2 0x0 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x34040",
+    "esi": "heap+0x24040",
+    "edi": "heap+0x2c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x24050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x24054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x2c054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x34050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x34054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 2 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x20040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x24040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x3137e4",
+     "bytes": "&heap+0x28040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28040",
+     "bytes": "&heap+0x1f0040"
+    },
+    {
+     "where": "heap",
+     "off": "0x28050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x28054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1f0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1f0054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "heap",
+     "off": "0x178050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x178054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x180050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x180054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x184050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x184054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x188050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x188054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x190050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x190054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x194050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x194054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0 jmp_buf in its objects",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "heap",
+     "off": "0x178050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x178054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x180050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x180054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x184050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x184054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x188050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x188054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x190050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x190054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x194050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x194054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321424",
+   "note": "frame as objects 2 at 10321424, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x1 jmp_buf in its objects",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfc4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfc8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfdc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040 jmp_buf in its objects",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "esi": "0x0",
+    "edi": "0x0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "heap",
+     "off": "0x178050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x178054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x180050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x180054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x184050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x184054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x188050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x188054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x190050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x190054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x194050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x194054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x150050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x150054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x154050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x154054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x158050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x158054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x160050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x160054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x164050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x164054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x168050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x168054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x170050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x170054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x174050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x174054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x103162e8=0x0 jmp_buf in its objects",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x150050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x150054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x154050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x154054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x158050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x158054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x160050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x160054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x164050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x164054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x168050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x168054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x170050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x170054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x174050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x174054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x103162e8",
+     "eax": "0x0",
+     "pop": "0x8",
+     "nargs": 2
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x1032157c=0x0 jmp_buf in its objects",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x150050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x150054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x154050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x154054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x158050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x158054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x160050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x160054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x164050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x164054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x168050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x168054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x170050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x170054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x174050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x174054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "heap",
+     "off": "0x178050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x178054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x180050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x180054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x184050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x184054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x188050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x188054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x190050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x190054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x194050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x194054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 1 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040 jmp_buf in its objects",
+   "args": [
+    "@heap+0x168040",
+    "@heap+0x16c040",
+    "@heap+0x170040",
+    "@heap+0x174040"
+   ],
+   "regs": {
+    "eax": "heap+0x150040",
+    "ecx": "heap+0x154040",
+    "edx": "heap+0x158040",
+    "ebx": "heap+0x15c040",
+    "esi": "heap+0x160040",
+    "edi": "heap+0x164040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x150050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x150054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x154050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x154054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x158050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x158054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x160050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x160054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x164050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x164054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x168050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x168054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x170050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x170054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x174050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x174054",
+     "bytes": "a035001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 one 0x10321437=0x0 jmp_buf in its objects",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "heap",
+     "off": "0x178050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x178054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x180050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x180054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x184050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x184054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x188050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x188054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x190050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x190054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x194050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x194054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 0 at 10321432, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "@heap+0x140040",
+    "@heap+0x144040",
+    "@heap+0x148040",
+    "@heap+0x14c040"
+   ],
+   "regs": {
+    "eax": "heap+0x128040",
+    "ecx": "heap+0x12c040",
+    "edx": "heap+0x130040",
+    "ebx": "heap+0x134040",
+    "esi": "heap+0x138040",
+    "edi": "heap+0x13c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x118040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x11c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x120040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x124040"
+    },
+    {
+     "where": "heap",
+     "off": "0x118050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x118054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x11c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x11c054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x120050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x120054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x124050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x124054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x128050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x128054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x12c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x12c054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x130050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x130054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x134050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x134054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x138050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x138054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x13c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x13c054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x140050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x140054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x144050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x144054",
+     "bytes": "2084011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": []
+  },
+  {
+   "entry": "0x10321432",
+   "note": "frame as objects 3 at 10321432, calls answer 0x0, globals as DllMain left them autostub2 heap+0x170040 jmp_buf in its objects",
+   "args": [
+    "@heap+0x188040",
+    "@heap+0x18c040",
+    "@heap+0x190040",
+    "@heap+0x194040"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x1cc040",
+    "esi": "heap+0x1d0040",
+    "edi": "heap+0x1d4040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "&heap+0x178040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "&heap+0x17c040"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "&heap+0x180040"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "&heap+0x184040"
+    },
+    {
+     "where": "heap",
+     "off": "0x178050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x178054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x17c054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x180050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x180054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x184050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x184054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x188050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x188054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x18c054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x190050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x190054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x194050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x194054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1cc054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d0054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x1d4054",
+     "bytes": "a0fd001000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1032157c",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    },
+    {
+     "target": "0x103162e8",
+     "eax": "heap+0x170040",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10321437",
+     "eax": "heap+0x170040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  },
+  {
+   "entry": "0x10321403",
+   "note": "frame as objects 1 at 10321403, calls answer 0x0, globals as DllMain left them jmp_buf in its objects",
+   "args": [
+    "@heap+0x160040",
+    "@heap+0x164040",
+    "@heap+0x168040",
+    "@heap+0x16c040"
+   ],
+   "regs": {
+    "eax": "heap+0x148040",
+    "ecx": "heap+0x14c040",
+    "edx": "heap+0x150040",
+    "ebx": "heap+0x154040",
+    "esi": "heap+0x158040",
+    "edi": "heap+0x15c040"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xff8",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x148050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x148054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x14c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x14c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x150050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x150054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x154050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x154054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x158050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x158054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x15c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x160050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x160054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x164050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x164054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x168050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x168054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c050",
+     "bytes": "&frame+0xffc"
+    },
+    {
+     "where": "heap",
+     "off": "0x16c054",
+     "bytes": "80cf011000000000"
+    },
+    {
+     "where": "teb",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x10321437",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ]
+  }
+ ],
+ "unit": "c7bc99e36d437cb6cb224767e0c736277c32a0d7"
+}

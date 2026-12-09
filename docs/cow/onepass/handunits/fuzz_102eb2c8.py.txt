@@ -1,0 +1,87 @@
+"""A REPRODUCIBLE fuzzer for 102eb2c8, to replace the harness's unreproducible one.
+
+The row's 10 long-standing memory mismatches live in harness-fuzzed states: the FAIL line prints their
+registers, but their `name` bytes sit in the fuzz arena and cannot be put back, so nothing can trace them.
+Every hand-designed name this generator writes is pinned, which means (a) COWDIFF PINSTATE prints its verdict
+and `bad=<address>`, and (b) if a name makes the two sides part, the name is a string I can put in a bug
+report and re-run.
+
+The alphabet is chosen around what the parser actually branches on: the letter class (0x1031471e accepts it,
+so the leading run is skipped), the digit class (0x1031479c), the '_' that opens the modifier ladder, the
+'[' ']' of the indexed forms, the '+'/'-'/'0' that 0x103128b2's number parse cares about, and a couple of
+high bytes that reach the sign-extended char argument. Lengths stay short because a name with no NUL is a
+walk off the end of the packet (both sides fault, which agrees but proves nothing).
+"""
+import json
+import os
+import random
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'build'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import mk_102eb2c8_many as M                                # noqa: E402  reuse state()
+
+ALPHA = 'vrcotadposfVRCO'      # the letter class: skipped by the first walk
+DIGIT = '0123456789'
+PUNCT = '_[]+-.,: '
+ODD = '\x80\xdf\xff'           # high bytes: the predicate argument is sign extended
+
+rnd = random.Random(0xC0FFEE)
+
+# importing mk_102eb2c8_many just rewrote seeds_near with its 36 designed states; keep them and add to them,
+# so one file carries the whole hand-written set (the designed branches first, then the sweep)
+S = []
+if os.path.isfile(os.path.join('build', 'seeds_near', '102eb2c8.json')):
+    S = json.load(open(os.path.join('build', 'seeds_near', '102eb2c8.json'),
+                       encoding='utf-8')).get('states', [])
+
+
+def add(note, name, table, arg_c, arg_10):
+    S.append(M.state(note, name, table=table, arg_c=arg_c, arg_10=arg_10))
+
+
+# every single-character name over the whole alphabet, in both object shapes - this is the systematic part,
+# and it is what makes a divergence reproducible rather than a lottery
+for table in (True, False):
+    for c in ALPHA + DIGIT + PUNCT + ODD:
+        add('fuzz1 %r table=%d' % (c, table), c, table, 0x11, 0)
+        add('fuzz1 %r table=%d idx' % (c, table), c, table, 0x2011, 1)
+
+# two-character names from the classes that matter, with the digit run in each position
+for a in 'vrcotoadposf_019':
+    for b in DIGIT + '_v0[':
+        for table in (True, False):
+            add('fuzz2 %r%d' % (a + b, table), a + b, table, 0x11, 0 if table else 1)
+
+# three and four characters, random, from the full alphabet - the ladder needs exactly this shape
+POOL = ALPHA + DIGIT + PUNCT + ODD
+seen = set()
+while len(seen) < 120:
+    n = rnd.choice((3, 4, 5))
+    w = ''.join(rnd.choice(POOL) for _ in range(n))
+    if w in seen or '\x00' in w:
+        continue
+    seen.add(w)
+    add('rnd %r' % w, w, rnd.random() < 0.5, rnd.choice((0, 1, 0x11, 0x2011, 0x1fff)),
+        rnd.choice((0, 1)))
+
+# the exact suffix set with junk welded on the end, which is what makes the 4/5/6-byte compares fail one
+# element at a time
+for suf in ('_bias', '_bx2', '_x2', '_dz', '_db', '_dw', '_da'):
+    for cut in range(1, len(suf) + 1):
+        add('suffix %r truncated at %d' % (suf, cut), 'v3' + suf[:cut], True, 0x11, 0)
+        add('suffix %r + junk at %d' % (suf, cut), 'v3' + suf[:cut] + 'z', True, 0x11, 0)
+
+# big numbers, so the parse's 0xffffe000 test is the thing that decides
+for big in ('v8191', 'v8192', 'v8193', 'v16383', 'v99999', 'v08192', 'v+1', 'v-1', 'v0x10'):
+    add('number %s' % big, big, True, 0x11, 0)
+    add('number %s idx' % big, big, True, 0x11, 1)
+
+out = os.path.join('build', 'seeds_near', '102eb2c8.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 102eb2c8 written by hand plus a reproducible name fuzzer '
+                          '(build/mk_102eb2c8_many.py, build/fuzz_102eb2c8.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

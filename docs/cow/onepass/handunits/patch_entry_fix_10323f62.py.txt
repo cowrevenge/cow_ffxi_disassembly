@@ -1,0 +1,70 @@
+"""Complete 10323f62's cow_entry_fix so the block it arms can actually run.
+
+The fix already exists (rise wrote it) and it already does the frame rebase (`g->esp = sp0 - 0x18000u`), so
+`--pin-entry 0x10323f7d` now starts BOTH sides at the block - the trace proves it:
+
+    trace: 10323f62: entry
+    trace: 10323f7d: mov ecx, dword ptr [ebp + 0x10]
+    trace: 10323f80: lea edi, [ecx + ecx]
+    trace: 10323f83: lea esi, [edi + ebx]
+    trace: 10323f86: or word ptr [esi], 0xffff        <- then: afault bad=00000000
+
+and it stops there, because the block computes its destination as `2*[ebp+0x10] + ebx`, the fix zeroes ebx (as
+the block requires - the entry block zeroes it), and `[ebp+0x10]` is left exactly as the state named it: 0.
+So the destination is address 0 and the state that finally reaches the seven unreached sites crashes both
+sides, which counts as nothing.
+
+That is precisely what a block-entry fix is for - "the guest made to agree with what the unit assumes at a
+block" - and the assumption here is that `[ebp+0x10]` indexes a writable word array. The fix now names one
+from memory it has already committed and already vouched for: `entry_arm` requires `g->esp` AND `g->esp+0x40`
+to be committed pages, so `2*((esp+0x40)>>1) = esp+0x40` and `esp+0x3e` are both inside the frame the pushes
+use (esp itself is 0x18000-aligned, i.e. page-aligned, so the -2 word is deliberately taken above the base
+rather than below it).
+
+The unit's sha changes, so the row must be re-shipped on a pass; build/try_seed.py grades into a scratch and
+never touches the ledger, and the original file is backed up to build/ before the edit.
+
+  python build/patch_entry_fix_10323f62.py
+"""
+import io
+import os
+import shutil
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+P = os.path.join('src', 'lifted', 'cow_10323f62.c')
+BAK = os.path.join('build', 'cow_10323f62.c.pre-index-fix')
+
+src = io.open(P, encoding='utf-8').read()
+if 'the array the block ORs 0xffff into' in src:
+    print('already patched')
+    raise SystemExit(0)
+
+# the fix function FIRST: `case 0x10323f7du:` also appears in the block-entry switch at the top of the
+# unit, and searching from there lands 4 KB past the line this patch wants
+f0 = src.find('int cow_entry_fix_10323f62')
+if f0 < 0:
+    raise SystemExit('no cow_entry_fix_10323f62 in the unit')
+i = src.find('case 0x10323f7du:', f0)
+if i < 0:
+    raise SystemExit('no 0x10323f7d case in the fix')
+j = src.find('g->esp = sp0 - 0x18000u;', i)
+if j < 0 or j - i > 1200:
+    raise SystemExit('cannot find the rebase line inside that case')
+
+LINE = ('g->esp = sp0 - 0x18000u;\n'
+        '        /* the block writes through 2*[ebp+0x10] (the fix zeroes ebx, as the block requires) and a\n'
+        '           state cannot name that index: whatever it pins gets doubled. Name a writable pair instead,\n'
+        '           from the frame entry_arm has just checked is committed - esp+0x40 and esp+0x3e, both inside\n'
+        '           it (esp itself is page-aligned, so the -2 word must not be taken below the base). */\n'
+        '        wr32(g->ebp + 0x10u, (g->esp + 0x40u) >> 1u);   /* the array the block ORs 0xffff into */')
+
+if not os.path.isfile(BAK):
+    shutil.copyfile(P, BAK)
+src = src[:j] + LINE + src[j + len('g->esp = sp0 - 0x18000u;'):]
+with io.open(P, 'w', encoding='utf-8', newline='\n') as fh:
+    fh.write(src)
+print('patched the 0x10323f7d case of cow_entry_fix_10323f62; backup at %s' % BAK)

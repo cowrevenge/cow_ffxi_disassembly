@@ -1,0 +1,1235 @@
+{
+ "comment": "1002cb80 controller tag packets - the walk only terminates on 0xffff and re-reads any other unhandled word forever, so a clean state has to be BUILT; written by build/mk_1002cb80_many.py",
+ "states": [
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0x00000000",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "00000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0x00000001",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "01000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0x00000002",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "02000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0x00000100",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "00010000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0x000001ff",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "ff010000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0xffffff00",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "00ffffff"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0xffffff01",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "01ffffff"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0x11223344",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "44332211"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0xdeadbeef",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "efbeadde"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: empty packet, *pp=0x80000000",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "00000080"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: 1 kind-0 hops",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "0080ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "11000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: 2 kind-0 hops",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "0080ffffffffffffffffffffffffffffffff0080ffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "22000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: 3 kind-0 hops",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "0080ffffffffffffffffffffffffffffffff0080ffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffff0080ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "33000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: 4 kind-0 hops",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "0080ffffffffffffffffffffffffffffffff0080ffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffff0080ffffffffffffffffffffffffffffffff0080ffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9040",
+     "bytes": "ffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "44000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: 5 kind-0 hops",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "0080ffffffffffffffffffffffffffffffff0080ffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffff0080ffffffffffffffffffffffffffffffff0080ffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9040",
+     "bytes": "ffffffffffffffff0080ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "55000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=0 blk7=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0000ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "20000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=0 blk7=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0000ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "20000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=1 blk7=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0001ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "21000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=1 blk7=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0001ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "21000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=2 blk7=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0002ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "22000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=2 blk7=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0002ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "22000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=3 blk7=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0003ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "23000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=3 blk7=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0003ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "23000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=4 blk7=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0004ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "24000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=4 blk7=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0004ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "24000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=5 blk7=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0005ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "25000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=5 blk7=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0005ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "25000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=7 blk7=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0007ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "27000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 block u=7 blk7=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0007ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "27000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x54 e=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "54000000ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "54000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x43 e=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "43000000ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "43000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x4353 e=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "53430000ffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "35000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x5453 e=0",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "53540000ffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "53000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x54 e=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "54000100ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "55000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x43 e=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "43000100ffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "44000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x4353 e=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "53430100ffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "36000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x5453 e=1",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "53540100ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "54000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x54 e=2",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "54000200ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9040",
+     "bytes": "ffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "56000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x43 e=2",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "43000200ffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "45000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x4353 e=2",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "53430200ffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "37000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: tag 0x5453 e=2",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "53540200ffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "55000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: 0x43 then 0x54 then 0xffff",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "43000100ffffffffffffffffffffffffffff54000100ffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "60000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: 0x4353 then 0x43 then 0xffff",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "53430100ffffffffffffffffffffffffffff43000100ffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "70000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 then kind-0 then end",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x2000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0004ffffffffffffffffffffffffffff0100"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffff0080ffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9040",
+     "bytes": "ffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "80000000"
+    }
+   ]
+  },
+  {
+   "note": "manual 1002cb80: kind-1 u=2 with self=heap+0x3000",
+   "args": [
+    "@heap+0x9000",
+    "@heap+0x9800",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x3000"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x9000",
+     "bytes": "1080ffffffffffffffffffffffff0002ffffffffffffffffffffffffffff0000"
+    },
+    {
+     "where": "heap",
+     "off": "0x9020",
+     "bytes": "ffffffffffffffffffffffffffffffffffff"
+    },
+    {
+     "where": "heap",
+     "off": "0x9800",
+     "bytes": "90000000"
+    }
+   ]
+  }
+ ]
+}

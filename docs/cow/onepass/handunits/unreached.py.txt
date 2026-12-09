@@ -1,0 +1,48 @@
+"""Which sites are a row still missing, and in what state? Rebuilds the chunk if it is gone.
+
+`cow_row_state.py unreached` refuses without a chunk, and the chunk for a row graded in an earlier session is
+long gone. This grades once (into build/scratch_<entry>.json only - it books nothing) and then runs the exe
+with COWDIFF_UNREACHED=1 and COWDIFF_PINS=1, printing the unreached sites and the per-pin verdicts, which is
+what tells you whether a row is one state away from gold or a hundred.
+
+  python build/unreached.py 103246d8
+"""
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import cow_row_state as R                                       # noqa: E402
+
+e = sys.argv[1].lower().replace('0x', '')
+total = sys.argv[2] if len(sys.argv) > 2 else '2005'
+
+scratch = os.path.join('build', 'scratch_%s.json' % e)
+if os.path.isfile(scratch):
+    os.remove(scratch)                      # the stale-scratch trap: no file after this means NOT a verdict
+R.drop_stale_chunk(e)
+R.cmd_grade(e)
+if not os.path.isfile(scratch):
+    print('NO RECORD - the grade did not finish (the row timed out); this is NOT a verdict')
+    raise SystemExit(1)
+out = R._run(e, total, COWDIFF_UNREACHED=1, COWDIFF_PINS=1)
+p = os.path.join('build', 'unreached_%s.txt' % e)
+open(p, 'w', encoding='utf-8').write(out)
+
+import json                                                  # noqa: E402
+rec = json.load(open(scratch, encoding='utf-8'))
+rec = rec if 'tier' in rec else rec.get('record', rec)
+print('RECORD', {k: rec.get(k) for k in ('tier', 'verdict', 'why', 'blocks', 'clean',
+                                         'states', 'afault', 'asym', 'contract', 'grade')})
+for line in out.split('\n'):
+    s = line.strip()
+    if 'UNREACHED' in s or 'COWDIFF PASS' in s or 'COWDIFF FAIL' in s:
+        print('  %s' % s[:600])
+bad = [l for l in out.split('\n') if 'PINSTATE' in l and ' clean' not in l]
+if bad:
+    print('  non-clean pinned states: %d' % len(bad))
+    for l in bad[:10]:
+        print('    %s' % l.strip()[:200])
+print('  full output: %s' % p)

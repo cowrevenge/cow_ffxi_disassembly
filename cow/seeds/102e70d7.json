@@ -1,0 +1,311 @@
+{
+ "comment": "hand states for 102e70d7 by build/mk_102e70d7.py: the four import answers that keep the seven-block tail walking, the file-name argument non-zero and the second argument zero so the walk never reaches the unanswerable CreateFileW",
+ "states": [
+  {
+   "note": "the whole tail: three good handles and a real size, so the entry returns 0",
+   "args": [
+    "@heap+0x2000",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2100",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x103291ec",
+     "eax": "0x1111",
+     "pop": "0x1c",
+     "nargs": 7
+    },
+    {
+     "target": "0x10329248",
+     "eax": "0x2222",
+     "pop": "0x18",
+     "nargs": 6
+    },
+    {
+     "target": "0x10329244",
+     "eax": "0x3333",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x103291e8",
+     "eax": "0x4444",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10329168",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ],
+   "mem": []
+  },
+  {
+   "note": "the tail again with different handles, so a conversion that mixes them up is caught",
+   "args": [
+    "@heap+0x2000",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2100",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x103291ec",
+     "eax": "0x7777",
+     "pop": "0x1c",
+     "nargs": 7
+    },
+    {
+     "target": "0x10329248",
+     "eax": "0x1000",
+     "pop": "0x18",
+     "nargs": 6
+    },
+    {
+     "target": "0x10329244",
+     "eax": "0x20000",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x103291e8",
+     "eax": "0x1",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10329168",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ],
+   "mem": []
+  },
+  {
+   "note": "GetFileSize -1: the size is stored and the error tail runs",
+   "args": [
+    "@heap+0x2000",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2100",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x103291ec",
+     "eax": "0x1111",
+     "pop": "0x1c",
+     "nargs": 7
+    },
+    {
+     "target": "0x10329248",
+     "eax": "0x2222",
+     "pop": "0x18",
+     "nargs": 6
+    },
+    {
+     "target": "0x10329244",
+     "eax": "0x3333",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x103291e8",
+     "eax": "0xffffffff",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10329168",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ],
+   "mem": []
+  },
+  {
+   "note": "CreateFileA -1: leave the tail at once",
+   "args": [
+    "@heap+0x2000",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2100",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x103291ec",
+     "eax": "0xffffffff",
+     "pop": "0x1c",
+     "nargs": 7
+    },
+    {
+     "target": "0x10329248",
+     "eax": "0x2222",
+     "pop": "0x18",
+     "nargs": 6
+    },
+    {
+     "target": "0x10329244",
+     "eax": "0x3333",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x103291e8",
+     "eax": "0x4444",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10329168",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ],
+   "mem": []
+  },
+  {
+   "note": "CreateFileMappingA -1",
+   "args": [
+    "@heap+0x2000",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2100",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x103291ec",
+     "eax": "0x1111",
+     "pop": "0x1c",
+     "nargs": 7
+    },
+    {
+     "target": "0x10329248",
+     "eax": "0xffffffff",
+     "pop": "0x18",
+     "nargs": 6
+    },
+    {
+     "target": "0x10329244",
+     "eax": "0x3333",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x103291e8",
+     "eax": "0x4444",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10329168",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ],
+   "mem": []
+  },
+  {
+   "note": "MapViewOfFile 0",
+   "args": [
+    "@heap+0x2000",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2100",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "0"
+   },
+   "stubs": [
+    {
+     "target": "0x103291ec",
+     "eax": "0x1111",
+     "pop": "0x1c",
+     "nargs": 7
+    },
+    {
+     "target": "0x10329248",
+     "eax": "0x2222",
+     "pop": "0x18",
+     "nargs": 6
+    },
+    {
+     "target": "0x10329244",
+     "eax": "0x0",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x103291e8",
+     "eax": "0x4444",
+     "pop": "0x8",
+     "nargs": 2
+    },
+    {
+     "target": "0x10329168",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ],
+   "mem": []
+  }
+ ]
+}

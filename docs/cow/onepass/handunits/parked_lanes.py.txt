@@ -1,0 +1,52 @@
+"""Split the 60 parked (no-unit) rows into the two lanes that actually cost different amounts of work.
+
+A row the LIFTER refuses (no C comes out at all) has to be written from scratch by hand: every branch read
+off the disassembly, every state built from the ground up. A row the lifter EMITS but that fails the grade
+already has the machine's own C on disk somewhere in its history - the job becomes reading that and repairing
+the one thing the judge objected to, which is how 10152150 was diagnosed this session.
+
+lift.py --entries <hexes> in report mode prints exactly this split (emitted / refused, by reason), and it does
+not write anything without --apply, so this costs a Ghidra pass and no tree changes.
+
+  python build/parked_lanes.py            # all 60
+  python build/parked_lanes.py 12         # only the 12 biggest
+"""
+import json
+import os
+import subprocess
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+rows = json.load(open(os.path.join('build', 'model_queue.json'), encoding='utf-8'))
+rows.sort(key=lambda r: -r['size'])
+lim = int(sys.argv[1]) if len(sys.argv) > 1 else len(rows)
+rows = rows[:lim]
+entries = [r['entry'] for r in rows]
+size = {r['entry']: r['size'] for r in rows}
+ins = {r['entry']: r['ins'] for r in rows}
+calls = {r['entry']: r['calls'] for r in rows}
+
+out = subprocess.run([sys.executable, os.path.join('tools', 'cow', 'ghidra', 'lift.py'),
+                      '--entries', ','.join('0x' + e for e in entries)],
+                     capture_output=True, text=True, encoding='utf-8', errors='replace')
+text = (out.stdout or '') + (out.stderr or '')
+open(os.path.join('build', 'parked_lanes.txt'), 'w', encoding='utf-8').write(text)
+
+# the refusal lines lift.py prints per entry, and the reason histogram it prints at the end
+refused = {}
+for line in text.split('\n'):
+    s = line.strip()
+    for e in entries:
+        if e in s or ('0x' + e) in s:
+            for tok in s.split():
+                if '_' in tok and tok.replace('0x', '') != e and len(tok) > 8 \
+                        and not tok.startswith('-') and not tok.startswith('0x'):
+                    refused.setdefault(e, set()).add(tok)
+print(text[-2500:])
+print('\n%s rows asked; %d carry a refusal token in their line' % (len(entries), len(refused)))
+for e in entries:
+    print('  %-11s %6d B %4d ins %3d calls  %s' % (
+        e, size[e], ins[e], calls[e], ', '.join(sorted(refused.get(e, []))) or '(no refusal printed)'))

@@ -1,0 +1,60 @@
+"""List the not-gold rows that ALREADY have a passing unit, ranked by bytes.
+
+`weak` and `silver` mean the row PASSES under judge 2 but is short of the gold gate (clean >= GOLD_CLEAN=100
+comparable states and every block reached in a clean state). Those two buckets are the cheapest gold left: the
+model exists, so what is missing is states - and a pinned state that reaches a branch is what supplies them,
+which is how the parked rows 10321740 / 10152150 / 10139b00 / 10070820 / 10260880 were booked.
+
+Prints, per row: entry, bytes, tier, why, blocks, clean, afault, asym, owner, and whether a seed file already
+exists (a row with no seed is a free lane - the states are entirely mine to write).
+
+  python build/nearest_gold.py [limit]
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+limit = int(sys.argv[1]) if len(sys.argv) > 1 else 40
+WANT = ('weak', 'silver')
+
+with open(os.path.join('cow', 'lift_proof_all.json'), encoding='utf-8') as fh:
+    doc = json.load(fh)
+rows = doc.get('records', doc) if isinstance(doc, dict) else doc
+
+out = []
+for k, r in (rows.items() if isinstance(rows, dict) else enumerate(rows)):
+    if not isinstance(r, dict):
+        continue
+    e = (r.get('entry') or k if isinstance(k, str) else r.get('entry') or '')
+    e = str(e).lower().replace('0x', '')
+    if not e or r.get('tier') not in WANT:
+        continue
+    seed = os.path.join('cow', 'seeds', '%s.json' % e)
+    nseed = 0
+    if os.path.isfile(seed):
+        try:
+            nseed = len(json.load(open(seed, encoding='utf-8')).get('states', []))
+        except Exception:                                           # noqa: BLE001
+            nseed = -1
+    unit = os.path.join('src', 'lifted', 'cow_%s.c' % e)
+    out.append({'e': e, 'bytes': r.get('bytes') or 0, 'tier': r.get('tier'), 'why': r.get('why'),
+                'blocks': r.get('blocks'), 'clean': r.get('clean'), 'afault': r.get('afault'),
+                'asym': r.get('asym'), 'cov': r.get('cov'), 'unit': os.path.isfile(unit),
+                'owner': 'hand' if 'COW_OWNER: hand' in (open(unit, encoding='utf-8', errors='replace').read()
+                                                          if os.path.isfile(unit) else '') else 'machine',
+                'seeds': nseed})
+
+out.sort(key=lambda d: -d['bytes'])
+tot = sum(d['bytes'] for d in out)
+print('%d rows in %s, %d B total' % (len(out), '/'.join(WANT), tot))
+print('%-10s %6s %-7s %-16s %-8s %6s %6s %5s %-7s %6s' %
+      ('entry', 'bytes', 'tier', 'why', 'blocks', 'clean', 'afault', 'asym', 'owner', 'seeds'))
+for d in out[:limit]:
+    print('%-10s %6s %-7s %-16s %-8s %6s %6s %5s %-7s %6s' %
+          (d['e'], d['bytes'], d['tier'], str(d['why'])[:16], d['blocks'], d['clean'],
+           d['afault'], d['asym'], d['owner'], d['seeds']))

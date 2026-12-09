@@ -1,0 +1,105 @@
+"""Trial a SEED against an already-booked unit, and keep it only if the row gets better.
+
+build/try_pair.py is for rows with no unit; this is the other half - a row that already has a passing unit and
+is sitting at weak/silver because coverage is incomplete or the clean count came from fuzz states. A seed is
+content, not the unit, so the booked record's `src` is untouched; but grading must still not be able to
+REGRESS a booked row, so:
+
+  * the grade goes to build/scratch_<entry>.json via cow_row_state.cmd_grade, which never writes the store;
+  * the committed seed is backed up and restored unless the new record is strictly better (tier ordered
+    fail < silver < weak < gold, then more blocks reached, then more clean);
+  * cow/lift_proof_all.json is only ever written afterwards, by build/ship_lift.py, on 3/3 gold.
+
+  python build/try_seed.py 103246d8 build/seeds_near
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import cow_row_state as R                                          # noqa: E402
+
+TIER_RANK = {'fail': 0, 'noisy': 1, 'error': 1, 'silver': 2, 'weak': 3, 'gold': 4}
+KEYS = ('tier', 'verdict', 'why', 'blocks', 'clean', 'states', 'afault', 'asym', 'contract', 'grade')
+
+e = sys.argv[1].lower().replace('0x', '')
+srcdir = sys.argv[2] if len(sys.argv) > 2 else os.path.join('build', 'seeds_near')
+cand = os.path.join(srcdir, '%s.json' % e)
+seed = os.path.join('cow', 'seeds', '%s.json' % e)
+if not os.path.isfile(cand):
+    raise SystemExit('no candidate states at %s' % cand)
+
+
+def blocks_n(b):
+    try:
+        a, n = str(b).split('/')
+        return (int(a), int(n))
+    except Exception:                                               # noqa: BLE001
+        return (0, 0)
+
+
+def score(r):
+    a, n = blocks_n(r.get('blocks'))
+    return (TIER_RANK.get(r.get('tier'), -1), a if n and a == n else 0, a, r.get('clean') or 0)
+
+
+with open(os.path.join('cow', 'lift_proof_all.json'), encoding='utf-8') as fh:
+    _doc = json.load(fh)
+_rows = _doc.get('records', _doc) if isinstance(_doc, dict) else _doc
+before = None
+for k, v in (_rows.items() if isinstance(_rows, dict) else enumerate(_rows)):
+    if isinstance(v, dict) and str(v.get('entry', k)).lower().replace('0x', '') == e:
+        before = v
+        break
+if before is None:
+    raise SystemExit('%s is not in the ledger - this tool is for booked rows' % e)
+print('committed record: %s' % {k: before.get(k) for k in KEYS})
+
+had_seed = os.path.isfile(seed)
+bak = seed + '.tryseed'
+scratch = os.path.join('build', 'scratch_%s.json' % e)
+try:
+    if had_seed:
+        shutil.copyfile(seed, bak)
+        doc = json.load(open(seed, encoding='utf-8'))
+    else:
+        doc = {'comment': 'states for %s (build/try_seed.py)' % e, 'states': []}
+    have = {json.dumps(s, sort_keys=True) for s in doc.get('states', [])}
+    add = [s for s in json.load(open(cand, encoding='utf-8'))['states']
+           if json.dumps(s, sort_keys=True) not in have]
+    doc['states'] += add
+    with open(seed, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(doc, fh, indent=1)
+    print('installed %d new states (%d total)' % (len(add), len(doc['states'])))
+    if os.path.isfile(scratch):
+        os.remove(scratch)                      # the stale-scratch trap: no file after this is NOT a verdict
+    R.drop_stale_chunk(e)
+    R.cmd_grade(e)
+    if not os.path.isfile(scratch):
+        print('NO RECORD - the grade did not finish; keeping the old seed, this is not a verdict')
+        raise SystemExit(1)
+    d = json.load(open(scratch, encoding='utf-8'))
+    rows = d.get('records', d) or {}
+    rec = rows.get('0x' + e) or rows.get(e) or {}
+    print('new record:     %s' % {k: rec.get(k) for k in KEYS})
+    if score(rec) > score(before):
+        print('IMPROVED - seed kept (%s -> %s)' % (score(before), score(rec)))
+    else:
+        print('not better - reverting the seed')
+        if had_seed:
+            shutil.move(bak, seed)
+        elif os.path.isfile(seed):
+            os.remove(seed)
+finally:
+    if os.path.isfile(bak):
+        try:
+            os.remove(bak)
+        except OSError:
+            pass
+    print('tree: %s' % (subprocess.run(['git', 'status', '--porcelain'],
+                                       capture_output=True, text=True).stdout.strip() or 'CLEAN'))

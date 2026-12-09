@@ -1,0 +1,461 @@
+{
+ "comment": "hand states for 10128507 (worklog 242). The entry is a text filter: eax-1 characters at arg2, one output word per character at [ebp], a 0x7f/0x1e/0x1f escape set dispatched through the jump table at 0x10128624 and its index table at 0x1012863c, and a plain-character path that calls 0x1011da80 then 0x1011d940 (both cdecl: every return in both callees is a bare ret, build/ret_form.py). Section 240/241 showed this row's every-state afault comes from judge 15 (the original returns 4 bytes off its own bare ret) and NOT from a fault, and that for a COW_OWNER conveyor unit the harness auto-answers nothing (judge2.stub_list vetoes it) while a PINNED state may still answer those callees (pin_stub_list carries only the f_-name veto). These states exist to test that asymmetry: answer the two callees and see whether the original finishes the state at all. WORKLOG 245 WARNING: all ten states complete (PINSTATE clean), but the per-state trace shows states 6-9 never reach the jump-table cases their notes name (1012852f cmp al,0x7f then jne taken - the pinned input byte does not arrive at @heap+0x2000). Those notes are intent, not evidence; unreached is still 25 sites. [heap->arena pin test] pins aimed at REPAIR_LO are dropped silently by pin_apply when the page was not committed at snapshot time (cowdiff.c:2513, gwin.c:413), so buffer data belongs in the arena token.",
+ "states": [
+  {
+   "note": "plain characters only: five ASCII bytes, count = eax-1 = 5, so the loop takes the callee path at 101285b7 five times; both callees answered so neither side runs them",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "6",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "4142434445000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x5000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x41",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "count = 0 (eax=1): lea ecx,[eax-1] is 0, test/jbe jumps straight to the tail at 1012860c with arg5 set, so the terminator write at 10128614 runs and nothing else does",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "1",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "41000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x5000",
+     "bytes": "ffffffff"
+    }
+   ]
+  },
+  {
+   "note": "the 0x1e escape: first byte 0x1e takes 10128585, writes 0xff00-ax at [ebp] and advances esi by 2 without touching the callees",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "3",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "1e41424344000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x42",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "the 0x1f escape: 1012859e, writes 0xfe00-ax at [ebp]",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "3",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "1f41424344000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x43",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "the 0x7f escape through the jump table: [esi]=0x7f, [esi+1]=0x00 so movsx+5 = 5, dl = table[5] at 0x1012863c = 05, and [5*4+0x10128624] = 0x10128582 (inc esi)",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "3",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "7f00414243000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x44",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "the bl=1 copy path: the 0x7f case whose index table entry is 0 ([esi+1]=0xfb gives movsx=-5, +5 = 0, table[0]=0) lands on 0x1012857b which sets bl, so 101285d0 runs and the character is copied through arg5 with arg6 as the remaining count",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x8"
+   ],
+   "regs": {
+    "eax": "4",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "7ffb414243000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    },
+    {
+     "where": "arena",
+     "off": "0x5000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x45",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "0x7f escape taking jump-table case dl=2: [esi+1]=0x31, movsx+5 = 0x36 which indexes the byte table at index 54 where it holds 02, so [2*4+0x10128624] = 0x10128559 (add esi, 2)",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "6",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "7f31414243440000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x52",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "0x7f escape taking case dl=3: [esi+1]=0x34, index 0x39 where the byte table holds 03, so 0x10128561 (add esi, 3)",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "6",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "7f34414243440000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x53",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "0x7f escape taking case dl=4: [esi+1]=0x38, index 0x3d (the boundary the ja at 10128548 does NOT take) where the table holds 04, so 0x10128569 (add esi, 4)",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "6",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "7f38414243440000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x54",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  },
+  {
+   "note": "0x7f escape taking case dl=1: [esi+1]=0xfc, index 1 where the table holds 01, so 0x10128571 (add esi, 2 AND mov bl,1) - the case that also arms the arg5 copy path on a later character",
+   "args": [
+    "0",
+    "@arena+0x2000",
+    "0",
+    "0",
+    "@arena+0x5000",
+    "0x40"
+   ],
+   "regs": {
+    "eax": "6",
+    "ebx": "0",
+    "ecx": "0",
+    "edx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "arena+0x4000"
+   },
+   "mem": [
+    {
+     "where": "arena",
+     "off": "0x2000",
+     "bytes": "7ffc414243440000"
+    },
+    {
+     "where": "arena",
+     "off": "0x4000",
+     "bytes": "0000000000000000"
+    }
+   ],
+   "stubs": [
+    {
+     "target": "0x1011da80",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 1
+    },
+    {
+     "target": "0x1011d940",
+     "eax": "0x55",
+     "pop": "0x0",
+     "nargs": 1
+    }
+   ]
+  }
+ ]
+}

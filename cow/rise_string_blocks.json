@@ -1,0 +1,4 @@
+{
+ "comment": "entries whose CFG rise splits after a string instruction, so the sites behind a loop that faults become startable (build/patch_rise_string_blocks_opt_in.py). Per entry because it is measured to fix 0x101bc100 and to break 0x102e84df: a new block after a loop has to carry the registers the loop wrote (esi/edi/ecx) in its entry state, and until that is true every other unit lifts as it did before.",
+ "entries": ["101bc100"]
+}

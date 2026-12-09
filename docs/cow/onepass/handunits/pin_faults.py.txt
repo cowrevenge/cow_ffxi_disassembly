@@ -1,0 +1,76 @@
+"""Install a candidate SEED (no unit) and print each pinned state's fault address, then revert.
+
+build/try_seed.py says whether a seed improved the row; this says WHY a pinned state did not run clean, which
+is the thing you actually need when a --pin-entry state faults on both sides: the harness prints
+`COWDIFF PINSTATE <entry> <n> clean|afault bad=<addr> code=<code> last=<addr>`, and `bad=` names the address
+the state failed to reach - a frame slot that was never pinned, a pointer that is still a raw offset, an
+object graph nobody built.
+
+The seed is backed up and restored; the ledger and the unit are not touched.
+
+  python build/pin_faults.py 10323f62 build/seeds_near/10323f62.json
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import cow_row_state as R                                          # noqa: E402
+
+e = sys.argv[1].lower().replace('0x', '')
+cand = sys.argv[2] if len(sys.argv) > 2 else os.path.join('build', 'seeds_near', '%s.json' % e)
+seed = os.path.join('cow', 'seeds', '%s.json' % e)
+bak = seed + '.pinfaults'
+extra = {}
+for a in sys.argv[3:]:                                  # KEY=VALUE, e.g. COWDIFF_TRACE_STATE=6
+    if '=' in a:
+        k, v = a.split('=', 1)
+        extra[k] = v
+
+doc_c = json.load(open(cand, encoding='utf-8'))
+n = len(doc_c.get('states', []))
+had = os.path.isfile(seed)
+try:
+    if had:
+        shutil.copyfile(seed, bak)
+        doc = json.load(open(seed, encoding='utf-8'))
+    else:
+        doc = {'comment': 'temporary', 'states': []}
+    have = {json.dumps(s, sort_keys=True) for s in doc.get('states', [])}
+    doc['states'] += [s for s in doc_c['states'] if json.dumps(s, sort_keys=True) not in have]
+    with open(seed, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(doc, fh, indent=1)
+    scratch = os.path.join('build', 'scratch_%s.json' % e)
+    if os.path.isfile(scratch):
+        os.remove(scratch)
+    R.drop_stale_chunk(e)
+    R.cmd_grade(e)
+    out = R._run(e, str(n + 5), COWDIFF_PINS=1, **extra)
+    p = os.path.join('build', 'pinfaults_%s.txt' % e)
+    with open(p, 'w', encoding='utf-8') as fh:
+        fh.write(out)
+    notes = [s.get('note', '') for s in doc_c['states']]
+    shown = 0
+    for line in out.split('\n'):
+        if 'PINSTATE' in line:
+            i = int(line.split()[3])
+            print('%s  |  %s' % (line.strip()[:110], notes[i] if i < len(notes) else '(fuzz)'))
+            shown += 1
+            if shown >= 24:
+                break
+    for line in out.split('\n'):
+        if 'COWDIFF PASS' in line or 'COWDIFF FAIL' in line:
+            print(line[:200])
+    print('full output: %s' % p)
+finally:
+    if had:
+        shutil.move(bak, seed)
+    elif os.path.isfile(seed):
+        os.remove(seed)
+    print('tree: %s' % (subprocess.run(['git', 'status', '--porcelain'],
+                                       capture_output=True, text=True).stdout.strip() or 'CLEAN'))

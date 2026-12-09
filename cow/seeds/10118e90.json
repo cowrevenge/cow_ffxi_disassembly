@@ -1,0 +1,64 @@
+{
+  "comment": "Hand-written cowdiff states for f_10118e90 (ret=void stack_args=2), the sibling of f_10118db0 in the same file and the same shape: 0x10118ec2 / 0x10118ee3 read `[eax+0x10]`, zero `[eax+0x24]` and, when the dword is not 5, push 0 (then 3) and call 0x10119970; 0x10118ef8 writes edi to self+0x4c (self is esi) and calls 0x10118170. The synthesized states leave eax to the fuzzer and never answer either callee, so a state that got as far as the call faulted inside it - both sides agreeing on a fault is not proof, and the sites after the call never counted. rise says every one of these blocks (the case takes eax/edx/self=esi/edi and the frame words the epilogue reads back), so the state names the object - eax with a readable +0x10 and a writable +0x24 - and ANSWERS the two callees with the cleanup the code gives them.",
+  "states": [
+    {
+      "note": "0x10118ec2 with [eax+0x10] = 1: the byte zero goes to eax+0x24, 0x10118ece pushes 0 and calls 0x10119970, answered so the walk continues",
+      "entry": "0x10118ec2",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9100", "ecx": "0", "edx": "0", "esi": "heap+0x9100", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9110", "bytes": "01000000" },
+        { "where": "heap", "off": "0x9124", "bytes": "00" },
+        { "where": "heap", "off": "0x914c", "bytes": "0000" }
+      ],
+      "stubs": [ { "target": "0x10119970", "eax": "0", "pop": "0x4", "nargs": 1 } ]
+    },
+    {
+      "note": "0x10118ec2 with [eax+0x10] = 5: no call, 0x10118ed7 runs on with the object still in eax",
+      "entry": "0x10118ec2",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9100", "ecx": "0", "edx": "0", "esi": "heap+0x9100", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9110", "bytes": "05000000" },
+        { "where": "heap", "off": "0x9124", "bytes": "ff" }
+      ]
+    },
+    {
+      "note": "0x10118ee3 with [eax+0x10] = 1: the sibling block, pushing 3 before the same answered callee",
+      "entry": "0x10118ee3",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9140", "ecx": "0", "edx": "0", "esi": "heap+0x9140", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9150", "bytes": "01000000" },
+        { "where": "heap", "off": "0x9164", "bytes": "00" },
+        { "where": "heap", "off": "0x918c", "bytes": "0000" }
+      ],
+      "stubs": [ { "target": "0x10119970", "eax": "0", "pop": "0x4", "nargs": 1 } ]
+    },
+    {
+      "note": "and 0x10118ee3 with [eax+0x10] = 5, the arm that does not call",
+      "entry": "0x10118ee3",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9140", "ecx": "0", "edx": "0", "esi": "heap+0x9140", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9150", "bytes": "05000000" },
+        { "where": "heap", "off": "0x9164", "bytes": "ff" }
+      ]
+    },
+    {
+      "note": "0x10118ef8: edi to self+0x4c and the call to 0x10118170, answered - the last sites in the function sit after it",
+      "entry": "0x10118ef8",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "esi": "heap+0x91c0", "edi": "0x2345", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x920c", "bytes": "0000" }
+      ],
+      "stubs": [ { "target": "0x10118170", "eax": "0", "pop": "0x0", "nargs": 1 } ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+"""Pair the two vtable slots 102d481d leaves unpaired, and grade the candidate against the committed unit.
+
+The row sits at `weak`, blocks 186/340, clean 551, asym 0, and its unit is on disk - so what is missing is not
+C, it is coverage. The committed seed pins the vtable at heap+0x2100 slots +0x28 and +0x34 and stubs both. The
+three sites that dereference slot +0x3c (`102d4a52`, `102d4a6a`: `call dword ptr [ecx + 0x3c]`) and the two
+that dereference slot +8 (`102d4b42`, `102d4b70`: `call dword ptr [ecx + 8]`) have NO value pinned behind
+them, so on those paths both sides jump to an address with no translation, same-crash, and coverage from a
+state that did not end clean is thrown away - which is where the 654 no-translation fatals went.
+
+The pairing rule this applies: a vtable slot that is opened must hold a FAKE address AND have a --stub naming
+that same FAKE. Opening a slot without the stub is worse than leaving it, because both sides then die at the
+FAKE instead of taking the path.
+
+None of the five call sites is followed by an `add esp` (checked against the disassembly), so the callee pops
+and the stub's pop stays 0 - the same convention the working slots in this seed already use, and safe because
+the stub answers both sides identically.
+
++0x3c is reached with FOUR stack arguments from 0x102d4a52 and with THREE from 0x102d4a6a, so those are
+separate states: one stub carries one argument count.
+
+  python build/mk_102d481d_pair.py && python tools/cow/cow_try_seed.py 102d481d build/seeds_near
+"""
+import copy
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+VT = 0x2100                                   # the vtable heap+0x2000 points at
+FAKE_3C = 0xC0DE0030
+FAKE_8 = 0xC0DE0040
+
+
+def le(v):
+    """the raw little-endian hex a mem pin wants, no 0x"""
+    return '%02x%02x%02x%02x' % (v & 0xff, (v >> 8) & 0xff, (v >> 16) & 0xff, (v >> 24) & 0xff)
+
+
+seed = json.load(open(os.path.join('cow', 'seeds', '102d481d.json'), encoding='utf-8'))
+base = seed['states']
+
+out = []
+for st in base:
+    for tag, n3c in (('+0x3c 4 args', 4), ('+0x3c 3 args', 3)):
+        s = copy.deepcopy(st)
+        s['note'] = s['note'] + ' | paired ' + tag + ', slot +8 too'
+        s['mem'] += [
+            {'where': 'heap+0x%x' % VT, 'off': '0x3c', 'bytes': le(FAKE_3C)},
+            {'where': 'heap+0x%x' % VT, 'off': '0x8', 'bytes': le(FAKE_8)},
+        ]
+        s['stubs'] += [
+            {'target': hex(FAKE_3C), 'eax': '0x1', 'pop': '0x0', 'nargs': n3c},
+            {'target': hex(FAKE_8), 'eax': '0x0', 'pop': '0x0', 'nargs': 1},
+        ]
+        out.append(s)
+    # and the original, unpaired, so the comparison is honest: whatever the pairs add, it adds to this
+    out.append(copy.deepcopy(st))
+
+# the +8 sites read the vtable one dereference deeper: t75 = rd32(eax), then rd32(t75 + 8). Make the array
+# element point at the same object the seed already built, so that chain resolves into the vtable just pinned.
+for st in base:
+    s = copy.deepcopy(st)
+    s['note'] = s['note'] + ' | +8 chain through the object'
+    s['mem'] += [
+        {'where': 'heap+0x%x' % VT, 'off': '0x3c', 'bytes': le(FAKE_3C)},
+        {'where': 'heap+0x%x' % VT, 'off': '0x8', 'bytes': le(FAKE_8)},
+        {'where': 'heap+0x2000', 'off': '0x4', 'bytes': '&heap+0x%x' % (VT - 0x100)},
+        {'where': 'heap+0x2000', 'off': '0x8', 'bytes': '&heap+0x%x' % (VT - 0x100)},
+    ]
+    s['stubs'] += [
+        {'target': hex(FAKE_3C), 'eax': '0x1', 'pop': '0x0', 'nargs': 4},
+        {'target': hex(FAKE_8), 'eax': '0x0', 'pop': '0x0', 'nargs': 1},
+    ]
+    out.append(s)
+
+path = os.path.join('build', 'seeds_near', '102d481d.json')
+with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'the committed five states, plus the +0x3c and +8 vtable slots PAIRED with stubs '
+                          '(build/mk_102d481d_pair.py)', 'states': out}, fh, indent=1)
+print('wrote %s with %d states (%d committed + %d paired)' % (path, len(out), len(base), len(out) - len(base)))

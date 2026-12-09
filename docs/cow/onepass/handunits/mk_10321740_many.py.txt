@@ -1,0 +1,106 @@
+"""Hand-built states for 10321740 - the SEH-guarded forwarder (86 B, 33 instructions, 1 call).
+
+The whole entry (read with build/show_10321740.py):
+
+    push ebp / mov ebp,esp / push -1 / push 0x1034a5c0 / push 0x1031d0ac
+    mov eax,fs:[0] / push eax / mov fs:[0],esp          <- the SEH record, in the TEB (a restored region)
+    push ecx / push ecx / push ebx / push esi / push edi
+    mov [ebp-0x18],esp
+    mov eax,[ebp+8]            ; obj
+    test eax,eax / je epilogue                          <- branch 1: obj == 0, no call
+    mov ecx,[eax+0x1c]
+    mov ecx,[ecx+4]                                     <- NO null check on [eax+0x1c]: a state that leaves
+                                                          it zero faults on both sides and buys nothing
+    test ecx,ecx / je epilogue                          <- branch 2: no target, no call
+    and dword [ebp-4],0
+    push ecx / push dword [eax+0x18]
+    call 0x103162d3                                       <- branch 3: THE CALL
+    or  dword [ebp-4],0xffffffff
+    epilogue: mov ecx,[ebp-0x10] / mov fs:[0],ecx / pop edi / pop esi / pop ebx / leave / ret
+
+0x103162d3 is not a function, it is a tail-jump thunk:
+
+    pop eax / pop ecx / xchg dword ptr [esp],eax / jmp eax
+
+so the SECOND argument (the value at [[obj+0x1c]+4]) is executed as code, with ecx = the first argument and
+the original return address back on top. Hence the two rules this file honours:
+
+  1. the target word names a FAKE (0xC0DE00xx) and the state PAIRS it with a --stub on that same FAKE:
+     cow_pinned_stub is registered as the runtime's indirect seam, so rt_call_indirect answers the FAKE for
+     the original AND the unit (cowdiff.c:570) - an unpaired FAKE crashes both sides and buys no coverage;
+     pop 0 because the thunk already consumed both argument words, and nargs 0 because at the jmp the only
+     thing on the stack is the return address;
+  2. a word that is READ AS A POINTER uses the address-of form '&heap+0x...' (the heap is a real allocated
+     region - a raw 0x2100 is not heap+0x2100, and the first revision of this file died on exactly that), and
+     every mem write is laid in <=32 byte chunks.
+
+  python build/mk_10321740_many.py && python build/try_pair.py 10321740 build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+OBJ = 0x2000           # the object the argument names            (heap+OBJ)
+CHAIN = 0x2100         # what [obj+0x1c] points at; its +4 is executed (heap+CHAIN)
+FAKE_LO = 0xC0DE0000   # seek.FAKE_LO: the range the harness treats as a fake callee
+
+
+def w(v):
+    return struct.pack('<I', v & 0xffffffff).hex()
+
+
+def state(note, have_obj=True, target=1, field18=0, fake=FAKE_LO | 0x10, eax=0):
+    """One state. `target` is the value at [[obj+0x1c]+4]: 0 means "take no call", anything else is a FAKE
+    the state must also stub, because the thunk jumps to it."""
+    mem = []
+    stubs = []
+    if have_obj:
+        mem.append({'where': 'heap', 'off': hex(OBJ + 0x18), 'bytes': w(field18)})
+        mem.append({'where': 'heap', 'off': hex(OBJ + 0x1c), 'bytes': '&heap+0x%x' % CHAIN})
+        mem.append({'where': 'heap', 'off': hex(CHAIN + 0x00), 'bytes': w(0)})
+        mem.append({'where': 'heap', 'off': hex(CHAIN + 0x04), 'bytes': w(target)})
+        if target:
+            # the callee is only reached as code, so it is answered rather than run - on both sides
+            stubs.append({'target': hex(target), 'eax': hex(eax), 'pop': '0x0', 'nargs': 0})
+    return {'note': note,
+            'args': ['@heap+0x%x' % OBJ if have_obj else '0', '0', '0', '0'],
+            'regs': {'ecx': '0', 'ebx': '0', 'esi': '0', 'edi': '0', 'edx': '0'},
+            'mem': mem, 'stubs': stubs}
+
+
+S = []
+
+# ---- the two paths that do not call ------------------------------------------------------
+S.append(state('obj is null -> the entry skips the call entirely', have_obj=False))
+S.append(state('the target word is zero -> the entry skips the call', target=0))
+
+# ---- the call path: the target is a FAKE the state stubs, varied so the answer is what differs ----
+for i, fake in enumerate((0x10, 0x14, 0x18, 0x1c, 0x20, 0x24, 0x28, 0x2c)):
+    S.append(state('call %s answered %d' % (hex(FAKE_LO | fake), i),
+                   target=FAKE_LO | fake, eax=i + 1, field18=0x10 * i))
+
+# ---- what the callee is handed: obj+0x18 becomes ecx at the target ------------------------
+for f in (0, 1, 0x40, 0x100, 0x7fffffff, 0xffffffff):
+    S.append(state('call with obj+0x18 = 0x%x' % f, target=FAKE_LO | 0x30, field18=f, eax=0))
+
+# ---- a state answered by a big eax, and one by the same value the thunk's own registers hold
+S.append(state('call answered with a large value', target=FAKE_LO | 0x34, eax=0x80000000))
+S.append(state('call answered with -1', target=FAKE_LO | 0x38, eax=0xffffffff))
+
+# ---- repeated call states: the frame is rebuilt each time, and the handler chain in the TEB
+# ---- has to come back exactly, so a second identical state is a real test of the prologue
+for i in range(4):
+    S.append(state('repeat call state %d' % i, target=FAKE_LO | 0x3c, field18=i, eax=i))
+
+out = os.path.join('build', 'seeds_near', '10321740.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 10321740 written by hand (build/mk_10321740_many.py); the call path '
+                          'names a FAKE target and pairs it with a stub, because 0x103162d3 is a tail-jump '
+                          'thunk that executes its second argument',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

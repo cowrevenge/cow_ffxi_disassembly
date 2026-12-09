@@ -1,0 +1,100 @@
+"""Screen the parked (no-unit) rows by BLOCKER, not by size, so the hand lane only attempts rows it can win.
+
+Two hand golds (1002cb80, 102eb2c8) shared a shape: a leaf function that returns, whose callees are all
+already gold, reading a handful of fields a state can pin. Four attempts (10281850, 102bc97e, 10139b00, and
+the 10326e60/1032708c pair) failed for reasons that are visible in the metadata BEFORE spending a grade:
+
+  no_ret_in_body   the entry is a fragment of someone else's function and never returns, so control leaves
+                   through a jump into another entry -> COW_EX_NO_TRANSLATION. Not winnable by a unit at all
+                   (10324742 proved it: the recompiler lowers those jumps as a direct host call to an address
+                   that is not an entry of its own).
+  subsystem        it calls a function that is not gold, or enough of them, that a clean state needs the real
+                   object graph (the D3D device, the texturer). Both sides then agree by crashing, which
+                   buys zero coverage.
+  registers        it reads registers the lifter could not bind (unaff_*), which is fine for a hand unit that
+                   reads them off g-> - so this is NOT a blocker, it is the easy class.
+
+Emits one line per row with a verdict of TRY / RANGE-KNOT / SUBSYSTEM / VIRTUAL so the next attempt is chosen
+from the TRY list, and writes build/parked_screen.json.
+
+  python build/screen_parked.py
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.path.insert(0, os.path.join(REPO, 'tools'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import conveyor                                            # noqa: E402
+
+LEDGER = os.path.join('cow', 'lift_proof_all.json')
+META = os.path.join('meta', 'FFXiMain.2026-10-05.meta.json')
+GOLD_OK = {'gold'}
+
+
+def main():
+    led = json.load(open(LEDGER, encoding='utf-8'))
+    m = json.load(open(META, encoding='utf-8'))
+    size = {}
+    for f in m['functions']:
+        e = f.get('entry')
+        if e is not None:
+            size['%x' % e] = sum(b - a for a, b in f['ranges'])
+
+    def tier_of(e):
+        r = led.get(e) or led.get(e.lower())
+        return str(r.get('tier')) if r else None
+
+    rows = json.load(open(os.path.join('build', 'model_queue.json'), encoding='utf-8'))
+    out = []
+    for r in rows:
+        e = r['entry']
+        try:
+            f = conveyor.facts(e)
+        except Exception as ex:                             # noqa: BLE001
+            out.append(dict(entry=e, verdict='SCREEN-ERROR', why=str(ex)[:40], size=r['size']))
+            continue
+        ins = [t for _, t in f['ins']]
+        calls = f['calls'] or []
+        rets = f['rets'] or []
+        virt = [c for c in calls if not c.get('callee')]
+        callees = [c['callee'] for c in calls if c.get('callee')]
+        # a callee that is not gold (and is an in-image function) is the subsystem signal
+        not_gold = [c for c in callees if tier_of(c) not in GOLD_OK]
+        div = sum(1 for t in ins if t.startswith('idiv') or t.startswith('div '))
+        verdict, why = 'TRY', []
+        if not rets:
+            verdict = 'RANGE-KNOT'
+            why.append('no ret in body (ends in a jump out of range)')
+        if len(not_gold) >= 3:
+            verdict = 'SUBSYSTEM' if verdict == 'TRY' else verdict
+            why.append('%d/%d callees not gold' % (len(not_gold), len(callees)))
+        if div:
+            why.append('%d divide(s)' % div)
+        if virt:
+            why.append('%d virtual call(s)' % len(virt))
+        out.append(dict(entry=e, verdict=verdict, size=size.get(e, 0), ins=len(ins),
+                        calls=len(calls), virt=len(virt), not_gold=len(not_gold),
+                        why='; '.join(why), tier=r['tier']))
+    out.sort(key=lambda d: (d['verdict'] != 'TRY', -d['size']))
+    json.dump(out, open(os.path.join('build', 'parked_screen.json'), 'w', encoding='utf-8'), indent=1)
+    winnable = [d for d in out if d['verdict'] == 'TRY']
+    print('TRY %d rows / %d B | RANGE-KNOT %d / %d B | SUBSYSTEM %d / %d B' % (
+        len(winnable), sum(d['size'] for d in winnable),
+        len([d for d in out if d['verdict'] == 'RANGE-KNOT']),
+        sum(d['size'] for d in out if d['verdict'] == 'RANGE-KNOT'),
+        len([d for d in out if d['verdict'] == 'SUBSYSTEM']),
+        sum(d['size'] for d in out if d['verdict'] == 'SUBSYSTEM')))
+    print('\n%-11s %-11s %6s %4s %4s %4s %4s  %s' % (
+        'entry', 'verdict', 'bytes', 'ins', 'call', 'virt', 'nG', 'notes'))
+    for d in out[:30]:
+        print('%-11s %-11s %6d %4d %4d %4d %4d  %s' % (
+            d['entry'], d['verdict'], d['size'], d.get('ins', 0), d['calls'],
+            d['virt'], d['not_gold'], d['why']))
+
+
+if __name__ == '__main__':
+    main()

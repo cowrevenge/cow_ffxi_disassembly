@@ -1,0 +1,163 @@
+"""Hand-built states for 10139b00 - the voice/controller format announcer (196 B, 72 ins, 7 direct calls).
+
+`this` is ECX and the only other input is one stack argument whose LOW BYTE says whether to announce, so a
+state is an object at heap+0x2000 and a byte. The fields the entry actually touches:
+
+  +0x08  the format object (null -> the announce block dereferences it and both sides fault together)
+  +0x14  a word table, indexed by +0x40: zero means "this slot has never been played" and takes the 0x1013e2f0
+         call with no id, non-zero takes the 0x100eb490 lookup of the id at +0x16
+  +0x40  the sound slot index, REWRITTEN from the format byte on the announce path (0 for 0xb, capped at 9
+         from 0xa up, otherwise the byte itself) - and it is then the index into +0x14/+0x16, so the value the
+         rewrite leaves there decides which of the two reporting paths runs
+  +0x42  the format word we have already announced (differs from the format object's +0x4c -> adopt it)
+  +0x44  a queued string, +0x48 the buffer pointer (non-null -> ask 0x10152490, whose zero answer flushes
+         through 0x10139e10 and returns WITHOUT announcing)
+  the format object's +0x4c   the format WORD; only its low byte is ever used
+
+EAX is compared at the `ret 4` and `mov al, byte ptr [esp+0xc]` writes only the low byte, so the value the
+early exit returns is (the [this+0x48] word, or 0x10152490's answer, with its low byte replaced by the
+announced byte) - which is why the argument here takes values like 0x12345600 as well as 0x01.
+
+[0x10578204] (what 0x1013e2f0 is called on) is pinned with the address-of form, since a heap address can only
+be named in a pin, never written as a number.
+
+  python build/mk_10139b00_many.py && python build/try_pair.py 10139b00 build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+IMG = 0x10000000
+SELF = 0x2000            # the object
+FMT = 0x2100             # the format object it points at
+ANN = 0x2200             # what [0x10578204] points at
+
+
+def w(v):
+    return struct.pack('<I', v & 0xffffffff)
+
+
+def h(v):
+    return struct.pack('<H', v & 0xffff)
+
+
+def state(note, fmt_word=0, have_fmt=True, announced=0, queued=False, announce_byte=1,
+          slot=0, played=0, ident=0, edx=0):
+    self_bytes = bytearray(0x60)
+    self_bytes[0x08:0x0c] = w(0)
+    self_bytes[0x14:0x16] = h(played)                  # the "played" flag word
+    self_bytes[0x16:0x18] = h(ident)                   # the id byte the lookup takes
+    self_bytes[0x40] = slot & 0xff
+    self_bytes[0x42:0x44] = h(announced)
+    if queued:
+        self_bytes[0x48:0x4c] = w(0)
+    mem = [{'where': 'heap', 'off': hex(SELF + i), 'bytes': bytes(self_bytes[i:i + 0x20]).hex()}
+           for i in range(0, 0x60, 0x20)]
+    # THE ADDRESS-OF RULE, again (it is the one mistake that recurs): a word that is READ AS A POINTER has to
+    # be pinned as '&heap+0x...', because the heap is a real allocated region and heap+0x2100 is not 0x2100.
+    # Writing w(FMT) here made every designed state die at bad=0000214c - the format object's +0x4c, reached
+    # through a raw 0x2100 - which is not a unit bug at all, and hid the two blocks this row is short of.
+    fb = bytearray(0x60)
+    fb[0x4c:0x4e] = h(fmt_word)
+    mem += [{'where': 'heap', 'off': hex(FMT + i), 'bytes': bytes(fb[i:i + 0x20]).hex()}
+            for i in range(0, 0x60, 0x20)]
+    if have_fmt:
+        mem.append({'where': 'heap', 'off': hex(SELF + 0x08), 'bytes': '&heap+0x%x' % FMT})
+    if queued:
+        mem.append({'where': 'heap', 'off': hex(SELF + 0x48), 'bytes': '&heap+0x%x' % FMT})
+    mem.append({'where': 'image', 'off': hex(0x10578204 - IMG), 'bytes': '&heap+0x%x' % ANN})
+    return {'note': note,
+            'args': [hex(announce_byte & 0xffffffff), '0', '0', '0'],
+            'regs': {'ecx': 'heap+0x%x' % SELF, 'edx': hex(edx)},
+            'mem': mem}
+
+
+S = []
+
+# ---- the early exits: nothing announced, so the half-written EAX is what comes back -------
+S.append(state('no format object, nothing to announce', have_fmt=False, announce_byte=0))
+S.append(state('already announced, nothing to announce', fmt_word=5, announced=5, announce_byte=0))
+for ab in (0x0, 0x100, 0x12345600):
+    S.append(state('announced byte is zero but the argument is 0x%08x -> returns the upper bytes' % ab,
+                   fmt_word=5, announced=5, announce_byte=ab))
+
+# ---- the adopt path: our +0x42 differs from the format object's +0x4c --------------------
+for fw in (0x0, 0x1, 0x5, 0xa, 0xb, 0xc, 0x1234):
+    S.append(state('adopt the other format: fmt word 0x%04x' % fw, fmt_word=fw, announced=0x9999,
+                   announce_byte=0))
+S.append(state('adopt: fmt word 0xb -> the other format is 7', fmt_word=0xb, announced=1,
+               announce_byte=0))
+S.append(state('adopt: fmt word 4 -> the other format is 0xb', fmt_word=4, announced=1, announce_byte=0))
+# the format word differing only in its HIGH byte must NOT adopt (it is a WORD compare)
+S.append(state('fmt word 0x1234 vs announced 0x34 -> the high byte matters, so adopt',
+               fmt_word=0x1234, announced=0x34, announce_byte=0))
+S.append(state('fmt word 0x34 vs announced 0x34 -> equal, no adopt', fmt_word=0x34, announced=0x34,
+               announce_byte=0))
+
+# ---- the announce path: the rewrite of +0x40, then the index into +0x14/+0x16 -------------
+for fw in (0x0, 0x1, 0x9, 0xa, 0xb, 0xc, 0xff, 0x1ff):
+    S.append(state('announce fmt 0x%04x, slot never played' % fw, fmt_word=fw, announced=0x9999,
+                   announce_byte=1, played=0))
+    S.append(state('announce fmt 0x%04x, slot played -> the id lookup' % fw, fmt_word=fw,
+                   announced=0x9999, announce_byte=1, played=1, ident=3))
+
+# ---- the queued string: 0x10152490 answers, and a zero answer flushes without announcing --
+for fw in (0x1, 0xa, 0xb):
+    S.append(state('queued string with fmt 0x%04x' % fw, fmt_word=fw, announced=0x9999,
+                   announce_byte=1, queued=True))
+    S.append(state('queued string with fmt 0x%04x, nothing to announce' % fw, fmt_word=fw,
+                   announced=0x9999, announce_byte=0, queued=True))
+
+# ---- a distinctive EDX, because the id path writes only DL --------------------------------
+S.append(state('id path with EDX=0xaabbccdd, to prove only DL is replaced', fmt_word=5,
+               announced=0x9999, announce_byte=1, played=1, ident=0x7f, edx=0xAABBCCDD))
+S.append(state('no-id path with EDX=0xaabbccdd, EDX must survive', fmt_word=5, announced=0x9999,
+               announce_byte=1, played=0, edx=0xAABBCCDD))
+S.append(state('nothing-to-announce path with EDX=0xaabbccdd', fmt_word=5, announced=5,
+               announce_byte=0, edx=0xAABBCCDD))
+
+# ---- the clean-state floor: GOLD needs 100 states that were COMPARABLE on both sides, and a
+# ---- faulting one does not count, so the sweep stays inside the shape that does not fault
+# ---- (a format object that exists) and varies every input the entry can observe. Each variant
+# ---- is a different set of stores through the same code, which is what the floor is for.
+for fw in list(range(0x00, 0x20)) + [0x61, 0x99, 0xb0, 0xff, 0x100, 0x1ff, 0x1234, 0x5678]:
+    for played in (0, 1):
+        S.append(state('sweep fmt 0x%04x played=%d' % (fw, played), fmt_word=fw, announced=0x9999,
+                       announce_byte=1, played=played, ident=(fw * 3) & 0xff,
+                       edx=(fw * 0x01010101) & 0xffffffff))
+for announced in (0x0, 0x1, 0xa, 0xb, 0xc, 0x34, 0x9999, 0xffff):
+    for ab in (0x0, 0x1, 0x7f, 0x80, 0xff):
+        S.append(state('sweep announced 0x%04x announce byte 0x%02x' % (announced, ab),
+                       fmt_word=(announced + 1) & 0xffff, announced=announced, announce_byte=ab,
+                       played=announced & 1, ident=announced & 0xff))
+for slot in range(0, 12):
+    S.append(state('sweep slot %d' % slot, fmt_word=slot, announced=0x9999, announce_byte=1,
+                   played=1, ident=slot, slot=slot))
+
+# ---- THE 0xb BLOCK (10139b75 `mov byte ptr [esi+0x40],0` / 10139b79 `jmp`), which the sweep above misses
+# ---- for a reason worth writing down: with the format word 0xb and +0x42 anything else, the ADOPT path fires
+# ---- first, and 0x101c8c30 / 0x1011aaf0 walk a device graph that does not exist, so those states are
+# ---- same-crashes and coverage from a non-clean state is DISCARDED (cowdiff.c:3219). To reach the block the
+# ---- state must arrive at it, which means +0x42 must already equal the format word - and that also proves
+# ---- the word compare ignores the high half, since 0x10b and 0x20b reach the same store.
+for fw in (0xb, 0x10b, 0x20b, 0x1b, 0xff0b):
+    for ab in (0x1, 0x7f, 0x80, 0xff):
+        for played in (0, 1):
+            S.append(state('no adopt, fmt 0x%04x -> the 0xb store, announce byte 0x%02x, played %d'
+                           % (fw, ab, played), fmt_word=fw, announced=fw, announce_byte=ab,
+                           played=played, ident=(fw * 7) & 0xff))
+# and the two neighbouring buckets on their own, with no adopt in the way either
+for fw in (0xa, 0xc, 0x9, 0x0, 0x1234):
+    S.append(state('no adopt, fmt 0x%04x, cap bucket' % fw, fmt_word=fw, announced=fw,
+                   announce_byte=1, played=1, ident=0x5a))
+
+out = os.path.join('build', 'seeds_near', '10139b00.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 10139b00 written by hand (build/mk_10139b00_many.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

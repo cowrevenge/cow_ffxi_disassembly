@@ -1,0 +1,45 @@
+"""Is a block actually in the row's site list? --pin-entry only works for blocks the row knows about.
+
+A state's `entry` becomes `--pin-entry <block>`; if that block is not one of the row's sites (the list
+judge2/lift_proof builds for the unit, which is also what `blocks N/M` counts), the pinned start is silently
+ignored and the state runs from the function's own entry - which looks exactly like "my states are clean but
+coverage never moved".
+
+  python build/site_list.py 10323f62 10323f86
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+e = sys.argv[1].lower().replace('0x', '')
+want = [a.lower().replace('0x', '') for a in sys.argv[2:]]
+
+with open(os.path.join('cow', 'lift_proof_all.json'), encoding='utf-8') as fh:
+    doc = json.load(fh)
+rows = doc.get('records', doc) if isinstance(doc, dict) else doc
+rec = None
+for k, v in (rows.items() if isinstance(rows, dict) else enumerate(rows)):
+    if isinstance(v, dict) and str(v.get('entry', k)).lower().replace('0x', '') == e:
+        rec = v
+        break
+if rec is None:
+    raise SystemExit('%s not in the ledger' % e)
+
+sites = rec.get('sites') or rec.get('site_list') or []
+if isinstance(sites, dict):
+    sites = list(sites.keys())
+norm = [str(s).lower().replace('0x', '').split(':')[0].strip() for s in sites]
+print('%s: %d sites, blocks=%s' % (e, len(norm), rec.get('blocks')))
+for w in want:
+    print('  %s in sites: %s' % (w, w in norm))
+if not sites:
+    print('  the record carries no site list; keys are: %s' % sorted(rec.keys()))
+    for k in sorted(rec.keys()):
+        v = rec[k]
+        if isinstance(v, list) and v and isinstance(v[0], str) and len(v[0]) <= 40:
+            print('    list field %r has %d entries, first: %r' % (k, len(v), v[0]))

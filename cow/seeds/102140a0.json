@@ -1,0 +1,45 @@
+{
+  "comment": "Hand-written cowdiff states for f_102140a0 (silver, 249/265 sites, 974 B, ret=void stack_args=2). The 16 sites no state ever ticked are one straight run of 0x10214225 - the dword/byte copy into [ebx+8], the six 16-bit fields written at ebx+0x10..0x1b, and the call to 0x10211ec0 after them. The block HAS a cow_entry_fix_ case (rise says it: eax/ecx/edx/ebx/esi/edi/self=ebp and the six flags come from the state, and g->esp is put at sp0-0xb8u where the epilogue reads it back), so what was missing was a state that names the objects the block works on: every one of the 102 synthesized states starts at the entry with the argument words 0 and only ecx pinned, so the run faulted long before 0x10214225. These two name them - self (ebp) is an object with the six 16-bit sources at +0x166/+0x16a/+0x184/+0x18a/+0x18c, the +0x17c the call takes by address, +0x134 (written), +0x138 (read) and +0x10 (&the item, whose +0 selects the branch and whose +0x28 the `or rd8(ecx+0x28),2` reads); ebx is the destination object with +8 &the buffer, +0xc the count (5: one dword, no tail bytes) and +0x10..0x1b the fields written. arg1 decides 0x102142c4, so it is the one word the two states differ on.",
+  "states": [
+    {
+      "note": "start at 0x10214225 with arg1 non-zero: the copy runs, the six fields are written from self's offsets, and 0x102142c4 falls through to 0x102142cf, where [self+0x138] == eax(0) so 0x102142d7 takes `rd8([self+0x10]+0x28) | 2`",
+      "entry": "0x10214225",
+      "nargs": 2,
+      "args": ["1", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "ebx": "heap+0x8400", "esi": "0", "edi": "0", "ebp": "heap+0x8000" },
+      "mem": [
+        { "where": "heap", "off": "0x8010", "bytes": "&heap+0x8c00" },
+        { "where": "heap", "off": "0x8138", "bytes": "00000000" },
+        { "where": "heap", "off": "0x8166", "bytes": "1111" },
+        { "where": "heap", "off": "0x816a", "bytes": "2222" },
+        { "where": "heap", "off": "0x8184", "bytes": "3333" },
+        { "where": "heap", "off": "0x818a", "bytes": "4444" },
+        { "where": "heap", "off": "0x818c", "bytes": "5555" },
+        { "where": "heap", "off": "0x8408", "bytes": "&heap+0x8800" },
+        { "where": "heap", "off": "0x840c", "bytes": "05000000" },
+        { "where": "heap", "off": "0x8c00", "bytes": "01000000" },
+        { "where": "heap", "off": "0x8c28", "bytes": "7f" }
+      ]
+    },
+    {
+      "note": "the same block with arg1 zero, so 0x102142c4 takes the `je` and ebx's low byte comes from arg1 rather than from the item's +0x28 - the other side of the only branch inside the run",
+      "entry": "0x10214225",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "ebx": "heap+0x8400", "esi": "0", "edi": "0", "ebp": "heap+0x8000" },
+      "mem": [
+        { "where": "heap", "off": "0x8010", "bytes": "&heap+0x8c00" },
+        { "where": "heap", "off": "0x8138", "bytes": "00000000" },
+        { "where": "heap", "off": "0x8166", "bytes": "1111" },
+        { "where": "heap", "off": "0x816a", "bytes": "2222" },
+        { "where": "heap", "off": "0x8184", "bytes": "3333" },
+        { "where": "heap", "off": "0x818a", "bytes": "4444" },
+        { "where": "heap", "off": "0x818c", "bytes": "5555" },
+        { "where": "heap", "off": "0x8408", "bytes": "&heap+0x8800" },
+        { "where": "heap", "off": "0x840c", "bytes": "05000000" },
+        { "where": "heap", "off": "0x8c00", "bytes": "01000000" },
+        { "where": "heap", "off": "0x8c28", "bytes": "7f" }
+      ]
+    }
+  ]
+}

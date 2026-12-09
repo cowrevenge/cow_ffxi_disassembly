@@ -1,0 +1,1319 @@
+{
+ "comment": "10324742: a block entered with its caller's frame; the fuzz hands it a random ebp and side A faults on every state. Written by build/mk_frame_seed.py",
+ "states": [
+  {
+   "note": "entry frame 0",
+   "nargs": 0,
+   "regs": {
+    "ebp": "frame+0xffc",
+    "ebx": "heap+0x40",
+    "esi": "heap+0x80",
+    "edi": "heap+0xc0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xf00",
+     "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x40",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x80",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xc0",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "entry frame 1",
+   "nargs": 0,
+   "regs": {
+    "ebp": "frame+0xffc",
+    "ebx": "heap+0x40",
+    "esi": "heap+0x80",
+    "edi": "heap+0xc0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xf00",
+     "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x40",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x80",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xc0",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "entry frame 2",
+   "nargs": 0,
+   "regs": {
+    "ebp": "frame+0xffc",
+    "ebx": "heap+0x40",
+    "esi": "heap+0x80",
+    "edi": "heap+0xc0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xf00",
+     "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x40",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x80",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xc0",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "entry frame 3",
+   "nargs": 0,
+   "regs": {
+    "ebp": "frame+0xffc",
+    "ebx": "heap+0x40",
+    "esi": "heap+0x80",
+    "edi": "heap+0xc0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xf00",
+     "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x40",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x80",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xc0",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "entry frame 4",
+   "nargs": 0,
+   "regs": {
+    "ebp": "frame+0xffc",
+    "ebx": "heap+0x40",
+    "esi": "heap+0x80",
+    "edi": "heap+0xc0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xf00",
+     "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x40",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x80",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xc0",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "entry frame 5",
+   "nargs": 0,
+   "regs": {
+    "ebp": "frame+0xffc",
+    "ebx": "heap+0x40",
+    "esi": "heap+0x80",
+    "edi": "heap+0xc0"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xf00",
+     "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xffc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x40",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x80",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+     "where": "heap",
+     "off": "0xc0",
+     "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "frame seed entry=0x10324747 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x10324747 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324747"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x1032474c 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032474c"
+  },
+  {
+   "note": "frame seed entry=0x10324753 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x10324753 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324753"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x1032475b 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032475b"
+  },
+  {
+   "note": "frame seed entry=0x10324762 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x10324762 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324762"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476a 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476a"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x1032476e 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032476e"
+  },
+  {
+   "note": "frame seed entry=0x10324777 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x10324777 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324777"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x1032477c 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032477c"
+  },
+  {
+   "note": "frame seed entry=0x10324788 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x10324788 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324788"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x1032480b 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x1032480b"
+  },
+  {
+   "note": "frame seed entry=0x10324970 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x10324970 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x10324970"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 0 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 1 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 2 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 3 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 4 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 5 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 6 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 7 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 8 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 9 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 10 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  },
+  {
+   "note": "frame seed entry=0x103249a8 11 (bare)",
+   "nargs": 0,
+   "regs": {},
+   "mem": [],
+   "entry": "0x103249a8"
+  }
+ ]
+}

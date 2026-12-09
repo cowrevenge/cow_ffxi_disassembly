@@ -1,0 +1,73 @@
+{
+ "comment": "synthesized by tools/cow/rise/seek.py through tools/cow/aim.py - states that take the branches random states do not; regenerated, never hand-edited",
+ "states": [
+  {
+   "note": "seek: drives to 102e2ee9",
+   "args": [
+    "0",
+    "0",
+    "@heap+0xc040",
+    "0"
+   ],
+   "regs": {
+    "ecx": "heap+0x40"
+   },
+   "stubs": [
+    {
+     "target": "0x102e2005",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 3
+    }
+   ],
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6c",
+     "bytes": "&heap+0x8040"
+    },
+    {
+     "where": "heap",
+     "off": "0x1088",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x1098",
+     "bytes": "&heap+0x4040"
+    }
+   ]
+  },
+  {
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "keep": "323ec8e7a75150:4:0;2,0x0,1,104c,9f8022adf93f8e75",
+   "note": "judge: a state its own search found"
+  },
+  {
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "keep": "323ec8e7a75150:4:0;2,0x0,1,104c,9f8022adf93f8e75;0,heap+0x19a4a8,-1,0,3e7b9d452f3da405",
+   "note": "judge: a state its own search found"
+  },
+  {
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "keep": "3244314d101e10:2244:0;2,0x0,0,104d,9f8058545388c135;2,0x0,1,104c,9f80581b90be5658;1,arena+0x16ac,-1,4,9f8058a8b77bbed8",
+   "note": "judge: a state its own search found"
+  }
+ ],
+ "unit": "24c0edd27135e2956185ab2bae411eb260ed71bd"
+}

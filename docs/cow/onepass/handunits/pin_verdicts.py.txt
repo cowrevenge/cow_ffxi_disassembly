@@ -1,0 +1,46 @@
+"""Map PINSTATE verdicts back to the state that produced them.
+
+The prover prints `COWDIFF PINSTATE <entry> <n> clean|afault bad=.. code=..` but not the state's `note`, so
+when a designed state does not behave the way it was designed to, the number is useless on its own. This joins
+them up against build/seeds_near/<entry>.json (or a committed cow/seeds file) and prints the note plus the
+fault address/code for every pin that did not come back clean.
+
+  python build/pin_verdicts.py 10139b00
+  python build/pin_verdicts.py 10139b00 cow/seeds/10139b00.json
+"""
+import json
+import os
+import re
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+e = sys.argv[1].lower().replace('0x', '')
+src = sys.argv[2] if len(sys.argv) > 2 else os.path.join('build', 'seeds_near', '%s.json' % e)
+log = sys.argv[3] if len(sys.argv) > 3 else os.path.join('build', 'trypair_%s.txt' % e)
+
+if not os.path.isfile(src):
+    raise SystemExit('no states file at %s' % src)
+if not os.path.isfile(log):
+    raise SystemExit('no log at %s - run build/try_pair.py first' % log)
+
+states = json.load(open(src, encoding='utf-8'))['states']
+pat = re.compile(r'COWDIFF PINSTATE %s (\d+) (\w+) bad=(\S+) eax=(\S+) code=(\S+) last=(\S+)' % e)
+rows = []
+for line in open(log, encoding='utf-8', errors='replace'):
+    m = pat.search(line)
+    if m:
+        rows.append(m.groups())
+
+if not rows:
+    raise SystemExit('no PINSTATE lines for %s in %s' % (e, log))
+bad = 0
+for n, verdict, baddr, eax, code, last in rows:
+    i = int(n)
+    note = states[i]['note'] if i < len(states) else '(beyond the file)'
+    if verdict != 'clean':
+        bad += 1
+        print('  pin %3d %-8s bad=%s code=%s last=%s  |  %s' % (i, verdict, baddr, code, last, note))
+print('%d pins logged, %d not clean, %d states in %s' % (len(rows), bad, len(states), src))

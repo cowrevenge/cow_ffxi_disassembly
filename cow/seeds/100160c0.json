@@ -1,0 +1,30 @@
+{
+  "comment": "Hand-written cowdiff states for f_100160c0 (silver, 44/47 sites, 1977 clean, contract u8). The three sites are one block: 1001612e `mov eax,[esp+0x14]`, 10016132 `test eax,eax`, 10016134 `setne bl`. They sit directly after `call dword ptr [0x1032900c]` (iat_slot.py: advapi32!RegQueryValueExA) + `test eax,eax` + `jne 0x10016137`, so from the entry they need that import to answer ERROR_SUCCESS - and runtime/portable/reg.c:388 only returns 0 when the handle in ARG(0) names a key that EXISTS and ARG(1) names a value that EXISTS under it. A state cannot create that: key_of accepts the four roots (0x80000000..0x80000003) or a handle k_new handed out earlier in the run, and the seeded hive (build/ffxi.reg: PlayOnlineUS and its subkeys) hangs its values under subkeys, not under a root. So the branch cannot be sent from the entry by any state, and aim's own answer for it is 'cannot send the branch that way'. What these states do instead is start AT the block (judge 14), which the unit supports - rise wrote cow_entry_fix_100160c0 for exactly this - so the three instructions are executed and compared on both sides with the frame the fix lays down, and eax is named so the `test` and `setne` are decided rather than guessed.",
+  "states": [
+    {
+      "note": "start at 1001612e with [the word the entry reads from esp+0x14] non-zero: setne bl must set bl to 1, and the store to bl is what the unit has to get right",
+      "entry": "0x1001612e",
+      "regs": { "eax": "0", "ebx": "0", "esi": "0" },
+      "mem": [
+        { "where": "stack", "off": "0x3ff4", "bytes": "01000000" }
+      ]
+    },
+    {
+      "note": "the same block with the word zero: bl must come out 0 - the other side of the test, so the block is proved for both values and not merely executed once",
+      "entry": "0x1001612e",
+      "regs": { "eax": "0", "ebx": "0xff", "esi": "0" },
+      "mem": [
+        { "where": "stack", "off": "0x3ff4", "bytes": "00000000" }
+      ]
+    },
+    {
+      "note": "and with esi non-zero, which is what the instruction after the block (`test esi,esi` at 10016137) decides on - so continuing past the block is exercised too",
+      "entry": "0x1001612e",
+      "regs": { "eax": "arena+0x40", "ebx": "0", "esi": "arena+0x40" },
+      "mem": [
+        { "where": "stack", "off": "0x3ff4", "bytes": "02000000" },
+        { "where": "arena", "off": "0x40", "bytes": "00000000" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5405 @@
+{
+ "states": [
+  {
+   "note": "frame 0: idx=0 table[0]=1==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "01000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 1: idx=1 table[1]=1==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "01000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 2: idx=0 table[0]=2==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "02000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 3: idx=1 table[1]=2==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "02000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 4: idx=0 table[0]=3==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "03000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 5: idx=1 table[1]=3==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "03000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 6: idx=0 table[0]=4==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x4"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "04000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 7: idx=1 table[1]=4==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x4"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "04000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 8: idx=0 table[0]=5==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x5"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "05000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 9: idx=1 table[1]=5==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x5"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "05000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 10: idx=0 table[0]=6==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x6"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "06000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 11: idx=1 table[1]=6==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x6"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "06000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 12: idx=0 table[0]=7==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x7"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "07000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 13: idx=1 table[1]=7==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x7"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "07000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 14: idx=0 table[0]=8==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x8"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "08000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 15: idx=1 table[1]=8==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x8"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "08000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 16: idx=0 table[0]=9==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x9"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "09000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 17: idx=1 table[1]=9==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x9"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "09000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 18: idx=0 table[0]=10==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xa"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "0a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 19: idx=1 table[1]=10==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xa"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "0a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 20: idx=0 table[0]=11==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xb"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "0b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 21: idx=1 table[1]=11==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xb"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "0b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 22: idx=0 table[0]=12==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xc"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "0c000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 23: idx=1 table[1]=12==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xc"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "0c000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 24: idx=0 table[0]=13==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xd"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "0d000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 25: idx=1 table[1]=13==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xd"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "0d000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 26: idx=0 table[0]=14==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xe"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "0e000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 27: idx=1 table[1]=14==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xe"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "0e000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 28: idx=0 table[0]=15==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xf"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "0f000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 29: idx=1 table[1]=15==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0xf"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "0f000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 30: idx=0 table[0]=16==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x10"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "10000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 31: idx=1 table[1]=16==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x10"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "10000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 32: idx=0 table[0]=17==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x11"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "11000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 33: idx=1 table[1]=17==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x11"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "11000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 34: idx=0 table[0]=18==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x12"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "12000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 35: idx=1 table[1]=18==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x12"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "12000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 36: idx=0 table[0]=19==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x13"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "13000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 37: idx=1 table[1]=19==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x13"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "13000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 38: idx=0 table[0]=20==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x14"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "14000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 39: idx=1 table[1]=20==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x14"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "14000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 40: idx=0 table[0]=21==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x15"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "15000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 41: idx=1 table[1]=21==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x15"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "15000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 42: idx=0 table[0]=22==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x16"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "16000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 43: idx=1 table[1]=22==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x16"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "16000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 44: idx=0 table[0]=23==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x17"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "17000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 45: idx=1 table[1]=23==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x17"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "17000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 46: idx=0 table[0]=24==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x18"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "18000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 47: idx=1 table[1]=24==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x18"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "18000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 48: idx=0 table[0]=25==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x19"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "19000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 49: idx=1 table[1]=25==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x19"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "19000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 50: idx=0 table[0]=26==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1a"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "1a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 51: idx=1 table[1]=26==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1a"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "1a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 52: idx=0 table[0]=27==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1b"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "1b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 53: idx=1 table[1]=27==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1b"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "1b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 54: idx=0 table[0]=28==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1c"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "1c000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 55: idx=1 table[1]=28==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1c"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "1c000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 56: idx=0 table[0]=29==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1d"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "1d000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 57: idx=1 table[1]=29==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1d"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "1d000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 58: idx=0 table[0]=30==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1e"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "1e000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 59: idx=1 table[1]=30==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1e"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "1e000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 60: idx=0 table[0]=31==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1f"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "1f000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 61: idx=1 table[1]=31==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x1f"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "1f000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 62: idx=0 table[0]=32==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x20"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "20000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 63: idx=1 table[1]=32==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x20"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "20000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 64: idx=0 table[0]=33==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x21"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "21000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 65: idx=1 table[1]=33==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x21"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "21000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 66: idx=0 table[0]=34==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x22"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "22000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 67: idx=1 table[1]=34==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x22"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "22000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 68: idx=0 table[0]=35==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x23"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "23000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 69: idx=1 table[1]=35==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x23"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "23000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 70: idx=0 table[0]=36==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x24"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "24000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 71: idx=1 table[1]=36==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x24"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "24000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 72: idx=0 table[0]=37==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x25"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "25000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 73: idx=1 table[1]=37==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x25"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "25000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 74: idx=0 table[0]=38==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x26"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "26000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 75: idx=1 table[1]=38==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x26"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "26000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 76: idx=0 table[0]=39==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x27"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "27000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 77: idx=1 table[1]=39==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x27"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "27000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 78: idx=0 table[0]=40==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x28"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "28000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 79: idx=1 table[1]=40==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x28"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "28000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 80: idx=0 table[0]=41==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x29"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "29000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 81: idx=1 table[1]=41==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x29"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "29000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 82: idx=0 table[0]=42==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2a"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "2a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 83: idx=1 table[1]=42==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2a"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "2a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 84: idx=0 table[0]=43==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2b"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "2b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 85: idx=1 table[1]=43==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2b"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "2b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 86: idx=0 table[0]=44==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2c"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "2c000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 87: idx=1 table[1]=44==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2c"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "2c000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 88: idx=0 table[0]=45==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2d"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "2d000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 89: idx=1 table[1]=45==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2d"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "2d000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 90: idx=0 table[0]=46==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2e"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "2e000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 91: idx=1 table[1]=46==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2e"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "2e000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 92: idx=0 table[0]=47==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2f"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "2f000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 93: idx=1 table[1]=47==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x2f"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "2f000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 94: idx=0 table[0]=48==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x30"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "30000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 95: idx=1 table[1]=48==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x30"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "30000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 96: idx=0 table[0]=49==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x31"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "31000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 97: idx=1 table[1]=49==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x31"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "31000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 98: idx=0 table[0]=50==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x32"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "32000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 99: idx=1 table[1]=50==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x32"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "32000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 100: idx=0 table[0]=51==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x33"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "33000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 101: idx=1 table[1]=51==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x33"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "33000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 102: idx=0 table[0]=52==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x34"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "34000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 103: idx=1 table[1]=52==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x34"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "34000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 104: idx=0 table[0]=53==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x35"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "35000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 105: idx=1 table[1]=53==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x35"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "35000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 106: idx=0 table[0]=54==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x36"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "36000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 107: idx=1 table[1]=54==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x36"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "36000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 108: idx=0 table[0]=55==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x37"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "37000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 109: idx=1 table[1]=55==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x37"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "37000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 110: idx=0 table[0]=56==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x38"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "38000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 111: idx=1 table[1]=56==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x38"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "38000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 112: idx=0 table[0]=57==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x39"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "39000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 113: idx=1 table[1]=57==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x39"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "39000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 114: idx=0 table[0]=58==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3a"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "3a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 115: idx=1 table[1]=58==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3a"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "3a000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 116: idx=0 table[0]=59==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3b"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "3b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 117: idx=1 table[1]=59==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3b"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "3b000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 118: idx=0 table[0]=60==arg3 seh=1",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3c"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "01000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4000",
+     "bytes": "3c000000"
+    }
+   ]
+  },
+  {
+   "note": "frame 119: idx=1 table[1]=60==arg3 seh=0",
+   "nargs": 4,
+   "args": [
+    "@heap+0x3000",
+    "0",
+    "@heap+0x2000",
+    "0x3c"
+   ],
+   "regs": {
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "frame",
+     "off": "0xfe4",
+     "bytes": "&frame+0x100"
+    },
+    {
+     "where": "frame",
+     "off": "0xfe0",
+     "bytes": "01000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfec",
+     "bytes": "00000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2004",
+     "bytes": "02000000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2008",
+     "bytes": "&heap+0x4000"
+    },
+    {
+     "where": "heap",
+     "off": "0x4008",
+     "bytes": "3c000000"
+    }
+   ]
+  }
+ ],
+ "note": "hand-authored SEH-frame states for the entry whose first instruction is mov esp,[ebp-0x18]; see build/mk_10321379.py for the block-by-block reason"
+}

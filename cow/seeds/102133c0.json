@@ -1,0 +1,34 @@
+{
+ "comment": "hand states for 102133c0 (the quest-script writer). 95 sites sit on one linear chain of blocks that all hang off 1021346a: it takes the string builder at self+[self+0x124]*4+0x108, copies the callee's answer into it with rep movsd/movsb, and walks the index. The fuzz could never start it because three callees (0x10216a50, 0x10212100, 0x10212120) each need a world of their own - so the state names every object (self in ebp, as the fix reads it), pre-loads the builder's buffer and count, points every slot of the index array at one object with a flag byte at +0x28, and ANSWERS the three callees: the formatter returns an empty string (the copy loops then end at once), and the two others return 0 with the cleanup the original's `ret N` uses.",
+ "states": [
+  {
+   "note": "hand: starts at 1021346a and runs the writer's chain to the end",
+   "entry": "0x1021346a",
+   "nargs": 4,
+   "args": ["0", "0", "0", "0"],
+   "regs": {
+    "eax": "heap+0x9200", "ecx": "0", "edx": "0", "ebx": "0",
+    "esi": "heap+0x9500", "edi": "0", "ebp": "heap+0x9000"
+   },
+   "stubs": [
+    { "target": "0x10216a50", "eax": "heap+0x9200", "pop": "4", "nargs": 1 },
+    { "target": "0x10212100", "eax": "0", "pop": "0", "nargs": 0 },
+    { "target": "0x10212120", "eax": "0", "pop": "4", "nargs": 1 }
+   ],
+   "mem": [
+    { "where": "heap", "off": "0x9124", "bytes": "00000000" },
+    { "where": "heap", "off": "0x9108", "bytes": "&heap+0x9300" },
+    { "where": "heap", "off": "0x9308", "bytes": "&heap+0x9400" },
+    { "where": "heap", "off": "0x930c", "bytes": "40000000" },
+    { "where": "heap", "off": "0x9010", "bytes": "&heap+0x9500" },
+    { "where": "heap", "off": "0x9014", "bytes": "&heap+0x9500" },
+    { "where": "heap", "off": "0x9018", "bytes": "&heap+0x9500" },
+    { "where": "heap", "off": "0x901c", "bytes": "&heap+0x9500" },
+    { "where": "heap", "off": "0x9020", "bytes": "&heap+0x9500" },
+    { "where": "heap", "off": "0x9200", "bytes": "0000000000000000" },
+    { "where": "heap", "off": "0x9400", "bytes": "00000000000000000000000000000000" },
+    { "where": "heap", "off": "0x9528", "bytes": "00" }
+   ]
+  }
+ ]
+}

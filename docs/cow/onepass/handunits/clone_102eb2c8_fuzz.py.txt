@@ -1,0 +1,40 @@
+"""Reproduce 102eb2c8's mismatching FUZZ state 62 as a PINNED state so it can be traced.
+
+The COWDIFF FAIL line prints the whole input of the first mismatching state
+(`in=eax:..,ecx:..,...,esp:.. args=..,..,..,..`), so the state can be cloned verbatim into a seed and then run
+under COWDIFF_TRACE_STATE=<n>, which prints BOTH sides' esp/eax and x87 state. That is the only way to see
+where side A and side B part company in a state nobody wrote.
+
+Address space of that state (all from the FAIL line): the fuzz arena is 0x0099xxxx, the stack 0x00ccxxxx, the
+image 0x10xxxxxx, and the runtime's own heap 0x0058xxxx - which is where the one extra store landed.
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+# exactly what 'COWDIFF FAIL 102eb2c8 ... first at state 62' printed
+STATE = {
+    'note': 'clone of fuzz state 62 (the first memory mismatch), pinned so it can be traced',
+    'regs': {
+        'eax': '0x0099fffc',
+        'ecx': '0x00994c7c',
+        'edx': '0x00cc3e34',
+        'ebx': '0x40000002',
+        'esi': '0x00cc3fdc',
+        'edi': '0xffffffff',
+        'ebp': '0x103467b0',
+    },
+    'esp': '0x00cc37d0',
+    'args': ['0x00991128', '0x0000008b', '0xffffffff', '0x80000000'],
+}
+
+out = os.path.join('build', 'seeds_near', '102eb2c8.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'clone of the first mismatching fuzz state, for tracing',
+               'states': [STATE]}, fh, indent=1)
+print('wrote %s - self(ecx)=0x00994c7c name=[ebp+8]=0x00991128 arg_c=0x8b arg_10=0xffffffff'
+      ' -> the INDEXED path' % out)

@@ -1,0 +1,4112 @@
+{
+ "comment": "adjustor thunk 1021e360: [esp+4] is the this pointer, walked back 0xd4 by this entry and read back by the dispatch tail 0x1021df50 (mov eax,[esp+4]; mov eax,[eax-8]; mov [esp+4],eax; mov ecx,[eax]; jmp [ecx + 0x4]), so the state supplies this -> containing object -> vtable -> slot 1",
+ "states": [
+  {
+   "note": "shape 0: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 1: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 2: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 3: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 4: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 5: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 6: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 7: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 8: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 9: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 10: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 11: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 12: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 13: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 14: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 15: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 16: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 17: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 18: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 19: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 20: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 21: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 22: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 23: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 24: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 25: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 26: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 27: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 28: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 29: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 30: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 31: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 32: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 33: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 34: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 35: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 36: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 37: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 38: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 39: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 40: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 41: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 42: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 43: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 44: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 45: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 46: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 47: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 48: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 49: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 50: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 51: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 52: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 53: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 54: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 55: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 56: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 57: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 58: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 59: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 60: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 61: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 62: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 63: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 64: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 65: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 66: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 67: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 68: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 69: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 70: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 71: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 72: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 73: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 74: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 75: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 76: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 77: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 78: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 79: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 80: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 81: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 82: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 83: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 84: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 85: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 86: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 87: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 88: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 89: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 90: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 91: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 92: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 93: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 94: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 95: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 96: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 97: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 98: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 99: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 100: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 101: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 102: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 103: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 104: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 105: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 106: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 107: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 108: this=heap+0x5100 (after -0xd4) -> containing=heap+0x5200 -> vtable=heap+0x5300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x51d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x50f8",
+     "bytes": "&heap+0x5200"
+    },
+    {
+     "where": "heap",
+     "off": "0x5200",
+     "bytes": "&heap+0x5300"
+    },
+    {
+     "where": "heap",
+     "off": "0x5304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x5110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 109: this=heap+0x6100 (after -0xd4) -> containing=heap+0x6200 -> vtable=heap+0x6300, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x61d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x60f8",
+     "bytes": "&heap+0x6200"
+    },
+    {
+     "where": "heap",
+     "off": "0x6200",
+     "bytes": "&heap+0x6300"
+    },
+    {
+     "where": "heap",
+     "off": "0x6304",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x6110",
+     "bytes": "0000000000000000"
+    }
+   ]
+  },
+  {
+   "note": "shape 110: this=heap+0x7000 (after -0xd4) -> containing=heap+0x7100 -> vtable=heap+0x7200, slot 1 -> 0x100010e0 (mov eax,imm; ret)",
+   "nargs": 1,
+   "args": [
+    "@heap+0x70d4"
+   ],
+   "regs": {
+    "eax": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x6ff8",
+     "bytes": "&heap+0x7100"
+    },
+    {
+     "where": "heap",
+     "off": "0x7100",
+     "bytes": "&heap+0x7200"
+    },
+    {
+     "where": "heap",
+     "off": "0x7204",
+     "bytes": "e0100010"
+    },
+    {
+     "where": "heap",
+     "off": "0x7010",
+     "bytes": "0000000000000000"
+    }
+   ]
+  }
+ ]
+}

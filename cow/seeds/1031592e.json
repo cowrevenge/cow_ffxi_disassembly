@@ -1,0 +1,19 @@
+{
+  "comment": "Hand-written cowdiff states for f_1031592e (silver, 48/52 sites, 163 B). The four sites no state ever ticked are the function's way out: 0x1031593f `push [esp+8]; call [kernel32!GetCurrentProcess]; push eax; call [kernel32!TerminateProcess]`. Nothing reached them because the run could not survive them - sh_TerminateProcess took the guest at its word and called exit(), which killed the harness and every verdict queued behind the row (the sibling shims ExitProcess in k32.c and ExitThread in kobj.c ask the runtime's fatal hook first, which is what ends a STATE; this one skipped it, fixed this session). With that settled the block can be started, and rise says it: the case takes eax/ecx/edx and the callee-saved in_* from the state, puts esp at the call's argument frame and leaves edi 1 as the code does. arg1 is the handle both calls are made with, so it is named rather than fuzzed; the second state hands it a value the shim will not answer the same way, so the pair proves the walk for both.",
+  "states": [
+    {
+      "note": "start at the terminate tail with arg1 = 1: GetCurrentProcess, then TerminateProcess(self, 1) - the fatal hook ends the state on both sides with the same exit code, which is what makes the four instructions comparable at last",
+      "entry": "0x1031593f",
+      "nargs": 4,
+      "args": ["1", "0", "0", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "ebx": "0", "esi": "0", "edi": "0", "ebp": "0" }
+    },
+    {
+      "note": "the same tail with arg1 = 0: the handle the two calls receive is the state's own, so the exit code the run ends with differs - the sites are proved for a second value rather than merely executed once",
+      "entry": "0x1031593f",
+      "nargs": 4,
+      "args": ["0", "0", "0", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "ebx": "0", "esi": "0", "edi": "0", "ebp": "0" }
+    }
+  ]
+}

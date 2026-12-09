@@ -1,0 +1,36 @@
+# The judge's identity is the BYTES of these files.
+#
+# judge2.judge_id() hashes each of JUDGE_FILES and every record in cow/lift_proof_all.json is valid
+# only for that hash (judge2.is_valid). With core.autocrlf=true and no rules here, a `git checkout`,
+# `git restore` or `git stash` re-materialises an LF file as CRLF, which moves the judge id and
+# silently makes all ~21k verdicts read as "stale". Observed 2026-12-04: tools/cow/cowdiff.c
+# 228,297 B LF (c7d6cdd931da) became 233,185 B CRLF (0e760d1ad4b5) and the judge went
+# bc154ee97832 -> 731f57c04ca9. Recovered by writing HEAD's blob back verbatim.
+#
+# The forms on disk are MIXED and both are load-bearing: cowdiff.c/judge2.py/guest.h/... are LF,
+# while recomp/recomp.py and tools/cow/cowdiff.py are CRLF. The records were made under that exact
+# mix, so each file is pinned to the ending it already has - a blanket eol=lf would itself move the
+# judge. Re-derive this table before editing it (build/pin_judge_files_eol.py prints it).
+
+# JUDGE_FILES (judge2.JUDGE_FILES)
+/tools/cow/cowdiff.c text eol=lf
+/tools/cow/cowdiff_batch.h text eol=lf
+/tools/cow/judge2.py text eol=lf
+/runtime/guest.h text eol=lf
+/runtime/simd.h text eol=lf
+/runtime/portable/gwin.c text eol=lf
+/cow/retuse.json text eol=lf
+/runtime/runtime.c text eol=lf
+/recomp/x86c.py text eol=lf
+/recomp/recomp.py text eol=crlf
+/runtime/portable/kobj.c text eol=lf
+/runtime/portable/k32_io.c text eol=lf
+/runtime/portable/k32.c text eol=lf
+/tools/cow/cowdiff.py text eol=crlf
+/tools/cow/judge_import_pops.h text eol=lf
+/src/tables/cow_trivial_rows.def text eol=lf
+
+# Ledger and layout header: tools assert LF, and rename.py's rollback (git checkout)
+# rewrites them CRLF under core.autocrlf=true.
+/cow/names.csv text eol=lf
+/layout/addresses.h text eol=lf

@@ -1,0 +1,93 @@
+"""Judge a SUBSET of 102eb2c8's hand-built states with the row budget raised, and print the ones that are not
+clean.
+
+Why this exists: the harness runs the pinned states FIRST and then the fuzzed ones, and the per-row budget
+(judge2.ROW_WALL_SECS = 120 s, and a heap restore per state) is spent inside the pinned block. So a row can
+report `PASS states=100 clean=100 blocks=N/N` having compared only the first hundred pins, while the ten
+fuzzed states that have always disagreed never ran. That verdict describes the state list, not the unit - so
+before anything is booked, every candidate state has to be JUDGED, which needs the budget raised.
+
+lift_proof._row_budget_env() uses env.setdefault, so exporting COWDIFF_ROW_{CPU,WALL}_SECS here wins without
+touching a hashed file.
+
+  python build/sweep_102eb2c8.py            # the reproducible random sweep
+  python build/sweep_102eb2c8.py designed   # the 36 hand-designed branch states
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+os.environ['COWDIFF_ROW_CPU_SECS'] = os.environ.get('ROWCPU', '1200')
+os.environ['COWDIFF_ROW_WALL_SECS'] = os.environ.get('ROWWALL', '1200')
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import cow_row_state as R                                       # noqa: E402
+
+E = '102eb2c8'
+which = sys.argv[1] if len(sys.argv) > 1 else 'sweep'
+unit = os.path.join('src', 'lifted', 'cow_%s.c' % E)
+cand = os.path.join('docs', 'cow', 'onepass', 'handunits', 'cow_%s.c' % E)
+seed = os.path.join('cow', 'seeds', '%s.json' % E)
+
+all_states = json.load(open(os.path.join('build', 'seeds_near', '%s.json' % E),
+                            encoding='utf-8'))['states']
+DESIGNED = 36
+if which == 'designed':
+    states = all_states[:DESIGNED]
+elif which == 'all':
+    states = all_states
+else:
+    states = all_states[DESIGNED:]
+
+which_dir = seed + '.sweep_bak'
+had = os.path.isfile(seed)
+try:
+    shutil.copy2(cand, unit)
+    if had:
+        shutil.copyfile(seed, which_dir)
+    with open(seed, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump({'comment': 'sweep under test (build/sweep_102eb2c8.py)', 'states': states},
+                  fh, indent=1)
+    print('%s: %d states installed, budget %ss cpu / %ss wall'
+          % (which, len(states), os.environ['COWDIFF_ROW_CPU_SECS'],
+             os.environ['COWDIFF_ROW_WALL_SECS']))
+    scratch = os.path.join('build', 'scratch_%s.json' % E)
+    if os.path.isfile(scratch):
+        os.remove(scratch)                        # the stale-scratch trap: no file == no verdict
+    R.drop_stale_chunk(E)
+    R.cmd_grade(E)
+    if not os.path.isfile(scratch):
+        print('NO RECORD - the grade did not finish; this is NOT a verdict')
+        raise SystemExit(1)
+    rec = json.load(open(scratch, encoding='utf-8'))
+    rec = rec if 'tier' in rec else rec.get('record', rec)
+    print('RECORD', {k: rec.get(k) for k in ('tier', 'verdict', 'why', 'blocks', 'clean',
+                                             'states', 'afault', 'asym', 'grade')})
+    # THE POINT OF THIS SCRIPT. Ask for the pinned states AND the fuzzed ones: the gate is satisfied by the
+    # pins alone (they run first), so a row can book gold on a unit that still disagrees with the original in
+    # a fuzzed state. With the budget raised the fuzz states run too, and a genuine model bug reappears.
+    total = int(os.environ.get('TOTAL', '2005'))
+    out = R._run(E, str(total), COWDIFF_PINS=1, COWDIFF_UNREACHED=1)
+    open(os.path.join('build', 'sweep_%s_%s.txt' % (E, which)), 'w',
+         encoding='utf-8').write(out)
+    bad = [l for l in out.split('\n') if 'PINSTATE' in l and ' clean' not in l]
+    print('non-clean pinned states: %d of %d' % (len(bad), len(states)))
+    for l in bad[:25]:
+        print('   %s' % l[:200])
+    for l in out.split('\n'):
+        if 'COWDIFF PASS' in l or 'COWDIFF FAIL' in l:
+            print('   %s' % l[:300])
+finally:
+    if os.path.isfile(unit):
+        os.remove(unit)
+    if had:
+        shutil.move(which_dir, seed)
+    elif os.path.isfile(seed):
+        os.remove(seed)
+    print('tree after restore: %s' % (subprocess.run(['git', 'status', '--porcelain'],
+                                                     capture_output=True, text=True).stdout.strip()
+                                      or 'CLEAN'))

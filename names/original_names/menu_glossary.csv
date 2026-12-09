@@ -1,0 +1,1361 @@
+menu,described_by,text
+ability,xihq,"A slot's own icon in XIUI, from the first of the binds given that has one: { type = 'spell' | 'ability' |"
+ability,xihq,"d[1].customIconType, d[1].customIconId = 'ability', 528;                  -- Provoke"
+ability,genoxd_ffxi_hide_ui,"skills, job traits and the rest are all one window, `ability`, showing a"
+ability,genoxd_ffxi_hide_ui,"different list, so `block('ability')` would take them all away. To block just"
+abimenu,hide_ui window list,"abilities menu (traits, abilities, weapon skills)"
+abimenu,genoxd_ffxi_hide_ui,"`abimenu` | abilities menu (traits, abilities, weapon skills) |"
+abimenu,CatsAndBoats_VanaCore,"Party open (""mgcmenu"", ""abimenu"", ""cmbmenu"", ""prty1""...)"
+abimenu,CatsAndBoats_VanaCore,"Unity's `ut_menu` and Merit Points' `merit1/2/3`), `magicmenu` (`mgcmenu`), `abilitymenu` (`abimenu`, `mp_mnabi`),"
+abiselec,hide_ui window list,ability category list
+abiselec,genoxd_ffxi_hide_ui,`abiselec` | ability category list |
+abiselec,CatsAndBoats_VanaCore,"lists it opens beside it, ""magselec"", ""abiselec"", ""mp_abisc""): its buttons' labels (Attack, Magic),"
+abiselec,CatsAndBoats_VanaCore,"Menu tab), and for the Action Menu and its Magic and Abilities lists (""playermo"", ""mp_pmode"", ""magselec"", ""abiselec"","
+abisortw,hide_ui window list,ability sort menu
+abisortw,genoxd_ffxi_hide_ui,"`abisortw` or its detail pane `subwindo`, and the magic window without its"
+abisortw,genoxd_ffxi_hide_ui,"`ability` with a list | the list with its sort window `abisortw` and, for every list but `job_traits`, its detail pane `subwindo` |"
+abisortw,genoxd_ffxi_hide_ui,"`mount` | the mount list with its sort window `abisortw` and its detail pane `subwindo`, as the Abilities menu's mount row opens them |"
+abisortw,genoxd_ffxi_hide_ui,"`abisortw` | `ability`, `emote`, `mount` |"
+acoption,hide_ui window list,chat mute list option
+acoption,genoxd_ffxi_hide_ui,"`scoption`, `acoption`, `scsibori` | `scresult` |"
+acoption,genoxd_ffxi_hide_ui,- `scresult` closes `scoption` and `acoption`
+acoption,genoxd_ffxi_hide_ui,`acoption` | chat mute list option |
+actiom10,,
+actionm1,,
+actionm2,,
+actionm3,,
+actionm4,,
+actionm5,,
+actionm6,,
+actionm7,,
+actionm8,,
+actionm9,,
+alarm,hide_ui window list,party invite alert settings
+alarm,genoxd_ffxi_hide_ui,`alarm` | party invite alert settings |
+album,,
+allied,hide_ui window list,allied notes total on the campaign map
+allied,genoxd_ffxi_hide_ui,`allied` | allied notes total on the campaign map |
+allied,CatsAndBoats_VanaCore,"`campsan`, `camparea`, `allied`) are listed in the region maps' close, 0x101E6650; each map kind's calc (0x101E6A80"
+arealist,hide_ui window list,"area list (the search menu's areas, and the NPC prompt)"
+arealist,genoxd_ffxi_hide_ui,"`passinpu`, `link5`, `arealist` | the NPC's script waits until you `answer` or `cancel` it by name. Watch for its `blocked` event; it does not appear in [`pending()`](#questions-with-no-window) |"
+arealist,genoxd_ffxi_hide_ui,"`cursor` | the game's cursor in an open window moved to row `e.row`; for `query` and `arealist`, `e.row` is the index into the list `options()` returns, so it also fires when the list scrolls under a cursor that stays put on screen |"
+arealist,genoxd_ffxi_hide_ui,[The area list](#the-area-list) | `arealist` |
+arealist,genoxd_ffxi_hide_ui,"`arealist` is the list of areas an NPC asks the player to pick from, and the"
+armsort,hide_ui window list,auction house sort menu (armor)
+armsort,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+armsort,genoxd_ffxi_hide_ui,"- `auc1` closes its category lists, `auc3`, `wepsort` and `armsort`"
+armsort,genoxd_ffxi_hide_ui,`armsort` | auction house sort menu (armor) |
+armsort,CatsAndBoats_VanaCore,"auction.move/.x/.y     the auction house's menus (""menu    auc1"", ""auc2"", ""aucweapo"", ... ""wepsort"", ""armsort""):"
+auc1,hide_ui window list,auction house
+auc1,genoxd_ffxi_hide_ui,"- `auc1`, `inspect` and `casttime`"
+auc1,genoxd_ffxi_hide_ui,"`auc1`, `auclist`, `auchisto`, `ranking`, `shopmain`, `guildsho` | they open for a message from the server or an NPC's script; alone they close at once or misbehave |"
+auc1,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+auc1,genoxd_ffxi_hide_ui,"- `auc1` closes its category lists, `auc3`, `wepsort` and `armsort`"
+auc2,hide_ui window list,auction house category menu
+auc2,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+auc2,genoxd_ffxi_hide_ui,`auc2` | auction house category menu |
+auc2,relliko_ahpro,"The menu each sub option opens (auc2's OnSelect 0x1DA770, aucweapo's option 15, aucfood's 1)."
+auc2,CatsAndBoats_VanaCore,"""menu    auc2"" made): add esp,8; push eax; call; mov eax,[the Sell controller]; mov ecx,[g_pYkWndItem]; push eax;"
+auc3,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+auc3,genoxd_ffxi_hide_ui,"- `auc1` closes its category lists, `auc3`, `wepsort` and `armsort`"
+auc3,genoxd_ffxi_hide_ui,`auc3` |  |
+auc3,relliko_ahpro,"An auction house bid (auc3's Bid, 0x1D9443) has OK callback 0x1D9500 (sig numberbox.ahbid, not"
+auc4,hide_ui window list,auction house: your listing actions
+auc4,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+auc4,genoxd_ffxi_hide_ui,`auc4` | auction house: your listing actions |
+aucammo,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucammo,genoxd_ffxi_hide_ui,`aucammo` |  |
+aucarmor,hide_ui window list,auction house: armor categories
+aucarmor,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucarmor,genoxd_ffxi_hide_ui,`aucarmor` | auction house: armor categories |
+aucfood,hide_ui window list,auction house: food categories
+aucfood,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucfood,genoxd_ffxi_hide_ui,`aucfood` | auction house: food categories |
+auchisto,hide_ui window list,auction house sales history
+auchisto,genoxd_ffxi_hide_ui,"`auc1`, `auclist`, `auchisto`, `ranking`, `shopmain`, `guildsho` | they open for a message from the server or an NPC's script; alone they close at once or misbehave |"
+auchisto,genoxd_ffxi_hide_ui,`auchisto` | auction house sales history |
+auchisto,relliko_ahpro,"unless_open = { 'auchisto' }, -- (the price history takes the list's place: its own window)"
+auchisto,relliko_ahpro,"facelift - adapters/auchisto: an item's price history at the auction house (menu 'auchisto'), a"
+aucitem,hide_ui window list,auction house: misc categories
+aucitem,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucitem,genoxd_ffxi_hide_ui,`aucitem` | auction house: misc categories |
+auclist,hide_ui window list,auction house item list
+auclist,genoxd_ffxi_hide_ui,"`auc1`, `auclist`, `auchisto`, `ranking`, `shopmain`, `guildsho` | they open for a message from the server or an NPC's script; alone they close at once or misbehave |"
+auclist,genoxd_ffxi_hide_ui,`auclist` | auction house item list |
+auclist,relliko_ahpro,"- `/ahpro <window> on|off` (`ahone`, `auccats`, `auclist`, `prices`, `moneyctr`)."
+auclist,relliko_ahpro,"toggle = 'auclist', off_with = 'ahone', -- (windows/ahbrowse instead)"
+aucmagic,hide_ui window list,auction house: scroll categories
+aucmagic,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucmagic,genoxd_ffxi_hide_ui,`aucmagic` | auction house: scroll categories |
+aucmater,hide_ui window list,auction house: material categories
+aucmater,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucmater,genoxd_ffxi_hide_ui,`aucmater` | auction house: material categories |
+aucmeals,hide_ui window list,auction house: meal categories
+aucmeals,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucmeals,genoxd_ffxi_hide_ui,`aucmeals` | auction house: meal categories |
+aucweapo,hide_ui window list,auction house: weapon categories
+aucweapo,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+aucweapo,genoxd_ffxi_hide_ui,`aucweapo` | auction house: weapon categories |
+aucweapo,CatsAndBoats_VanaCore,"auction.move/.x/.y     the auction house's menus (""menu    auc1"", ""auc2"", ""aucweapo"", ... ""wepsort"", ""armsort""):"
+automato,hide_ui window list,it opens only with its set
+automato,genoxd_ffxi_hide_ui,"`attachments` | the automaton's attachments: `bluehelp`, `bluinven`, `statpup` and `automato`, as the automaton menu's row opens them. The game refuses it unless puppetmaster is your main or support job. |"
+automato,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+automato,genoxd_ffxi_hide_ui,`automato` | it opens only with its set | `open_set('attachments')` |
+automato,genoxd_ffxi_hide_ui,`automato` | automaton customization |
+bank,hide_ui window list,Mog Safe contents
+bank,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+bank,genoxd_ffxi_hide_ui,"`itmsortw`, `itmsort2` | `inventor`, `bank` |"
+bank,genoxd_ffxi_hide_ui,`bank` | Mog Safe contents |
+bank,relliko_ahpro,"The storages beside your bag (menu 'bank': the Mog Satchel, Sack, Case, Safe...; research"
+bankmenu,hide_ui window list,which Mog Safe: Mog Safe or Mog Safe 2
+bankmenu,xihq,"""bankmenu"" (0x1D82E0): Mog Safe (bag 1) or Mog Safe 2 (bag 9), for Layout, Plant and Feed."
+bankmenu,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+bankmenu,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+bankmenu,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+bazaar,hide_ui window list,bazaar setup
+bazaar,genoxd_ffxi_hide_ui,"`comment` | `{mode, lines, category}`; `mode` is `'bazaar'`, `'view'`, `'search'` or `'linkshell'`, `lines` the three lines as `{text, raw}`, `category` for a search comment |"
+bazaar,genoxd_ffxi_hide_ui,`bazaar` | bazaar setup |
+bazaar,CatsAndBoats_VanaCore,"""bazaar"", ""mcrmenu""..., ""configwi"")"
+bazaar,CatsAndBoats_VanaCore,"Edit Comment: ""bazaar"") and Macros' (Edit Macro, Edit Equip Set: ""mcrmenu"", and the books' and equip sets' lists it"
+beseige1,hide_ui window list,Besieged status (region menu)
+beseige1,genoxd_ffxi_hide_ui,`beseige1` | Besieged status (region menu) |
+beseige1,CatsAndBoats_VanaCore,"besorders, besstanding .move/.x/.y/.hide/.background: the Besieged map's Orders (""beseige1"", ""beseige2"": X and Y its"
+beseige1,CatsAndBoats_VanaCore,"the Besieged map's (Region Info > Besieged): Orders and Battle Status at the left (""menu    beseige1""; a beastmen's"
+beseige1,CatsAndBoats_VanaCore,"out at 16, 48 and moved by Menu Content: `kContent`), the Besieged map's `besorders` (`beseige1`, and `beseige2` in its"
+beseige2,hide_ui window list,enemy base info on the Besieged map
+beseige2,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+beseige2,genoxd_ffxi_hide_ui,`beseige2` | enemy base info on the Besieged map |
+beseige2,CatsAndBoats_VanaCore,"besorders, besstanding .move/.x/.y/.hide/.background: the Besieged map's Orders (""beseige1"", ""beseige2"": X and Y its"
+beseige2,CatsAndBoats_VanaCore,"stronghold under the cursor, Halvung, Arrapago or the Mamool Ja Savagelands, puts ""menu    beseige2"" in its place,"
+blklist,genoxd_ffxi_hide_ui,`blklist` | `open('blklist')` | none: your blacklist | |
+blklist,genoxd_ffxi_hide_ui,`blkmain` | `blklist` |
+blklist,genoxd_ffxi_hide_ui,"- `friend` closes `flmes`, and `blklist` closes `blkmain`"
+blklist,genoxd_ffxi_hide_ui,`blklist` |  |
+blkmain,genoxd_ffxi_hide_ui,`blkmain` | `blklist` |
+blkmain,genoxd_ffxi_hide_ui,"- `friend` closes `flmes`, and `blklist` closes `blkmain`"
+blkmain,genoxd_ffxi_hide_ui,`blkmain` |  |
+bluehelp,hide_ui window list,blue magic help
+bluehelp,genoxd_ffxi_hide_ui,"`set_spells` | the blue magic set screen: `persona`, `bluehelp`, `bluinven`, `bluepoin` and `bluequip`, as the magic menu's set row opens it. The game refuses it unless blue mage is your main or support job. |"
+bluehelp,genoxd_ffxi_hide_ui,"`attachments` | the automaton's attachments: `bluehelp`, `bluinven`, `statpup` and `automato`, as the automaton menu's row opens them. The game refuses it unless puppetmaster is your main or support job. |"
+bluehelp,genoxd_ffxi_hide_ui,"`tabula` with an index | the editor of the Maze Tabula at that inventory index: `prvdungp`, `bluehelp` and `bluinven`, as using the tabula opens them |"
+bluehelp,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+bluepoin,hide_ui window list,blue magic points
+bluepoin,genoxd_ffxi_hide_ui,"`set_spells` | the blue magic set screen: `persona`, `bluehelp`, `bluinven`, `bluepoin` and `bluequip`, as the magic menu's set row opens it. The game refuses it unless blue mage is your main or support job. |"
+bluepoin,genoxd_ffxi_hide_ui,`bluepoin` | `bluequip` |
+bluepoin,genoxd_ffxi_hide_ui,- `bluequip` closes `bluepoin`
+bluepoin,genoxd_ffxi_hide_ui,`bluepoin` | blue magic points |
+bluequip,hide_ui window list,blue magic equip list
+bluequip,genoxd_ffxi_hide_ui,"`set_spells` | the blue magic set screen: `persona`, `bluehelp`, `bluinven`, `bluepoin` and `bluequip`, as the magic menu's set row opens it. The game refuses it unless blue mage is your main or support job. |"
+bluequip,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+bluequip,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+bluequip,genoxd_ffxi_hide_ui,`bluepoin` | `bluequip` |
+bluesibo,genoxd_ffxi_hide_ui,`bluesibo` |  |
+bluinven,hide_ui window list,blue magic set list
+bluinven,genoxd_ffxi_hide_ui,"`set_spells` | the blue magic set screen: `persona`, `bluehelp`, `bluinven`, `bluepoin` and `bluequip`, as the magic menu's set row opens it. The game refuses it unless blue mage is your main or support job. |"
+bluinven,genoxd_ffxi_hide_ui,"`attachments` | the automaton's attachments: `bluehelp`, `bluinven`, `statpup` and `automato`, as the automaton menu's row opens them. The game refuses it unless puppetmaster is your main or support job. |"
+bluinven,genoxd_ffxi_hide_ui,"`tabula` with an index | the editor of the Maze Tabula at that inventory index: `prvdungp`, `bluehelp` and `bluinven`, as using the tabula opens them |"
+bluinven,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+blusortw,hide_ui window list,blue magic sort menu
+blusortw,genoxd_ffxi_hide_ui,`magic` with a list | the list with its sort window `mgcsortw` (`blusortw` for `blue_magic`) and its detail pane `subwindo` |
+blusortw,genoxd_ffxi_hide_ui,"`mgcsortw`, `blusortw` | `magic` |"
+blusortw,genoxd_ffxi_hide_ui,`blusortw` | blue magic sort menu |
+blusortw,CatsAndBoats_VanaCore,"""blusortw"" beside ""menu    magic   "" and keeps it at +0xC0; the list's destroy (its vtable's 0x1022B050) destroys the"
+btlskill,hide_ui window list,combat skills (status menu)
+btlskill,genoxd_ffxi_hide_ui,`btlskill` | combat skills (status menu) |
+buff,hide_ui window list,status effect icons
+buff,genoxd_ffxi_hide_ui,`buff` | status effect icons |
+buff,CatsAndBoats_VanaCore,"`logwindo` (the chat log), `targetwi` (the Target window), `buff` (status icons), and so on. To find a window's name,"
+camparea,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+camparea,genoxd_ffxi_hide_ui,`camparea` |  |
+camparea,CatsAndBoats_VanaCore,"`campsan`, `camparea`, `allied`) are listed in the region maps' close, 0x101E6650; each map kind's calc (0x101E6A80"
+campresu,genoxd_ffxi_hide_ui,`campresu` |  |
+campresu,CatsAndBoats_VanaCore,"Wide Scan's list `mapv2` and the markers list `maplist` are placed elsewhere and left to the game), and the Mog House's Change Jobs list `jobchange` (`jobcselu`, laid out over the chat like the Action menu's lists, so the Interaction Menu's"
+campsan,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+campsan,genoxd_ffxi_hide_ui,`campsan` |  |
+campsan,CatsAndBoats_VanaCore,"`campsan`, `camparea`, `allied`) are listed in the region maps' close, 0x101E6650; each map kind's calc (0x101E6A80"
+casttime,hide_ui window list,cast bar
+casttime,genoxd_ffxi_hide_ui,"- `auc1`, `inspect` and `casttime`"
+casttime,genoxd_ffxi_hide_ui,"ui:open('casttime', {seconds = 10, style = 'countdown'})"
+casttime,genoxd_ffxi_hide_ui,"`eventtim` | `open('eventtim', seconds)` | seconds, as for `casttime`: the event timer | required |"
+casttime,genoxd_ffxi_hide_ui,`casttime` and `eventtim` stand for a real cast or event timer. While one is
+cfilter,hide_ui window list,chat filter settings
+cfilter,genoxd_ffxi_hide_ui,"- a `bool` on the chat filter page, `cfilter`: `true` filters those messages"
+cfilter,genoxd_ffxi_hide_ui,"they close: `cfilter`, `fxfilter`, `conf11s`, `k1assign` and `k2assign`."
+cfilter,genoxd_ffxi_hide_ui,`cfilter` | chat filter settings |
+cfilter,genoxd_ffxi_hide_ui,`filter_say` | number | 0 to 2 | 0 | `cfilter` |  |
+charlnk,hide_ui window list,"a chat log line's actions: /tell, search, target, party, Assist channel, copy"
+charlnk,genoxd_ffxi_hide_ui,"`charlnk` | a chat log line's actions: /tell, search, target, party, Assist channel, copy |"
+chatctrl,xihq,"picker (chatctrl), and the command menu on a target (playermo: Chat / Magic / Abilities / Items)."
+chatctrl,genoxd_ffxi_hide_ui,"`subwindo` | `chatctrl`, `ability`, `mount`, `magic` |"
+chatctrl,genoxd_ffxi_hide_ui,"- `ability`, `mount`, `magic` and `chatctrl` close `subwindo`"
+chatctrl,genoxd_ffxi_hide_ui,`chatctrl` |  |
+chdummy,hide_ui window list,"loading screen ""Downloading Data"""
+chdummy,genoxd_ffxi_hide_ui,"`chdummy` | loading screen ""Downloading Data"" |"
+chfwin,genoxd_ffxi_hide_ui,`chfwin` |  |
+chmkface,genoxd_ffxi_hide_ui,`chmkface` |  |
+chmkhair,genoxd_ffxi_hide_ui,`chmkhair` |  |
+chmkjobs,genoxd_ffxi_hide_ui,`chmkjobs` |  |
+chmkname,genoxd_ffxi_hide_ui,`chmkname` |  |
+chmkname,xikit docs,"- [LobbyUi](functions/LobbyUi.md): 17 functions. Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the original"
+chmkname,xikit docs,"Why the file has this name (data/unit_names.json): Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the origin"
+chmkpass,genoxd_ffxi_hide_ui,`chmkpass` |  |
+chmkrace,genoxd_ffxi_hide_ui,`chmkrace` |  |
+chmkserv,genoxd_ffxi_hide_ui,`chmkserv` |  |
+chmksize,genoxd_ffxi_hide_ui,`chmksize` |  |
+chmktown,genoxd_ffxi_hide_ui,`chmktown` |  |
+chocobor,genoxd_ffxi_hide_ui,"`chocobor`, `racecard`, `mes1rcv`, `mes2frnd` | they would send the server a request made of nothing |"
+chocobor,genoxd_ffxi_hide_ui,`chocobor` |  |
+chswin,genoxd_ffxi_hide_ui,`chswin` |  |
+cmbhlst,hide_ui window list,synthesis history list
+cmbhlst,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+cmbhlst,genoxd_ffxi_hide_ui,`cmbhwin` | `cmbhlst` |
+cmbhlst,genoxd_ffxi_hide_ui,`cmbhlst` | synthesis history list |
+cmbhwin,hide_ui window list,synthesis favorite toggle
+cmbhwin,genoxd_ffxi_hide_ui,`cmbhwin` | `cmbhlst` |
+cmbhwin,genoxd_ffxi_hide_ui,`cmbhwin` | synthesis favorite toggle |
+cmbhwin,CatsAndBoats_VanaCore,"`synthmenu` (`cmbmenu`, `cmbhwin`), `partymenu` (`prty1`...`prty8`, `prty5us/fr/de`; not the invite's `prtyjoin`),"
+cmbmenu,hide_ui window list,synthesis menu
+cmbmenu,genoxd_ffxi_hide_ui,`cmbmenu` | synthesis menu |
+cmbmenu,CatsAndBoats_VanaCore,"Party open (""mgcmenu"", ""abimenu"", ""cmbmenu"", ""prty1""...)"
+cmbmenu,CatsAndBoats_VanaCore,"`synthmenu` (`cmbmenu`, `cmbhwin`), `partymenu` (`prty1`...`prty8`, `prty5us/fr/de`; not the invite's `prtyjoin`),"
+cnqframe,hide_ui window list,it opens only with a kind's points window
+cnqframe,genoxd_ffxi_hide_ui,- `coloresu` unless `cnqframe` shows its Colonization map.
+cnqframe,genoxd_ffxi_hide_ui,`coloresu` | `cnqframe` |
+cnqframe,genoxd_ffxi_hide_ui,"`cnqframe` | it opens only with a kind's points window | `open_set('region', kind)` |"
+cnqframe,genoxd_ffxi_hide_ui,- Closing `cnqframe` runs its Escape too. Its points windows and the
+cnttime,genoxd_ffxi_hide_ui,`cnttime` |  |
+cnttime,CatsAndBoats_VanaCore,"battletimer.move/.x/.y the time left in a battlefield or an instance (""cnttime"", ""eventtim"", ""holdtime""): X and Y its top left;"
+cnttime,xikit docs,"`Acter_UpdateObject10578184` | 0x100873B0 | 188 | yes | - | Per-frame update of the object at DAT_10578184, which a callee ties to the 'cnttime' menu. | low |"
+colopoin,hide_ui window list,Bayld total on the colonization map
+colopoin,genoxd_ffxi_hide_ui,`colopoin` | Bayld total on the colonization map |
+colopoin,CatsAndBoats_VanaCore,"Y its top left; off, menucontent moves it) and Bayld (""colopoin"": X its right edge, Y its bottom)"
+colopoin,CatsAndBoats_VanaCore,"with Menu Content; and Bayld over the party list (""menu    colopoin"", 2752, 1524 - 2864, 1564), X its right edge, Y"
+colopoin,CatsAndBoats_VanaCore,"(`colopoin`), and the zone map's `mapcontrols` (`map0`, with `mapscan`, `mapv1`, `mapv3` laid out in its slot; `kFollow`;"
+colorank,genoxd_ffxi_hide_ui,"`coloresu` | `open('coloresu', region)` | 2 to 9: the status pane of one region of the Colonization map (region 1 has the ranking pane, `colorank`, instead) | required |"
+colorank,genoxd_ffxi_hide_ui,`colorank` |  |
+colorank,CatsAndBoats_VanaCore,"colorank, colobayld .move/.x/.y/.hide/.background: the Colonization map's Coalition Rank (""colorank"", ""coloresu"": X and"
+colorank,CatsAndBoats_VanaCore,"(""menu    colorank""; another zone puts ""menu    coloresu"" in its place, 0x101E70C3), laid out at the top left with"
+coloresu,hide_ui window list,"one Colonization region's status, beside the map"
+coloresu,genoxd_ffxi_hide_ui,"`coloresu` | `open('coloresu', region)` | 2 to 9: the status pane of one region of the Colonization map (region 1 has the ranking pane, `colorank`, instead) | required |"
+coloresu,genoxd_ffxi_hide_ui,- `coloresu` unless `cnqframe` shows its Colonization map.
+coloresu,genoxd_ffxi_hide_ui,`coloresu` | `cnqframe` |
+coloresu,genoxd_ffxi_hide_ui,"Colonization panes close, `coloresu` among them, and the map fades out and"
+comgenre,hide_ui window list,search comment category
+comgenre,genoxd_ffxi_hide_ui,"`comgenre` | `open('comgenre', mode)` | `'comment'`: set the category of your own search comment; `'search'`: search other players' comments, from a fresh search; `'refine'`: narrow the search on screen | required |"
+comgenre,genoxd_ffxi_hide_ui,"`sccompar`, `sccomite`, `sccomls` | `comgenre`, `scresult` |"
+comgenre,genoxd_ffxi_hide_ui,"stays while `scresult` is open, even after `comgenre` closes."
+comgenre,genoxd_ffxi_hide_ui,`comgenre` | search comment category |
+comment,hide_ui window list,"bazaar, search and linkshell message editor"
+comment,genoxd_ffxi_hide_ui,"Unhiding `passinpu`, `comment` or `msgline` opens the field again and sends"
+comment,genoxd_ffxi_hide_ui,"the player's typing to it, as the game does when it opens them; `comment`'s"
+comment,genoxd_ffxi_hide_ui,"`comment`, `scname`, `link11` | nothing waits: the message, the search or the linkshell does not happen |"
+comment,genoxd_ffxi_hide_ui,"`comgenre` | `open('comgenre', mode)` | `'comment'`: set the category of your own search comment; `'search'`: search other players' comments, from a fresh search; `'refine'`: narrow the search on screen | required |"
+commenu,hide_ui window list,friends and emotes menu
+commenu,genoxd_ffxi_hide_ui,`commenu` | friends and emotes menu |
+commenu,CatsAndBoats_VanaCore,"Communication's ""commenu"" read from FFXiMain.dll 2026-11-07): their buttons the main menu's"
+commenu,CatsAndBoats_VanaCore,"0x1014D5C1: `missionm`, `bazaar`, `mcrmenu`, `configwi`, `mogcont`, `commenu`, and `/quest`, `/keyitem`, `/clock` as"
+compass,hide_ui window list,"the compass with the clock and weather; not a window, see [The compass](#the-compass)"
+compass,xihq,"M.COMPASS = 'compass';   -- in extra: the game's compass, clock and grid line not drawn (lib/nativehide)"
+compass,genoxd_ffxi_hide_ui,"`compass` and `targetarrow` are the library's own names, for two things that"
+compass,genoxd_ffxi_hide_ui,"covers it anyway, under the name `compass`. `hide`, `unhide`, `move` and"
+compass,genoxd_ffxi_hide_ui,ui:hide('compass')
+compassd,,
+compassf,,
+comwin,CatsAndBoats_VanaCore,"language's sheet in for ""menu    comwin"" (the frame's), in the payload itself."
+comwin,CatsAndBoats_VanaCore,"The game's Config list (ROM\119\51.DAT): a window 112 x 218 whose frame is ""menu    comwin"" sprite 12 (sprite k has k + 1"
+comwin,CatsAndBoats_VanaCore,"constexpr char kFrameSheet[] = ""menu    comwin""; // the first 14 of its name: the parse ends it for the language"
+comwin,CatsAndBoats_VanaCore,"(the game's frames, ""menu    comwin"" sprite k with k + 1 wells, go to 15). menuwind's handler's slot 6: Left, Right"
+comwinde,,
+comwinfr,,
+comyn,hide_ui window list,"most confirmations, such as logging out or using an item"
+comyn,xihq,"XIHQ - the game's Yes / No boxes (its ""comyn"" menu: throwing an item away, trades, leaving a party, and"
+comyn,xihq,"""menu    comyn"" ([global] below; the signature finds where it's stored, and the name is checked)."
+comyn,xihq,"Where the helper is kept: ""push 0x44 / call new / ... / push 1 / push 'menu    comyn' / mov ecx, eax /"
+comyn,xihq,focus = 'comyn';   -- its question already up
+conf1,,
+conf11l,genoxd_ffxi_hide_ui,"`conf11l` | `open('conf11l', set)` | 1 or 2: one of the two sets of message settings, as the first or second row of the configuration's message menu `conf11m` opens it. The game labels the two sets with images, not text, so they go by numbe"
+conf11l,genoxd_ffxi_hide_ui,"- where the game labels its rows with images instead, as for `conf11l`'s"
+conf11l,genoxd_ffxi_hide_ui,`conf11l` | log routing: one of `conf11m`'s two sets |
+conf11l,CatsAndBoats_VanaCore,"""conf11l"", Font Colors ""conftxtc"", ... over a hundred), so out of the table they go by mainmenu.background (the Windows"
+conf11m,hide_ui window list,log routing menu
+conf11m,genoxd_ffxi_hide_ui,"`conf11l` | `open('conf11l', set)` | 1 or 2: one of the two sets of message settings, as the first or second row of the configuration's message menu `conf11m` opens it. The game labels the two sets with images, not text, so they go by numbe"
+conf11m,genoxd_ffxi_hide_ui,`conf11l` | log routing: one of `conf11m`'s two sets |
+conf11m,genoxd_ffxi_hide_ui,`conf11m` | log routing menu |
+conf11m,CatsAndBoats_VanaCore,"return true; // any other list there, at any depth (Config's Windows ""conf5m"", Log ""conf11m"", Font Colors ""conftxtc"")"
+conf11s,hide_ui window list,log routing: which messages each log window shows
+conf11s,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+conf11s,genoxd_ffxi_hide_ui,"- the log window settings, `conf11s`: `true` shows those messages in that log"
+conf11s,genoxd_ffxi_hide_ui,"they close: `cfilter`, `fxfilter`, `conf11s`, `k1assign` and `k2assign`."
+conf11s,genoxd_ffxi_hide_ui,`conf11s` | log routing: which messages each log window shows |
+conf12wi,hide_ui window list,effects settings
+conf12wi,genoxd_ffxi_hide_ui,`conf12wi` | effects settings |
+conf12wi,genoxd_ffxi_hide_ui,`weapon_effect` | bool | true or false | true | `conf12wi` | shows weapon effects |
+conf12wi,genoxd_ffxi_hide_ui,"`style_lock` | choice | normal, static | normal | `conf12wi` | static fixes the look of your own equipment; the game allows one change every 9 seconds |"
+conf12wi,genoxd_ffxi_hide_ui,`area_display` | bool | true or false | true | `conf12wi` | outlines the area of effect while a spell or ability picks its target |
+conf13wi,hide_ui window list,software keyboard settings
+conf13wi,genoxd_ffxi_hide_ui,`conf13wi` | software keyboard settings |
+conf13wi,genoxd_ffxi_hide_ui,"`software_keyboard` | choice | off, full, compact | off | `conf13wi` | the standard or the compact software keyboard, or none |"
+conf13wi,genoxd_ffxi_hide_ui,"`term_filter` | choice | on, display_name_only, off | off | `conf13wi` | hides chat messages with the terms your filter settings name |"
+conf1win,genoxd_ffxi_hide_ui,`conf1win` |  |
+conf2win,hide_ui window list,gameplay settings
+conf2win,genoxd_ffxi_hide_ui,`conf2win` | gameplay settings |
+conf2win,genoxd_ffxi_hide_ui,`auto_target` | bool | true or false | true | `conf2win` | locks on to the target as a battle starts |
+conf2win,genoxd_ffxi_hide_ui,`sound_effects_volume` | number | 0 to 100 | 100 | `conf2win` |  |
+conf2win,genoxd_ffxi_hide_ui,`music_volume` | number | 0 to 100 | 100 | `conf2win` |  |
+conf3win,hide_ui window list,misc settings
+conf3win,genoxd_ffxi_hide_ui,`conf3win` does the same with `character_information`. A set made while one
+conf3win,genoxd_ffxi_hide_ui,`conf3win` | misc settings |
+conf3win,genoxd_ffxi_hide_ui,"`damage_display` | choice | log, both, screen | both | `conf3win` | damage in the log window, on the screen and in the log, or on the screen only |"
+conf3win,genoxd_ffxi_hide_ui,"`character_information` | choice | show, hide | none, the server keeps it | `conf3win` | hide keeps your character's data out of party and Friend List searches |"
+conf4,hide_ui window list,word filter settings
+conf4,genoxd_ffxi_hide_ui,`conf4` | word filter settings |
+conf4,genoxd_ffxi_hide_ui,`chat_language_filter` | bool | true or false | true | `conf4` | filters out words that could be read as offensive |
+conf4,genoxd_ffxi_hide_ui,`auto_disconnect` | number | -1 to 60 | -1 | `conf4` | disconnects from the server after this many idle minutes; -1 is off |
+conf5m,hide_ui window list,log window settings menu
+conf5m,genoxd_ffxi_hide_ui,`conf5m` | log window settings menu |
+conf5m,CatsAndBoats_VanaCore,"return true; // any other list there, at any depth (Config's Windows ""conf5m"", Log ""conf11m"", Font Colors ""conftxtc"")"
+conf5m,CatsAndBoats_VanaCore,"(""configwi"") and its Windows and Log lists (""conf5m"", ""conf11m"") are the main menu's windows: left out below."
+conf5m,CatsAndBoats_VanaCore,"the manager's layouts: its second page ""socialme"", Linkshell's, Friends', Config's Windows ""conf5m"", Log ""conf11m"","
+conf5w1,hide_ui window list,log window 1 settings
+conf5w1,genoxd_ffxi_hide_ui,`conf5w1` | log window 1 settings |
+conf5w1,genoxd_ffxi_hide_ui,"`log_window1_reactive_sizing` | bool | true or false | true | `conf5w1` | sizes the log window to the amount of text; off, it keeps a set size |"
+conf5w1,genoxd_ffxi_hide_ui,`log_window1_max_lines` | number | 4 to 20 | 10 | `conf5w1` | the most lines the log window shows |
+conf5w1,genoxd_ffxi_hide_ui,`log_window1_min_lines` | number | 0 to 20 | 0 | `conf5w1` | the fewest lines the log window shows |
+conf5w2,hide_ui window list,log window 2 settings
+conf5w2,genoxd_ffxi_hide_ui,`conf5w2` | log window 2 settings |
+conf5w2,genoxd_ffxi_hide_ui,"`log_window2_reactive_sizing` | bool | true or false | true | `conf5w2` | sizes the log window to the amount of text; off, it keeps a set size |"
+conf5w2,genoxd_ffxi_hide_ui,`log_window2_max_lines` | number | 4 to 20 | 10 | `conf5w2` | the most lines the log window shows |
+conf5w2,genoxd_ffxi_hide_ui,`log_window2_min_lines` | number | 0 to 20 | 0 | `conf5w2` | the fewest lines the log window shows |
+conf5win,hide_ui window list,log window layout
+conf5win,genoxd_ffxi_hide_ui,`conf5win` | log window layout |
+conf5win,genoxd_ffxi_hide_ui,"`log_multi_window` | choice | vertical, horizontal, off | off | `conf5win` | vertical splits the log window into upper and lower ones, horizontal into left and right |"
+conf5win,genoxd_ffxi_hide_ui,"`timestamp` | choice | minutes, seconds, off | off | `conf5win` | time stamps in the log window, down to the minute or the second |"
+conf5win,genoxd_ffxi_hide_ui,"`window_type` | number | 0 to 7 | 0 | `conf5win` | the windows' pattern, types one to eight as 0 to 7 |"
+conf6win,hide_ui window list,graphics settings
+conf6win,genoxd_ffxi_hide_ui,`conf6win` | graphics settings |
+conf6win,genoxd_ffxi_hide_ui,`clipping_plane` | number | 0 to 25 | 25 | `conf6win` | the distance of the 3D view's back clipping plane |
+conf6win,genoxd_ffxi_hide_ui,"`footstep_effects` | bool | true or false | true | `conf6win` | shows footprints, ripples and the like |"
+conf6win,genoxd_ffxi_hide_ui,`animation_frame_rate` | number | 0 to 3 | 3 | `conf6win` | limits the characters' animation rate to keep the frame rate |
+conf7,hide_ui window list,mouse and camera settings
+conf7,genoxd_ffxi_hide_ui,`conf7` | mouse and camera settings |
+conf7,genoxd_ffxi_hide_ui,"`mouse_control` | choice | type1, type2 | type1 | `conf7` | the mouse's input method |"
+conf7,genoxd_ffxi_hide_ui,`screen_edge_panning` | bool | true or false | false | `conf7` | turns the camera as the mouse pointer reaches the screen's edge |
+conf7,genoxd_ffxi_hide_ui,"`camera_view` | choice | normal, chase_cam | normal | `conf7` | chase_cam keeps the third-person camera behind your character |"
+config,genoxd_ffxi_hide_ui,local config   = require('config')
+config,CatsAndBoats_VanaCore,"`settings`, `imgui`, `chat`, ...) and Windower's (`tables`, `strings`, `config`, `texts`,"
+config,CatsAndBoats_VanaCore,"The CatsEyeXI launcher mirrors Ashita's `plugins`, `addons`, `resources` and `config` into"
+config,CatsAndBoats_VanaCore,"`socialme` (main menu, page 2) | 1 `missions`, 2 `quests`, 3 `key_items`, 4 `view_house`, 5 `set_bazaar`, 6 `macro_palette`, 7 `config`, 8 `help_desk`, 9 `communication`, 10 `current_time`, 11 `shut_down`, 12 `log_out` |"
+configwi,hide_ui window list,config menu
+configwi,genoxd_ffxi_hide_ui,`configwi` | config menu |
+configwi,CatsAndBoats_VanaCore,"layout's name (""configwi"", ""menuwind"": drawn into nothing, the mouse no longer picks its rows). hidden 0: drawn"
+configwi,CatsAndBoats_VanaCore,"A window an addon hides by its layout's name (hide('configwi'): any of the game's windows, as menu_open names them, which"
+configwi,CatsAndBoats_VanaCore,"menus names (""menu    configwi"" at 0x10372F18, +0x20 the global holding its handler). What a layout shows is sprites"
+conftxtc,hide_ui window list,text color settings
+conftxtc,genoxd_ffxi_hide_ui,`conftxtc` | text color settings |
+conftxtc,genoxd_ffxi_hide_ui,"`color_say` | color | 0 to 255 each | 128, 128, 128 | `conftxtc` |  |"
+conftxtc,genoxd_ffxi_hide_ui,"`color_tell` | color | 0 to 255 each | 160, 64, 160 | `conftxtc` |  |"
+conftxtc,genoxd_ffxi_hide_ui,"`color_party` | color | 0 to 255 each | 32, 192, 160 | `conftxtc` |  |"
+confyn,hide_ui window list,config confirm yes/no
+confyn,genoxd_ffxi_hide_ui,`confyn` and `comment` have no cancel and close like any window. Closing
+confyn,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+confyn,genoxd_ffxi_hide_ui,"`confyn`, restoring a config page's defaults | `{default}` | `true` restores, `false` leaves them; nothing in the game waits on the answer | refused: no cancel |"
+confyn,genoxd_ffxi_hide_ui,`confyn` | config confirm yes/no |
+conq3pts,hide_ui window list,conquest points on the conquest map
+conq3pts,genoxd_ffxi_hide_ui,`conq3pts` | conquest points on the conquest map |
+conq3pts,CatsAndBoats_VanaCore,"X its right edge, Y its top), Conquest Points (""conq3pts"": X its right edge, Y its bottom)"
+conq3pts,CatsAndBoats_VanaCore,"(2751, 49 - 2863, 121); Conquest Points over the party list (""menu    conq3pts"", 2752, 1524 - 2864, 1564), X its"
+conq3pts,CatsAndBoats_VanaCore,"follower), the conquest map's `conqbalance` (`conq6sta`), `conqpoints` (`conq3pts`) and `conqcontrol` (`conquer1`, laid"
+conq6sta,genoxd_ffxi_hide_ui,`conq6sta` |  |
+conq6sta,CatsAndBoats_VanaCore,"conqbalance, conqpoints, conqcontrol .move/.x/.y/.hide/.background: the conquest map's Balance of Power (""conq6sta"":"
+conq6sta,CatsAndBoats_VanaCore,"of Power at the top right (""menu    conq6sta"", while no zone is under the cursor), X its right edge, Y its top"
+conq6sta,CatsAndBoats_VanaCore,"follower), the conquest map's `conqbalance` (`conq6sta`), `conqpoints` (`conq3pts`) and `conqcontrol` (`conquer1`, laid"
+conquer1,hide_ui window list,regional standing on the conquest map
+conquer1,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+conquer1,genoxd_ffxi_hide_ui,`conquer1` | regional standing on the conquest map |
+conquer1,CatsAndBoats_VanaCore,"and Regional Control (""conquer1"": X and Y its top left; off, menucontent moves it)"
+conquer1,CatsAndBoats_VanaCore,"right edge, Y its bottom; and Regional Control, a zone's under the cursor (""menu    conquer1"", in Balance's place"
+contents,CatsAndBoats_VanaCore,Writes `contents` to `path` through a temporary file beside it: the old file stays whole if the write fails.
+dbnamese,genoxd_ffxi_hide_ui,`dbnamese` |  |
+dbnamese,CatsAndBoats_VanaCore,"characters   ""menu    dbnamese""  CIwSelectMenu: flag +0x1C, a character from +0x34 every 0xB0 (+0x34 enabled);"
+dead,hide_ui window list,KO window
+dead,xihq,"XIHQ - K.O.: XIHQ's box in place of the game's (""dead"": the time left and Back to Home Point, with its help"
+dead,xihq,M.MENU = 'dead';          -- the game's K.O. menu
+dead,xihq,"The game's own pieces that leave the keyboard to chat, as nothing open does: K.O.'s bar (""dead"", Return to"
+dead,xihq,"Tests for K.O.: XIHQ's box in place of the game's ""dead"" menu (modules/ui/windows/ko): when it's up, the"
+delivery,hide_ui window list,outgoing delivery box
+delivery,genoxd_ffxi_hide_ui,"or 2. `delivery`, `post1` and `post2` ask whenever they are up."
+delivery,genoxd_ffxi_hide_ui,"`delivery`, the outgoing delivery box | the player cannot move until you call `ui:cancel('delivery')` and the server answers. See [Everything else](#everything-else) |"
+delivery,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+delivery,genoxd_ffxi_hide_ui,"`delivery`, the outgoing box | refused | refused | takes back what was staged and ends the session; the windows close when the server answers |"
+dmgnum,CatsAndBoats_VanaCore,"The layout centres the text's glyphs on the point, from sprite set ""menu    dmgnum"" (ROM\119\51.DAT: big digits for"
+dmgnum,CatsAndBoats_VanaCore,"`kGlyphCall` (`damagetext.cpp:60`) | the layout's per-glyph sprite call on the `dmgnum` font (`__thiscall`, ret 14h) | `6A 00 6A 00 56 55 50 B9 ?? ?? ?? ?? E8 ?? ?? ?? ?? 0F BF 06 03 D8` | within 0x400 of the routine; `site+12` (`kGlyphCall"
+dmgnum,CatsAndBoats_VanaCore,"- Digit height 18 and ""Miss!"" height 15 units, glyph alpha 136: the game's data, not read from code. The `menu    dmgnum` sprite set is read from `ROM\119\51.DAT`."
+dmgnum,relliko_hifixi,"04971BF8, sprite set 'menu    dmgnum', 120730) and centred, and for each glyph: 1207B0 binds its texture (the"
+emote,hide_ui window list,it opens empty
+emote,xihq,"A line heard outside an event: name, its words, and its channel ('npc', 'say', 'shout', 'yell', 'emote')."
+emote,genoxd_ffxi_hide_ui,"`abisortw` | `ability`, `emote`, `mount` |"
+emote,genoxd_ffxi_hide_ui,`emote` | it opens empty | the emote menu |
+emote,genoxd_ffxi_hide_ui,"- `ability`, `emote` and `mount` close `abisortw`, and `magic` closes its"
+equip,hide_ui window list,it closes again at once
+equip,xihq,"What can be done with an item now: 'equip', 'use', or nil, and why not (a short sentence) when nil."
+equip,xihq,"What a hotbar slot with an item does: 'equip' (gear; gear with charges until it is worn), 'use' (/item), or"
+equip,xihq,"{ actionType = 'ma' | 'ja' | 'ws' | 'pet' | 'item' | 'equip' | 'macro', action = name, target, macroText,"
+equip,genoxd_ffxi_hide_ui,"- `equip`, the equipment window"
+eventtim,hide_ui window list,event timer
+eventtim,genoxd_ffxi_hide_ui,"`eventtim` | `open('eventtim', seconds)` | seconds, as for `casttime`: the event timer | required |"
+eventtim,genoxd_ffxi_hide_ui,`casttime` and `eventtim` stand for a real cast or event timer. While one is
+eventtim,genoxd_ffxi_hide_ui,`eventtim` | event timer |
+eventtim,CatsAndBoats_VanaCore,"battletimer.move/.x/.y the time left in a battlefield or an instance (""cnttime"", ""eventtim"", ""holdtime""): X and Y its top left;"
+evitem,hide_ui window list,it opens with what the game left in it
+evitem,genoxd_ffxi_hide_ui,`evitem` | it opens with what the game left in it | the key items menu |
+evitem,genoxd_ffxi_hide_ui,`evitem` | a status menu screen |
+evitem01,hide_ui window list,key item use confirm
+evitem01,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+evitem01,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+evitem01,genoxd_ffxi_hide_ui,"`evitem01`, using a key item | `{text, default, cancellable}` | `true` or `false` | as the window's cancel |"
+evitem01,genoxd_ffxi_hide_ui,"`evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor` and `msgline`."
+faqmain,hide_ui window list,help: FAQ
+faqmain,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+faqmain,genoxd_ffxi_hide_ui,`faqmain` | help: FAQ |
+faqmain,xikit docs,"- [FaqHelp](functions/FaqHelp.md): 29 functions. the files kb_faq.pib, kb_faq_idx.pib, kb_faq.pfb, the menus ""faqmain"", ""faqsub"", the string SELLANG (an address range between two evidenced source files, holding several of the original files"
+faqmain,xikit docs,"Why the file has this name (data/unit_names.json): the files kb_faq.pib, kb_faq_idx.pib, kb_faq.pfb, the menus ""faqmain"", ""faqsub"", the string SELLANG (an address range between two evidenced source files, holding several of the original fil"
+faqsub,hide_ui window list,help: FAQ topic
+faqsub,genoxd_ffxi_hide_ui,`faqsub` | help: FAQ topic |
+faqsub,xikit docs,"- [FaqHelp](functions/FaqHelp.md): 29 functions. the files kb_faq.pib, kb_faq_idx.pib, kb_faq.pfb, the menus ""faqmain"", ""faqsub"", the string SELLANG (an address range between two evidenced source files, holding several of the original files"
+faqsub,xikit docs,"Why the file has this name (data/unit_names.json): the files kb_faq.pib, kb_faq_idx.pib, kb_faq.pfb, the menus ""faqmain"", ""faqsub"", the string SELLANG (an address range between two evidenced source files, holding several of the original fil"
+fep,,
+feppalle,genoxd_ffxi_hide_ui,`feppalle` |  |
+flistmai,hide_ui window list,friend list menu
+flistmai,genoxd_ffxi_hide_ui,`flistmai` | friend list menu |
+flmes,genoxd_ffxi_hide_ui,`flmes` | `friend` |
+flmes,genoxd_ffxi_hide_ui,"- `friend` closes `flmes`, and `blklist` closes `blkmain`"
+flmes,genoxd_ffxi_hide_ui,`flmes` |  |
+fp_cat,genoxd_ffxi_hide_ui,"`fp_cat2` | `open('fp_cat2', category)` | 1 to 7: the upgrades of one category of `fp_cat`, which the first row of `fe_main` opens | required |"
+fp_cat,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+fp_cat,genoxd_ffxi_hide_ui,`fe_main` | Trust Ascension menu (status menu); its first row opens `fp_cat` |
+fp_cat,genoxd_ffxi_hide_ui,`fp_cat` |  |
+fp_cat2,genoxd_ffxi_hide_ui,"ui:open('fp_cat2', 3)"
+fp_cat2,genoxd_ffxi_hide_ui,"`fp_cat2` | `open('fp_cat2', category)` | 1 to 7: the upgrades of one category of `fp_cat`, which the first row of `fe_main` opens | required |"
+fp_cat2,genoxd_ffxi_hide_ui,- `fp_cat2` asks the server for its data when it has none
+fp_cat2,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+fp_info,genoxd_ffxi_hide_ui,`fp_info` |  |
+frames,genoxd_ffxi_hide_ui,`frames` drains.
+frames,relliko_ahpro,local SETTLE = 60; -- readings (frames) before a list that never reads the same twice is shown anyway
+frames,CatsAndBoats_VanaCore,coroutine.sleep(seconds) and coroutine.sleepf(frames). New tasks (and ones a wait puts back)
+frames,CatsAndBoats_VanaCore,"Inside a task: waits `frames` frames, then carries on."
+framesde,,
+framesfr,,
+framesus,CatsAndBoats_VanaCore,"The Check window's slot buttons are its layout's ""menu    framesus"" picture -1: the square and the slot's name (""Main"","
+friend,hide_ui window list,friend list
+friend,xihq,"The colour a target is marked in: 'sub', 'enemy' or 'friend'."
+friend,genoxd_ffxi_hide_ui,`friend` | `open('friend')` | none: your friend list. The header strip `titlehan` is held off | |
+friend,genoxd_ffxi_hide_ui,"`friend` | your friend list, `friend` with its header strip `titlehan` |"
+friend,genoxd_ffxi_hide_ui,`flmes` | `friend` |
+fulllog,genoxd_ffxi_hide_ui,`fulllog` |  |
+fulllog,CatsAndBoats_VanaCore,"The chat log maximized (fulllog): its handler, the log windows' class (vtable 0x10331B68), works out as it opens"
+fulllog,CatsAndBoats_VanaCore,"`sortmenu` (the lists' Options boxes, `mgcsortw`, `abisortw`, `itmsortw`, ...), `sortconfirm` (their Auto's Yes/No, `sortyn`, laid out at 384, 124 on the right; not a follower), `fulllog` (the chat maximized; `kHeight`),"
+fxfilter,hide_ui window list,effects filter
+fxfilter,genoxd_ffxi_hide_ui,"- the battle effects filter, `fxfilter`: `true` filters those effects out"
+fxfilter,genoxd_ffxi_hide_ui,"they close: `cfilter`, `fxfilter`, `conf11s`, `k1assign` and `k2assign`."
+fxfilter,genoxd_ffxi_hide_ui,`fxfilter` | effects filter |
+fxfilter,genoxd_ffxi_hide_ui,`effect_filter_all_effects_during_battle` | bool | true or false | false | `fxfilter` |  |
+gaugewin,hide_ui window list,HP/MP/TP block shown while engaged
+gaugewin,genoxd_ffxi_hide_ui,"up. The four are `gaugewin`, `targetwi`, `playermo` and `mp_pmode`, which the"
+gaugewin,genoxd_ffxi_hide_ui,`gaugewin` | HP/MP/TP block shown while engaged |
+gaugewin,relliko_ahpro,"The HP/MP/TP box (menu 'gaugewin'; client-notes, 'HP/MP/TP box'). Open only while engaged."
+gaugewin,CatsAndBoats_VanaCore,"The HP gauge (gaugewin): its handler draws its bars and numbers in the rect it took from the window as it opened (+0x1C,"
+gift,genoxd_ffxi_hide_ui,"`gift`, your side of a trade | if blocked, it does not open with the next trade, but the trade still moves its cursor through `gift`'s window, so the player's keys on the trade crash the client. A close is refused only while `trade` is open"
+gift,genoxd_ffxi_hide_ui,`gift` | `trade` |
+gift,genoxd_ffxi_hide_ui,"- `gift` while `trade` is open, since the trade's keys would crash the client"
+gift,genoxd_ffxi_hide_ui,on a closed `gift`; `cancel('trade')` ends the trade
+gmtell,hide_ui window list,GM tell window
+gmtell,xihq,the server's menus (gmtell) in XIHQ's choice box while XIHQ is on
+gmtell,xihq,"The server's own menus (the game's ""gmtell"": a title and options, as XI Forever's custom menus send them) go"
+gmtell,xihq,M.SERVER = 'gmtell';   -- the server's menu
+gmtell,xihq,"Reads the server's open menu (gmtell). Returns it, or nil and why."
+guide00,hide_ui window list,help guide
+guide00,genoxd_ffxi_hide_ui,`guide01` | `guide00` |
+guide00,genoxd_ffxi_hide_ui,`guide00` | help guide |
+guide01,hide_ui window list,help guide
+guide01,genoxd_ffxi_hide_ui,`guide01` | `guide00` |
+guide01,genoxd_ffxi_hide_ui,`guide01` | help guide |
+guildsho,hide_ui window list,guild shop
+guildsho,genoxd_ffxi_hide_ui,"`auc1`, `auclist`, `auchisto`, `ranking`, `shopmain`, `guildsho` | they open for a message from the server or an NPC's script; alone they close at once or misbehave |"
+guildsho,genoxd_ffxi_hide_ui,`guildsho` | guild shop |
+handover,hide_ui window list,trade with an NPC
+handover,genoxd_ffxi_hide_ui,"`handover`, the NPC trade | the NPC trade does not start; nothing waits on a reply, so replies to it are refused |"
+handover,genoxd_ffxi_hide_ui,"[Trade](#trade) | `trade`, `handover` |"
+handover,genoxd_ffxi_hide_ui,`trade` is a trade with another player and `handover` one with an NPC. Both
+handover,genoxd_ffxi_hide_ui,"""that item cannot be traded"", or for `handover` ""that item cannot be handed"
+helpwind,xihq,The top bar: the title of the game menu in use (titlewin) and the help line explaining its choices (helpwind).
+helpwind,genoxd_ffxi_hide_ui,`helpwind` |  |
+helpwind,CatsAndBoats_VanaCore,"layout's +0x46, a window's +4 being its layout): ""menu    helpwind"" (the long bar), ""menu    titlewin"" (the box at"
+helpwind,CatsAndBoats_VanaCore,"The help line (helpwind): its handler (CTkHelp) draws the description at a place of its own, taken from the window's"
+hn1blank,genoxd_ffxi_hide_ui,`hn1blank` |  |
+hn1exist,genoxd_ffxi_hide_ui,`hn1exist` |  |
+hn2blank,genoxd_ffxi_hide_ui,`hn2blank` |  |
+hn2exist,genoxd_ffxi_hide_ui,`hn2exist` |  |
+hn3blank,genoxd_ffxi_hide_ui,`hn3blank` |  |
+hn3exist,genoxd_ffxi_hide_ui,`hn3exist` |  |
+hnbackwi,genoxd_ffxi_hide_ui,`hnbackwi` |  |
+hnbackwi,genoxd_ffxi_hide_ui,"A row without a controller slot (hnbackwi) is valid, not unreadable."
+hncansel,genoxd_ffxi_hide_ui,`hncansel` |  |
+hnhead,genoxd_ffxi_hide_ui,`hnhead` |  |
+hnnaming,genoxd_ffxi_hide_ui,`hnnaming` |  |
+hnwarnin,genoxd_ffxi_hide_ui,`hnwarnin` |  |
+hnyesno,genoxd_ffxi_hide_ui,`hnyesno` |  |
+holdtime,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+holdtime,genoxd_ffxi_hide_ui,`holdtime` |  |
+holdtime,CatsAndBoats_VanaCore,"battletimer.move/.x/.y the time left in a battlefield or an instance (""cnttime"", ""eventtim"", ""holdtime""): X and Y its top left;"
+holdtime,CatsAndBoats_VanaCore,"""menu    holdtime"" too: in the game's menu table, and in its own 51.DAT laid out byte for byte as ""eventtim"" (same"
+hpcol,,
+imperial,genoxd_ffxi_hide_ui,`imperial` |  |
+imperial,CatsAndBoats_VanaCore,"top left; off, menucontent moves it) and Imperial Standing (""imperial"": X its right edge, Y"
+imperial,CatsAndBoats_VanaCore,"(""menu    imperial"", 2752, 1524 - 2864, 1564), X its right edge, Y its bottom"
+imperial,CatsAndBoats_VanaCore,"place while a stronghold is under the cursor; `kContent`) and `besstanding` (`imperial`), the Colonization map's"
+inline,hide_ui window list,text entry line (names typed in menus)
+inline,xihq,"Menu names the game reports while you can still move and look about: the chat line (inline), its mode"
+inline,genoxd_ffxi_hide_ui,`inline` | text entry line (names typed in menus) |
+inline,CatsAndBoats_VanaCore,"kInput = VANA_FONT_INPUT, // the chat input line (its window ""menu    inline""): menu.font's switch until input.font is set"
+inline,relliko_hifixi,"overlay gets (zonemesh::texture::levels, made by the zone loader's thread, never the game's). Header-only (inline),"
+inspect,hide_ui window list,inspect window
+inspect,genoxd_ffxi_hide_ui,ui:block('inspect')        -- the inspect window can no longer open
+inspect,genoxd_ffxi_hide_ui,ui:unblock('inspect')      -- it can again
+inspect,genoxd_ffxi_hide_ui,"- `auc1`, `inspect` and `casttime`"
+inspect,genoxd_ffxi_hide_ui,`inspect` | inspect window |
+installp,,
+installu,,
+inventor,hide_ui window list,inventory list
+inventor,genoxd_ffxi_hide_ui,"- `inventor`, the inventory"
+inventor,genoxd_ffxi_hide_ui,"`equipment` | `equip`, with `inventor` listing your equipment, `persona`, `money` and `iteminfo`, as the game's equipment menu opens them. It is always your own equipment, never your automaton's. In Monstrosity it is refused, as the game's "
+inventor,genoxd_ffxi_hide_ui,"`synthesis` with an index | synthesis with the crystal at that inventory index: `tskill1`, with `inventor` listing what can go in and `iteminfo`, as using the crystal from the main menu's Items opens them |"
+inventor,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+item4inf,CatsAndBoats_VanaCore,"itemdetails.move/.x/.y every item description (""iteminfo"", ""item4inf""... ""itemx12i""): X and Y its top left; off, it"
+item4inf,CatsAndBoats_VanaCore,"more lines, ""item4inf"" ... ""item12in"", and those that grow up from their bottom, ""itemxinf"", ""itemx4in"" ...), X and"
+item5inf,,
+item6inf,,
+item7inf,,
+item8inf,,
+item9inf,,
+itemctrl,hide_ui window list,item count entry
+itemctrl,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+itemctrl,genoxd_ffxi_hide_ui,"[Numbers](#numbers) | `moneyctr`, `itemctrl` |"
+itemctrl,genoxd_ffxi_hide_ui,`moneyctr` asks for an amount of gil and `itemctrl` for a number of items. The
+itemctrl,genoxd_ffxi_hide_ui,"local n = ui:options('itemctrl')  -- {name, id, value, min, max, item, blocked}"
+iteminfo,hide_ui window list,item description
+iteminfo,genoxd_ffxi_hide_ui,"- `iteminfo`, an item's description"
+iteminfo,genoxd_ffxi_hide_ui,"- `iteminfo` and `itemxinf`, the item descriptions, 3 to 12"
+iteminfo,genoxd_ffxi_hide_ui,"- `'frame'`, the item descriptions `iteminfo` and `itemxinf`: the game sizes"
+iteminfo,genoxd_ffxi_hide_ui,"ui:open('iteminfo', {bag = 'inventory', slot = 5})"
+itemxinf,hide_ui window list,"item description, extended"
+itemxinf,genoxd_ffxi_hide_ui,"- `iteminfo` and `itemxinf`, the item descriptions, 3 to 12"
+itemxinf,genoxd_ffxi_hide_ui,"- `'frame'`, the item descriptions `iteminfo` and `itemxinf`: the game sizes"
+itemxinf,genoxd_ffxi_hide_ui,"`itemxinf` | `open('itemxinf', item)` | as for `iteminfo`: the compare option's panel for the piece you wear, as the inventory's cursor opens it beside the equipment and the inventory. `itemyinf`, which opens with it, is held off | required"
+itemxinf,genoxd_ffxi_hide_ui,- `iteminfo` and `itemxinf` for an empty slot or one past the bag's size
+itemyinf,genoxd_ffxi_hide_ui,"`itemxinf` | `open('itemxinf', item)` | as for `iteminfo`: the compare option's panel for the piece you wear, as the inventory's cursor opens it beside the equipment and the inventory. `itemyinf`, which opens with it, is held off | required"
+itemyinf,genoxd_ffxi_hide_ui,"`compare` with an item | the compare option's two panels, `itemxinf` and `itemyinf`, for an item given as `iteminfo` takes one. `iteminfo` must be open. |"
+itemyinf,genoxd_ffxi_hide_ui,`itemyinf` |  |
+itmsort2,hide_ui window list,item sort menu
+itmsort2,genoxd_ffxi_hide_ui,"`itmsortw`, `itmsort2` | `inventor`, `bank` |"
+itmsort2,genoxd_ffxi_hide_ui,"- `inventor` closes `itmsortw`, `itmsort2` and `iuse`"
+itmsort2,genoxd_ffxi_hide_ui,`itmsort2` | item sort menu |
+itmsort2,CatsAndBoats_VanaCore,"one the keys go to. Hooked for good, recording or not: an Options box (the Items list's ""itmsort2"", the Magic list's"
+itmsortw,hide_ui window list,storage sort menu
+itmsortw,genoxd_ffxi_hide_ui,"`itmsortw`, `itmsort2` | `inventor`, `bank` |"
+itmsortw,genoxd_ffxi_hide_ui,"- `inventor` closes `itmsortw`, `itmsort2` and `iuse`"
+itmsortw,genoxd_ffxi_hide_ui,`itmsortw` | storage sort menu |
+itmsortw,CatsAndBoats_VanaCore,"`sortmenu` (the lists' Options boxes, `mgcsortw`, `abisortw`, `itmsortw`, ...), `sortconfirm` (their Auto's Yes/No, `sortyn`, laid out at 384, 124 on the right; not a follower), `fulllog` (the chat maximized; `kHeight`),"
+itmstora,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+itmstora,genoxd_ffxi_hide_ui,`itmstora` |  |
+itmstora,CatsAndBoats_VanaCore,"inventor"", ""mnstorag"", ""itmstora"", ""bank"") has the names printed in it taken, and the Equipment window (""menu    equip   "")"
+itmstora,CatsAndBoats_VanaCore,"storagemenu.move/.x/.y the bags list Equipment and Items open beside them (""mnstorag"", ""itmstora""): X its right"
+iuse,genoxd_ffxi_hide_ui,`iuse` | `inventor` |
+iuse,genoxd_ffxi_hide_ui,"- `inventor` closes `itmsortw`, `itmsort2` and `iuse`"
+iuse,genoxd_ffxi_hide_ui,`iuse` |  |
+jbpcat,hide_ui window list,job points: one job's categories
+jbpcat,genoxd_ffxi_hide_ui,"ui:open('jbpcat', 'thf')                 -- a window that takes an argument: thief's Job Points"
+jbpcat,genoxd_ffxi_hide_ui,"`jbpcat` | `open('jbpcat', job)` | a job by its three letters, `'war'` to `'run'`, or Windower's job id, 1 to 22: that job's Job Points categories | required |"
+jbpcat,genoxd_ffxi_hide_ui,"- `jbpcat` for a job under level 99, which the Job Points list does not"
+jbpcat,genoxd_ffxi_hide_ui,`jbpcat` | job points: one job's categories |
+jobchang,hide_ui window list,job change menu
+jobchang,xihq,"(""jobchang"", then the job list ""jobcsel"") and Delivery Box (""mogpost"": Receive / Send). The game's own menus"
+jobchang,xihq,"- ""myroom"" (handler 0x146860): row 1 opens ""storage"", 2 ""mogpost"" (Delivery Box), 3 ""jobchang"","
+jobchang,xihq,"- ""jobchang"" (0x146DD0): row 1 Main Job, 2 Support Job, both opening ""jobcsel"" (or ""jobcselu""), whose rows"
+jobchang,xihq,"2 ""mogpost"", 3 ""jobchang""."
+jobcsel,xihq,"(""jobchang"", then the job list ""jobcsel"") and Delivery Box (""mogpost"": Receive / Send). The game's own menus"
+jobcsel,xihq,"- ""jobchang"" (0x146DD0): row 1 Main Job, 2 Support Job, both opening ""jobcsel"" (or ""jobcselu""), whose rows"
+jobcsel,genoxd_ffxi_hide_ui,- `jobcsel` is the job list `jobcselu` on a Japanese client.
+jobcsel,genoxd_ffxi_hide_ui,"`jobcsel` | another name of `jobcselu`, the job list on a Japanese client |"
+jobcselu,hide_ui window list,job selection list
+jobcselu,xihq,"- ""jobchang"" (0x146DD0): row 1 Main Job, 2 Support Job, both opening ""jobcsel"" (or ""jobcselu""), whose rows"
+jobcselu,genoxd_ffxi_hide_ui,- `jobcsel` is the job list `jobcselu` on a Japanese client.
+jobcselu,genoxd_ffxi_hide_ui,"`jobcselu` | `open('jobcselu', which)` | `'main'` or `'support'`: the job list for changing that job. A job picked in it changes your job | required |"
+jobcselu,genoxd_ffxi_hide_ui,"- `jobcselu`, and `mogpost` with `'nomad'`, outside the Mog House and the"
+joblevel,hide_ui window list,job levels (status menu)
+joblevel,genoxd_ffxi_hide_ui,`joblevel` | job levels (status menu) |
+k1assign,genoxd_ffxi_hide_ui,"they close: `cfilter`, `fxfilter`, `conf11s`, `k1assign` and `k2assign`."
+k1assign,genoxd_ffxi_hide_ui,"`k1assign` | key assignments, the `key1_` settings |"
+k1assign,genoxd_ffxi_hide_ui,`key1_move_up` | key | 0 to 255 | 17 (W) | `k1assign` |  |
+k1assign,genoxd_ffxi_hide_ui,`key1_move_down` | key | 0 to 255 | 31 (S) | `k1assign` |  |
+k2assign,genoxd_ffxi_hide_ui,"they close: `cfilter`, `fxfilter`, `conf11s`, `k1assign` and `k2assign`."
+k2assign,genoxd_ffxi_hide_ui,"`k2assign` | key assignments, the `key2_` settings |"
+k2assign,genoxd_ffxi_hide_ui,`key2_attack` | key | 0 to 255 | 30 (A) | `k2assign` |  |
+k2assign,genoxd_ffxi_hide_ui,`key2_items` | key | 0 to 255 | 23 (I) | `k2assign` |  |
+key1top,,
+key1topu,,
+key2top,xikit docs,"`TextInputFiles_FindShapeKey2Top` | 0x10192380 | 49 | yes | - | Stores its argument and looks up the 'key2top' menu shape, keeping the result at +0x14. | medium |"
+key2top,xikit docs,"`TextInputFiles_CtorVt103369A0` | 0x10192E50 | 66 | yes | - | Constructor of the object with vtable 0x103369A0, which holds the 'key2top' menu shape. | high |"
+keylayou,genoxd_ffxi_hide_ui,`keylayou` |  |
+keylayou,xikit docs,"- [TextInputFiles](functions/TextInputFiles.md): 543 functions. FsTextInput_* (37), FsWordCompletion_* (24), FsLogPage_*, File_* and FileMng, Config_*, Event_Wait / Signal, the menus ""keylayou"", ""macro"", the command ""/say "" (an address rang"
+keylayou,xikit docs,"Why the file has this name (data/unit_names.json): FsTextInput_* (37), FsWordCompletion_* (24), FsLogPage_*, File_* and FileMng, Config_*, Event_Wait / Signal, the menus ""keylayou"", ""macro"", the command ""/say "" (an address range between two"
+keypad,genoxd_ffxi_hide_ui,`keypad` |  |
+keypad2,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+keypad2,genoxd_ffxi_hide_ui,`keypad2` |  |
+keypad3,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+keypad3,genoxd_ffxi_hide_ui,`keypad3` |  |
+keypadus,genoxd_ffxi_hide_ui,`keypadus` |  |
+keyselec,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+keyselec,genoxd_ffxi_hide_ui,`keyselec` |  |
+keytops3,CatsAndBoats_VanaCore,"The macro bar's keys: each a shape of the ""menu    keytops3"" set (ROM\119\51.DAT, its shapes 155 to 174: the key's square,"
+keytops3,CatsAndBoats_VanaCore,"A key is one of the window's buttons, a shape of the ""menu    keytops3"" set (its 120 to 129 Ctrl1 to Ctrl0, 130 to 139 Alt1"
+level,hide_ui window list,a status menu screen
+level,genoxd_ffxi_hide_ui,"`instincts` | Monstrosity's instincts: `mp_stat`, `level`, `mp_cstm` and `mp_mncst`, as the main menu's equipment row opens them in Monstrosity. Outside Monstrosity it is refused. |"
+level,genoxd_ffxi_hide_ui,"`status` | the Status screen: `persona` in the Status row's layout, which opens `level` and `statcom2` with it; in Monstrosity `mp_stat`, which opens them in turn, as the main menu's Status row opens them there |"
+level,genoxd_ffxi_hide_ui,- `level` is 0 at the top of the list; inside a region it is that region
+level,genoxd_ffxi_hide_ui,`level` | a status menu screen |
+levelsyn,genoxd_ffxi_hide_ui,`levelsyn` |  |
+levmeri2,hide_ui window list,job points (status menu)
+levmeri2,genoxd_ffxi_hide_ui,`levmeri2` | `merit2ca` |
+levmeri2,genoxd_ffxi_hide_ui,"- `meritcat` closes `meritinf`, and `merit2ca` closes `levmeri2`"
+levmeri2,genoxd_ffxi_hide_ui,`levmeri2` | job points (status menu) |
+levmerit,hide_ui window list,merit points (status menu)
+levmerit,genoxd_ffxi_hide_ui,`levmerit` | merit points (status menu) |
+levmerit,CatsAndBoats_VanaCore,"until they were asked for apart (2026-11-08). The HUD's Merit Points (""levmerit"") stays General's."
+link1,hide_ui window list,linkshell: name it or dispose of it
+link1,genoxd_ffxi_hide_ui,"`link1` to `link4`, `link13`, `lscswin` | `link5` |"
+link1,genoxd_ffxi_hide_ui,`link1` | linkshell: name it or dispose of it |
+link1,CatsAndBoats_VanaCore,"(hudwin_windows.hpp's kFollow windows; Linkshell's ""lscswin"" and ""link1"" ... ""link13"","
+link10,hide_ui window list,linkshell member: send a tell
+link10,genoxd_ffxi_hide_ui,`link7` to `link10` | `link12` |
+link10,genoxd_ffxi_hide_ui,`link10` | linkshell member: send a tell |
+link11,hide_ui window list,linkshell: name and color
+link11,genoxd_ffxi_hide_ui,"`comment`, `scname`, `link11` | nothing waits: the message, the search or the linkshell does not happen |"
+link11,genoxd_ffxi_hide_ui,"[Text](#text) | `passinpu`, `stringdl`, `scname`, `msgline`, `comment`, `link11` |"
+link11,genoxd_ffxi_hide_ui,"`link11`, a new linkshell in the row selected in `link5` | `{name = 'MyShell', color = {r, g, b}}`: a name of 1 to 19 letters, A to Z, and each of `r`, `g` and `b` 0 to 15. Without `color`, the window keeps its own | backs out to `link6` |"
+link11,genoxd_ffxi_hide_ui,"`link11` | `{max_length, text, color}`, `text` the name it holds and `color` `{r, g, b}` |"
+link12,hide_ui window list,linkshell member list
+link12,genoxd_ffxi_hide_ui,`link7` to `link10` | `link12` |
+link12,genoxd_ffxi_hide_ui,- `link5` and `link12` close their submenus
+link12,genoxd_ffxi_hide_ui,`link12` | linkshell member list |
+link13,hide_ui window list,linkshell item: activate or dispose
+link13,genoxd_ffxi_hide_ui,"`link1` to `link4`, `link13`, `lscswin` | `link5` |"
+link13,genoxd_ffxi_hide_ui,`link13` | linkshell item: activate or dispose |
+link13,CatsAndBoats_VanaCore,"(hudwin_windows.hpp's kFollow windows; Linkshell's ""lscswin"" and ""link1"" ... ""link13"","
+link2,hide_ui window list,"linkshell: members, activate, create a linkpearl"
+link2,genoxd_ffxi_hide_ui,"`link2` | linkshell: members, activate, create a linkpearl |"
+link3,genoxd_ffxi_hide_ui,`link3` |  |
+link4,genoxd_ffxi_hide_ui,"`link1` to `link4`, `link13`, `lscswin` | `link5` |"
+link4,genoxd_ffxi_hide_ui,`link4` |  |
+link5,hide_ui window list,"linkshell list (main menu, and the NPC prompt)"
+link5,genoxd_ffxi_hide_ui,"`passinpu`, `link5`, `arealist` | the NPC's script waits until you `answer` or `cancel` it by name. Watch for its `blocked` event; it does not appear in [`pending()`](#questions-with-no-window) |"
+link5,genoxd_ffxi_hide_ui,"`linkshell` | the linkshell list, `link5` with its info panel `link6`, as the main menu's linkshell row opens it. The row first checks what you are doing, and refuses as the row does. |"
+link5,genoxd_ffxi_hide_ui,"`link1` to `link4`, `link13`, `lscswin` | `link5` |"
+link5,genoxd_ffxi_hide_ui,"closes like any window. `link5` showing your linkshells is one, and closing"
+link6,genoxd_ffxi_hide_ui,"`linkshell` | the linkshell list, `link5` with its info panel `link6`, as the main menu's linkshell row opens it. The row first checks what you are doing, and refuses as the row does. |"
+link6,genoxd_ffxi_hide_ui,"it takes `link6` and the action menus with it, as Escape does."
+link6,genoxd_ffxi_hide_ui,"`link11`, a new linkshell in the row selected in `link5` | `{name = 'MyShell', color = {r, g, b}}`: a name of 1 to 19 letters, A to Z, and each of `r`, `g` and `b` 0 to 15. Without `color`, the window keeps its own | backs out to `link6` |"
+link6,genoxd_ffxi_hide_ui,`link6` |  |
+link7,genoxd_ffxi_hide_ui,`link7` to `link10` | `link12` |
+link7,genoxd_ffxi_hide_ui,`link7` |  |
+link8,genoxd_ffxi_hide_ui,`link8` |  |
+link9,genoxd_ffxi_hide_ui,`link9` |  |
+lnowin,genoxd_ffxi_hide_ui,`lnowin` | `loot` |
+lnowin,genoxd_ffxi_hide_ui,`lnowin` |  |
+lobbyps2,relliko_hifixi,"'lobbyps2' draw with whatever factors the last draw left (11F300's default); recorded at the device, they come out as"
+lobbywin,xikit docs,"- [LobbyUi](functions/LobbyUi.md): 17 functions. Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the original"
+lobbywin,xikit docs,"Why the file has this name (data/unit_names.json): Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the origin"
+lobbywin,relliko_hifixi,"captures. Known from the code: the lobby's unimplemented PS2 blends (1,2,0,0) and (1,2,0,2) of 'menu lobbywin' /"
+loby1win,genoxd_ffxi_hide_ui,`loby1win` |  |
+loby2win,genoxd_ffxi_hide_ui,`loby2win` |  |
+loby2win,CatsAndBoats_VanaCore,"lobby menu   ""menu    loby2win""  CIwLobbyMenu: flag +0x1C, button +0x18 (0 Select Character), +0x20 on per button"
+lobycwin,genoxd_ffxi_hide_ui,`lobycwin` |  |
+lobyhelp,genoxd_ffxi_hide_ui,`lobyhelp` |  |
+lobyhelp,xikit docs,"- [LobbyUi](functions/LobbyUi.md): 17 functions. Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the original"
+lobyhelp,xikit docs,"Why the file has this name (data/unit_names.json): Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the origin"
+logwin2,hide_ui window list,second chat log
+logwin2,genoxd_ffxi_hide_ui,second chat log `logwin2` and the party list `partywin`. You still pass the
+logwin2,genoxd_ffxi_hide_ui,`logwin2` | second chat log |
+logwindo,hide_ui window list,chat log
+logwindo,genoxd_ffxi_hide_ui,"- `logwindo`, the chat log"
+logwindo,genoxd_ffxi_hide_ui,"`chat_log` | `logwindo` | the chat log, the menus that open above it, and the `party_list` group |"
+logwindo,genoxd_ffxi_hide_ui,"Three windows grow upward from a fixed bottom: the chat log `logwindo`, the"
+logwindo,genoxd_ffxi_hide_ui,"ui:open('logwindo')                      -- the chat log, through the game's own open"
+loot,xihq,Its menus: the list (loot) and its Lot / Pass box (lootope). With XIHQ on they're never drawn (modules/ui
+loot,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+loot,genoxd_ffxi_hide_ui,`lnowin` | `loot` |
+loot,genoxd_ffxi_hide_ui,`loot` |  |
+lootope,xihq,Its menus: the list (loot) and its Lot / Pass box (lootope). With XIHQ on they're never drawn (modules/ui
+lootope,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+lootope,genoxd_ffxi_hide_ui,`lootope` |  |
+lscswin,genoxd_ffxi_hide_ui,"`link1` to `link4`, `link13`, `lscswin` | `link5` |"
+lscswin,genoxd_ffxi_hide_ui,`lscswin` |  |
+lscswin,CatsAndBoats_VanaCore,"(hudwin_windows.hpp's kFollow windows; Linkshell's ""lscswin"" and ""link1"" ... ""link13"","
+macro,hide_ui window list,macro editor
+macro,xihq,"{ actionType = 'ma' | 'ja' | 'ws' | 'pet' | 'item' | 'equip' | 'macro', action = name, target, macroText,"
+macro,xihq,"An XIHQ slot for an XIUI one: { kind, id, name } or { kind = 'macro', text, name } (made into a macro on"
+macro,xihq,"Every macro of its own lines in XIUI's palettes (macroDB), on a bar or not: { { kind = 'macro', name, text,"
+macro,xihq,"- A press goes through `game.use` (`kind = 'macro'`). That checks `macroBlocked` (MP, TP, cooldown, and with"
+magic,hide_ui window list,spell list
+magic,genoxd_ffxi_hide_ui,"ui:open_set('magic', 'white_magic')      -- the list with its sort window and its detail pane"
+magic,genoxd_ffxi_hide_ui,"ui:open('magic', 4)                      -- ninjutsu"
+magic,genoxd_ffxi_hide_ui,`magic` with a list | the list with its sort window `mgcsortw` (`blusortw` for `blue_magic`) and its detail pane `subwindo` |
+magic,genoxd_ffxi_hide_ui,"`mgcsortw`, `blusortw` | `magic` |"
+magico2w,,
+magiconw,,
+magselec,genoxd_ffxi_hide_ui,`magselec` |  |
+magselec,CatsAndBoats_VanaCore,"lists it opens beside it, ""magselec"", ""abiselec"", ""mp_abisc""): its buttons' labels (Attack, Magic),"
+magselec,CatsAndBoats_VanaCore,"Menu tab), and for the Action Menu and its Magic and Abilities lists (""playermo"", ""mp_pmode"", ""magselec"", ""abiselec"","
+map0,hide_ui window list,map menu
+map0,genoxd_ffxi_hide_ui,"`map` | the map, `map0` in its frame `mapframe`, as the main menu's map row opens it |"
+map0,genoxd_ffxi_hide_ui,"`mapv3`, `scanlist` | `map0` |"
+map0,genoxd_ffxi_hide_ui,"`map0`, `mapframe` | the map's menu and its frame open only together | `open_set('map')` |"
+map0,genoxd_ffxi_hide_ui,- Closing `map0` closes the map as Escape does: the map's other windows close
+mapframe,hide_ui window list,frame of the map window
+mapframe,genoxd_ffxi_hide_ui,"`map` | the map, `map0` in its frame `mapframe`, as the main menu's map row opens it |"
+mapframe,genoxd_ffxi_hide_ui,"`map0`, `mapframe` | the map's menu and its frame open only together | `open_set('map')` |"
+mapframe,genoxd_ffxi_hide_ui,"with it, and its frame, `mapframe`, fades out and closes."
+mapframe,genoxd_ffxi_hide_ui,`mapframe` | frame of the map window |
+maplist,hide_ui window list,map list (other areas)
+maplist,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+maplist,genoxd_ffxi_hide_ui,"- the map windows, except the list `maplist`"
+maplist,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+maplist,genoxd_ffxi_hide_ui,"`evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor` and `msgline`."
+mapscan,hide_ui window list,wide scan actions
+mapscan,genoxd_ffxi_hide_ui,`mapscan` | `scanlist` |
+mapscan,genoxd_ffxi_hide_ui,- `scanlist` closes `mapscan`
+mapscan,genoxd_ffxi_hide_ui,`mapscan` | wide scan actions |
+mapscan,CatsAndBoats_VanaCore,"mapcontrols.move/.x/.y the map's controls (Markers, Wide Scan, Change Map: ""map0"", and ""mapscan"", ""mapv1"", ""mapv3"" in"
+mapv2,hide_ui window list,map marker actions
+mapv2,genoxd_ffxi_hide_ui,`mapv2` | `mapv3` |
+mapv2,genoxd_ffxi_hide_ui,`mapv2` | map marker actions |
+mapv2,CatsAndBoats_VanaCore,"Wide Scan's list `mapv2` and the markers list `maplist` are placed elsewhere and left to the game), and the Mog House's Change Jobs list `jobchange` (`jobcselu`, laid out over the chat like the Action menu's lists, so the Interaction Menu's"
+mapv3,hide_ui window list,map marker list
+mapv3,genoxd_ffxi_hide_ui,"`mapv3`, `scanlist` | `map0` |"
+mapv3,genoxd_ffxi_hide_ui,`mapv2` | `mapv3` |
+mapv3,genoxd_ffxi_hide_ui,`mapv3` | map marker list |
+mapv3,CatsAndBoats_VanaCore,"mapcontrols.move/.x/.y the map's controls (Markers, Wide Scan, Change Map: ""map0"", and ""mapscan"", ""mapv1"", ""mapv3"" in"
+masterle,genoxd_ffxi_hide_ui,`masterle` |  |
+mcr1edit,genoxd_ffxi_hide_ui,- `mcr1edlo` and `mcr2edlo` are the macro palettes `mcr1edit` and `mcr2edit`
+mcr1edit,genoxd_ffxi_hide_ui,"`macros` | the macro editor on the macro set your keys use now: `mcrbedit`, `mcr1edit` and `mcr2edit`, as the macro set menu's edit row opens it |"
+mcr1edit,genoxd_ffxi_hide_ui,"`mcrbedit` | `mcr1edit`, `mcr2edit` |"
+mcr1edit,genoxd_ffxi_hide_ui,"`mcr1edit`, `mcr2edit` | the game runs the three palette windows as one | `open_set('macros')` |"
+mcr1edlo,genoxd_ffxi_hide_ui,- `mcr1edlo` and `mcr2edlo` are the macro palettes `mcr1edit` and `mcr2edit`
+mcr1edlo,genoxd_ffxi_hide_ui,"`mcr1edlo` | another name of `mcr1edit`, in its other layout |"
+mcr1edlo,CatsAndBoats_VanaCore,"""mcr1edlo"" / ""mcr2edlo""; 0x101A3407 and 0x101A3AEA in the 2025-12-26 FFXiMain.dll, read live 2026-11-14), after the test of"
+mcr1edlo,CatsAndBoats_VanaCore,"Edit Macro edits it (""mcr2edit"" under ""mcr1edit"", the long bar's ""mcr2edlo"" under ""mcr1edlo""; macroedit). The game opens"
+mcr1long,genoxd_ffxi_hide_ui,`mcr1long` |  |
+mcr1long,CatsAndBoats_VanaCore,"""mcr2pall""; ""mcr1long"", ""mcr2long"" the wider one) is macrobar.font's: its keys' labels, kKeytopDigits. Its macros' names are"
+mcr1long,CatsAndBoats_VanaCore,"The bar's palettes (""menu    mcr1pall"", ""mcr2pall"", the long bar's ""mcr1long"", ""mcr2long"") and the rows Macros > Edit shows"
+mcr1long,CatsAndBoats_VanaCore,"Either palette is a window of the menu manager, its layout named ""menu    mcr1pall"" / ""mcr2pall"", or ""mcr1long"" /"
+mcr1pall,hide_ui window list,Ctrl macro bar
+mcr1pall,genoxd_ffxi_hide_ui,"`mcr1pall` and `mcr2pall`, the Ctrl and Alt macro bars | the bar no longer shows; for the keys themselves, see [Macro keys](#macro-keys) |"
+mcr1pall,genoxd_ffxi_hide_ui,`mcr1pall` | Ctrl macro bar |
+mcr1pall,CatsAndBoats_VanaCore,"asked for apart. Its list of what fits a slot is Items' own list (""inventor""), the item lists'. The macro bar (""mcr1pall"","
+mcr1pall,CatsAndBoats_VanaCore,"bar that comes up on Ctrl or Alt: FsMPaletteOne and FsMPaletteTwo, ""menu    mcr1pall"" / ""mcr2pall""), no event (a"
+mcr2edit,genoxd_ffxi_hide_ui,- `mcr1edlo` and `mcr2edlo` are the macro palettes `mcr1edit` and `mcr2edit`
+mcr2edit,genoxd_ffxi_hide_ui,"`macros` | the macro editor on the macro set your keys use now: `mcrbedit`, `mcr1edit` and `mcr2edit`, as the macro set menu's edit row opens it |"
+mcr2edit,genoxd_ffxi_hide_ui,"`mcrbedit` | `mcr1edit`, `mcr2edit` |"
+mcr2edit,genoxd_ffxi_hide_ui,"`mcr1edit`, `mcr2edit` | the game runs the three palette windows as one | `open_set('macros')` |"
+mcr2edlo,genoxd_ffxi_hide_ui,- `mcr1edlo` and `mcr2edlo` are the macro palettes `mcr1edit` and `mcr2edit`
+mcr2edlo,genoxd_ffxi_hide_ui,"`mcr2edlo` | another name of `mcr2edit`, in its other layout |"
+mcr2edlo,CatsAndBoats_VanaCore,"""mcr1edlo"" / ""mcr2edlo""; 0x101A3407 and 0x101A3AEA in the 2025-12-26 FFXiMain.dll, read live 2026-11-14), after the test of"
+mcr2edlo,CatsAndBoats_VanaCore,"Edit Macro edits it (""mcr2edit"" under ""mcr1edit"", the long bar's ""mcr2edlo"" under ""mcr1edlo""; macroedit). The game opens"
+mcr2long,genoxd_ffxi_hide_ui,`mcr2long` |  |
+mcr2long,CatsAndBoats_VanaCore,"""mcr2pall""; ""mcr1long"", ""mcr2long"" the wider one) is macrobar.font's: its keys' labels, kKeytopDigits. Its macros' names are"
+mcr2long,CatsAndBoats_VanaCore,"The bar's palettes (""menu    mcr1pall"", ""mcr2pall"", the long bar's ""mcr1long"", ""mcr2long"") and the rows Macros > Edit shows"
+mcr2long,CatsAndBoats_VanaCore,"""mcr2long"" (the manager's name resolver swaps them by a setting): 16 characters at the layout's +0x46, a window's +4"
+mcr2pall,hide_ui window list,Alt macro bar
+mcr2pall,genoxd_ffxi_hide_ui,"`mcr1pall` and `mcr2pall`, the Ctrl and Alt macro bars | the bar no longer shows; for the keys themselves, see [Macro keys](#macro-keys) |"
+mcr2pall,genoxd_ffxi_hide_ui,`mcr2pall` | Alt macro bar |
+mcr2pall,CatsAndBoats_VanaCore,"""mcr2pall""; ""mcr1long"", ""mcr2long"" the wider one) is macrobar.font's: its keys' labels, kKeytopDigits. Its macros' names are"
+mcr2pall,CatsAndBoats_VanaCore,"bar that comes up on Ctrl or Alt: FsMPaletteOne and FsMPaletteTwo, ""menu    mcr1pall"" / ""mcr2pall""), no event (a"
+mcralpha,,
+mcrbedit,hide_ui window list,macro button edit
+mcrbedit,genoxd_ffxi_hide_ui,"`macros` | the macro editor on the macro set your keys use now: `mcrbedit`, `mcr1edit` and `mcr2edit`, as the macro set menu's edit row opens it |"
+mcrbedit,genoxd_ffxi_hide_ui,"`mcrbedit` | `mcr1edit`, `mcr2edit` |"
+mcrbedit,genoxd_ffxi_hide_ui,"palette does: `mcrbedit`, `mcr1edit` and `mcr2edit` close together, and"
+mcrbedit,genoxd_ffxi_hide_ui,`mcrbedit` | macro button edit |
+mcres20,hide_ui window list,equipment set list
+mcres20,genoxd_ffxi_hide_ui,`mcresmn` | `mcres20` |
+mcres20,genoxd_ffxi_hide_ui,`mcres20` | equipment set list |
+mcres20,CatsAndBoats_VanaCore,"opens in its place, ""mcrselec"", ""mcres20"", ""mcrmogc"")"
+mcres20,CatsAndBoats_VanaCore,"`mogcont`), `bazaarmenu` (`bazaar`), `macromenu` (`mcrmenu`, `mcrselec`, `mcres20`, `mcrmogc`; the books' Options popup"
+mcresed,hide_ui window list,equipment set editor
+mcresed,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+mcresed,genoxd_ffxi_hide_ui,`mcrmogc` | `mcresed` |
+mcresed,genoxd_ffxi_hide_ui,`mcresed` | equipment set editor |
+mcresmn,hide_ui window list,equipment set menu
+mcresmn,genoxd_ffxi_hide_ui,`mcresmn` | `mcres20` |
+mcresmn,genoxd_ffxi_hide_ui,`mcresmn` | equipment set menu |
+mcresmn,CatsAndBoats_VanaCore,"[client] macrooptions.equipfirst: an equip set's options box (Macros > Edit Equip. Set, a set chosen: ""menu    mcresmn"","
+mcresmn,CatsAndBoats_VanaCore,"(the equip sets' Name, Equipment, ... Back, ""menu    mcresmn"", by 0x101A5A40; a macro book's, ""menu    mcrselop"", by"
+mcrledit,hide_ui window list,macro line edit
+mcrledit,genoxd_ffxi_hide_ui,"`macro` | `open('macro', {palette = 'ctrl', row = 3})` | `'ctrl'` or `'alt'`, and 1 to 10: the editor of that macro, in the macro set your keys use now. If you name the palette that is not up, the game's palette switch runs first, as Left o"
+mcrledit,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+mcrledit,genoxd_ffxi_hide_ui,`mcrledit` | macro line edit |
+mcrledit,CatsAndBoats_VanaCore,"editor's ""mcrledit""): X its right edge, Y its top; off, where the game puts it"
+mcrmenu,hide_ui window list,macro menu
+mcrmenu,genoxd_ffxi_hide_ui,`mcrmenu` | macro menu |
+mcrmenu,CatsAndBoats_VanaCore,"""bazaar"", ""mcrmenu""..., ""configwi"")"
+mcrmenu,CatsAndBoats_VanaCore,"Edit Comment: ""bazaar"") and Macros' (Edit Macro, Edit Equip Set: ""mcrmenu"", and the books' and equip sets' lists it"
+mcrmenu,CatsAndBoats_VanaCore,"`mogcont`), `bazaarmenu` (`bazaar`), `macromenu` (`mcrmenu`, `mcrselec`, `mcres20`, `mcrmogc`; the books' Options popup"
+mcrmogc,hide_ui window list,"storage selector (inventory, Mog Safe, ...)"
+mcrmogc,genoxd_ffxi_hide_ui,`mcrmogc` | `mcresed` |
+mcrmogc,genoxd_ffxi_hide_ui,"`mcrmogc` | storage selector (inventory, Mog Safe, ...) |"
+mcrmogc,CatsAndBoats_VanaCore,"opens in its place, ""mcrselec"", ""mcres20"", ""mcrmogc"")"
+mcrmogc,CatsAndBoats_VanaCore,"`mogcont`), `bazaarmenu` (`bazaar`), `macromenu` (`mcrmenu`, `mcrselec`, `mcres20`, `mcrmogc`; the books' Options popup"
+mcrselec,hide_ui window list,macro palette selection
+mcrselec,genoxd_ffxi_hide_ui,`mcrselop` | `mcrselec` |
+mcrselec,genoxd_ffxi_hide_ui,`mcrselec` | macro palette selection |
+mcrselec,CatsAndBoats_VanaCore,"opens in its place, ""mcrselec"", ""mcres20"", ""mcrmogc"")"
+mcrselec,CatsAndBoats_VanaCore,"`mogcont`), `bazaarmenu` (`bazaar`), `macromenu` (`mcrmenu`, `mcrselec`, `mcres20`, `mcrmogc`; the books' Options popup"
+mcrselop,hide_ui window list,macro book options
+mcrselop,genoxd_ffxi_hide_ui,`mcrselop` | `mcrselec` |
+mcrselop,genoxd_ffxi_hide_ui,`mcrselop` | macro book options |
+mcrselop,CatsAndBoats_VanaCore,"(the equip sets' Name, Equipment, ... Back, ""menu    mcresmn"", by 0x101A5A40; a macro book's, ""menu    mcrselop"", by"
+mcrselop,CatsAndBoats_VanaCore,"macrooptions.move/.x/.y the box an equip set's or a macro book's row opens beside its list (""mcresmn"", ""mcrselop""):"
+menuwind,hide_ui window list,main menu
+menuwind,genoxd_ffxi_hide_ui,`menuwind` | main menu |
+menuwind,CatsAndBoats_VanaCore,"layout's name (""configwi"", ""menuwind"": drawn into nothing, the mouse no longer picks its rows). hidden 0: drawn"
+menuwind,CatsAndBoats_VanaCore,"their ""menu    "" (""menuwind"", as menu_open gives them), an alias (""main_menu"": both pages; ""party_menu""; ""config_menu"")"
+menuwind,CatsAndBoats_VanaCore,"gameui.native_on(menus, event, items, swallow): a trigger on the game's menus: `menus` a name ('menuwind', 'main_menu',"
+merit1,hide_ui window list,merit points menu
+merit1,genoxd_ffxi_hide_ui,`merit1` | merit points menu |
+merit1,CatsAndBoats_VanaCore,"""menu    merit1"" ... ""meritcat"", ""meritinf""), their buttons and labels still their window's area's;"
+merit1,CatsAndBoats_VanaCore,"Switch (""merit1"", ""merit2"", ""merit3""), its list of merits (""meritcat"") and its points box (""meritinf""), all General's text"
+merit1,CatsAndBoats_VanaCore,"""merit1""...): X its right edge, Y its top; off, it goes with the main menu."
+merit2,hide_ui window list,experience or limit points mode
+merit2,genoxd_ffxi_hide_ui,`merit2` | experience or limit points mode |
+merit2,CatsAndBoats_VanaCore,"Switch (""merit1"", ""merit2"", ""merit3""), its list of merits (""meritcat"") and its points box (""meritinf""), all General's text"
+merit2,CatsAndBoats_VanaCore,"(Categories, Mode Switch: ""merit1"", its page table at 0x1036F6C0, and its ""merit2"", ""merit3""). Out of the table,"
+merit2ca,hide_ui window list,job points: job list
+merit2ca,genoxd_ffxi_hide_ui,`levmeri2` | `merit2ca` |
+merit2ca,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+merit2ca,genoxd_ffxi_hide_ui,"- `meritcat` closes `meritinf`, and `merit2ca` closes `levmeri2`"
+merit2ca,genoxd_ffxi_hide_ui,`merit2ca` | job points: job list |
+merit3,hide_ui window list,merit point adjust menu
+merit3,genoxd_ffxi_hide_ui,"`merit3`, `meritinf` | `meritcat` |"
+merit3,genoxd_ffxi_hide_ui,`merit3` | merit point adjust menu |
+merit3,CatsAndBoats_VanaCore,"Switch (""merit1"", ""merit2"", ""merit3""), its list of merits (""meritcat"") and its points box (""meritinf""), all General's text"
+merit3,CatsAndBoats_VanaCore,"(Categories, Mode Switch: ""merit1"", its page table at 0x1036F6C0, and its ""merit2"", ""merit3""). Out of the table,"
+meritcat,hide_ui window list,merit point categories
+meritcat,genoxd_ffxi_hide_ui,"`merit3`, `meritinf` | `meritcat` |"
+meritcat,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+meritcat,genoxd_ffxi_hide_ui,"- `meritcat` closes `meritinf`, and `merit2ca` closes `levmeri2`"
+meritcat,genoxd_ffxi_hide_ui,`meritcat` | merit point categories |
+meritinf,hide_ui window list,merit points info
+meritinf,genoxd_ffxi_hide_ui,"`merit3`, `meritinf` | `meritcat` |"
+meritinf,genoxd_ffxi_hide_ui,"- `meritcat` closes `meritinf`, and `merit2ca` closes `levmeri2`"
+meritinf,genoxd_ffxi_hide_ui,`meritinf` | merit points info |
+meritinf,CatsAndBoats_VanaCore,"""menu    merit1"" ... ""meritcat"", ""meritinf""), their buttons and labels still their window's area's;"
+merityn,hide_ui window list,about merit points
+merityn,genoxd_ffxi_hide_ui,"`merityn`, `shopbuy`, `shopsell` | the game's question is never asked, and what asked it does not happen |"
+merityn,genoxd_ffxi_hide_ui,"[Yes or no](#yes-or-no) | `comyn`, `merityn`, `shopbuy`, `shopsell`, `resyn`, `resynus`, `resynde`, `resynfr` |"
+merityn,genoxd_ffxi_hide_ui,`merityn` | about merit points |
+merityn,genoxd_ffxi_hide_ui,`merityn` | merit point confirm |
+mes1rcv,genoxd_ffxi_hide_ui,"`chocobor`, `racecard`, `mes1rcv`, `mes2frnd` | they would send the server a request made of nothing |"
+mes1rcv,genoxd_ffxi_hide_ui,`mes1rcv` |  |
+mes2frnd,genoxd_ffxi_hide_ui,"`chocobor`, `racecard`, `mes1rcv`, `mes2frnd` | they would send the server a request made of nothing |"
+mes2frnd,genoxd_ffxi_hide_ui,`mes2frnd` |  |
+mgcmenu,hide_ui window list,magic menu
+mgcmenu,genoxd_ffxi_hide_ui,`mgcmenu` | magic menu |
+mgcmenu,CatsAndBoats_VanaCore,"Party open (""mgcmenu"", ""abimenu"", ""cmbmenu"", ""prty1""...)"
+mgcmenu,CatsAndBoats_VanaCore,"Unity's `ut_menu` and Merit Points' `merit1/2/3`), `magicmenu` (`mgcmenu`), `abilitymenu` (`abimenu`, `mp_mnabi`),"
+mgcskill,hide_ui window list,magic skills (status menu)
+mgcskill,genoxd_ffxi_hide_ui,`mgcskill` | magic skills (status menu) |
+mgcsortw,hide_ui window list,magic sort menu
+mgcsortw,genoxd_ffxi_hide_ui,`magic` with a list | the list with its sort window `mgcsortw` (`blusortw` for `blue_magic`) and its detail pane `subwindo` |
+mgcsortw,genoxd_ffxi_hide_ui,"`mgcsortw`, `blusortw` | `magic` |"
+mgcsortw,genoxd_ffxi_hide_ui,`mgcsortw` | magic sort menu |
+mgcsortw,CatsAndBoats_VanaCore,"""mgcsortw""...) made the current window is logged with the code that asked and the changes before it, so an Items list that"
+miss00,hide_ui window list,mission list
+miss00,genoxd_ffxi_hide_ui,- `miss00` with a log whose expansion is not enabled on your account.
+miss00,genoxd_ffxi_hide_ui,`miss00` | mission list |
+miss00,CatsAndBoats_VanaCore,"Content took it 119, 91 further. The mission lists it opens (""miss00"", ""missiton"") stay Menu Content's"
+missionm,hide_ui window list,missions menu
+missionm,genoxd_ffxi_hide_ui,`missionm` | missions menu |
+missionm,CatsAndBoats_VanaCore,"missions.move/.x/.y    the list Missions opens in the main menu's place (""menu    missionm"": Nations, Zilart, ...):"
+missionm,CatsAndBoats_VanaCore,"the list the main menu's Missions opens in its place (Nations, Zilart, Promathia, ... Add-ons; ""menu    missionm"","
+missionm,CatsAndBoats_VanaCore,"- **A menu the main menu opens in its place** (Missions' `missionm`, Status' `statcom2`; made with CreateDrawMenu"
+mnstorag,hide_ui window list,"equipment source selector (inventory, wardrobes)"
+mnstorag,genoxd_ffxi_hide_ui,`mnstorag` | `equip` |
+mnstorag,genoxd_ffxi_hide_ui,"`mnstorag` | equipment source selector (inventory, wardrobes) |"
+mnstorag,CatsAndBoats_VanaCore,"inventor"", ""mnstorag"", ""itmstora"", ""bank"") has the names printed in it taken, and the Equipment window (""menu    equip   "")"
+mnstorag,CatsAndBoats_VanaCore,"storagemenu.move/.x/.y the bags list Equipment and Items open beside them (""mnstorag"", ""itmstora""): X its right"
+mogcont,hide_ui window list,Mog House contents menu
+mogcont,genoxd_ffxi_hide_ui,`mogcont` | Mog House contents menu |
+mogcont,CatsAndBoats_VanaCore,"Region Info, View House, Bazaar, Macros and Config open (""searchma"", ""region"", ""mogcont"","
+mogcont,CatsAndBoats_VanaCore,"Campaign, Colonization: ""region""), View House's (Mog Safe, ... Mog Wardrobe 8: ""mogcont""), Bazaar's (Set Prices,"
+mogcont,CatsAndBoats_VanaCore,"`mogcont`), `bazaarmenu` (`bazaar`), `macromenu` (`mcrmenu`, `mcrselec`, `mcres20`, `mcrmogc`; the books' Options popup"
+mogdoor,hide_ui window list,Mog House door: where to go
+mogdoor,xihq,"exit door's menu (""mogdoor"")."
+mogdoor,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+mogdoor,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+mogdoor,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+mogext,xihq,"- ""mogext"" (0x146B60): the Moogle away from your own house: row 1 the look-only Storage (""storage2""),"
+mogext,genoxd_ffxi_hide_ui,`mogext` |  |
+mogpost,hide_ui window list,post menu: delivery box and send box
+mogpost,xihq,"(""jobchang"", then the job list ""jobcsel"") and Delivery Box (""mogpost"": Receive / Send). The game's own menus"
+mogpost,xihq,"- ""myroom"" (handler 0x146860): row 1 opens ""storage"", 2 ""mogpost"" (Delivery Box), 3 ""jobchang"","
+mogpost,xihq,"- ""mogpost"" (0x147020): row 1 Receive (the game's /mailbox), row 2 Send (/sendpost)."
+mogpost,xihq,"2 ""mogpost"", 3 ""jobchang""."
+money,hide_ui window list,gil panel
+money,genoxd_ffxi_hide_ui,"`equipment` | `equip`, with `inventor` listing your equipment, `persona`, `money` and `iteminfo`, as the game's equipment menu opens them. It is always your own equipment, never your automaton's. In Monstrosity it is refused, as the game's "
+money,genoxd_ffxi_hide_ui,`money` | gil panel |
+money,relliko_ahpro,"solid, and the game's own gil window ('money', opened with a bid or a sale) is hidden: the box"
+money,CatsAndBoats_VanaCore,"kGil = VANA_FONT_GIL, // Current Gil's window (""menu    money"", wherever it shows): the same, its own keys alone"
+moneyctr,hide_ui window list,gil amount entry
+moneyctr,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+moneyctr,genoxd_ffxi_hide_ui,"[Numbers](#numbers) | `moneyctr`, `itemctrl` |"
+moneyctr,genoxd_ffxi_hide_ui,`moneyctr` asks for an amount of gil and `itemctrl` for a number of items. The
+moneyctr,genoxd_ffxi_hide_ui,"A blocked `moneyctr` asked by an auction house bid takes only a cancel,"
+mount,hide_ui window list,mount list
+mount,genoxd_ffxi_hide_ui,"`mount` | `open('mount')` | none: the mount list, as the ability list opens it, with no sort window. Its detail pane `subwindo` is held off | |"
+mount,genoxd_ffxi_hide_ui,"`mount` | the mount list with its sort window `abisortw` and its detail pane `subwindo`, as the Abilities menu's mount row opens them |"
+mount,genoxd_ffxi_hide_ui,"`abisortw` | `ability`, `emote`, `mount` |"
+mount,genoxd_ffxi_hide_ui,"`subwindo` | `chatctrl`, `ability`, `mount`, `magic` |"
+mp_abisc,genoxd_ffxi_hide_ui,`mp_abisc` |  |
+mp_abisc,CatsAndBoats_VanaCore,"lists it opens beside it, ""magselec"", ""abiselec"", ""mp_abisc""): its buttons' labels (Attack, Magic),"
+mp_abisc,CatsAndBoats_VanaCore,"""mp_abisc"") action.buttons.* (its Action Menu tab). Those two tabs' Enable, mainmenu.buttons and action.buttons: 1 their"
+mp_abisc,CatsAndBoats_VanaCore,"abiselec"", Monstrosity's ""mp_abisc""): the same"
+mp_cstm,genoxd_ffxi_hide_ui,"`instincts` | Monstrosity's instincts: `mp_stat`, `level`, `mp_cstm` and `mp_mncst`, as the main menu's equipment row opens them in Monstrosity. Outside Monstrosity it is refused. |"
+mp_cstm,genoxd_ffxi_hide_ui,`mp_cstm` | `mp_mncst` |
+mp_cstm,genoxd_ffxi_hide_ui,"- Closing `mp_mncst` runs its Escape, which closes `mp_stat`, `mp_cstm` and"
+mp_cstm,genoxd_ffxi_hide_ui,`mp_cstm` |  |
+mp_dead,hide_ui window list,Monstrosity KO window
+mp_dead,genoxd_ffxi_hide_ui,"`mp_dead`, the Monstrosity KO window | if it is blocked, the game at once repeats the choice made at the previous KO |"
+mp_dead,genoxd_ffxi_hide_ui,"`ok`, `mp_dead` | `ok` opens empty and cannot be closed until you leave the area; `mp_dead` acts on what an earlier Monstrosity KO left in it |"
+mp_dead,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+mp_dead,genoxd_ffxi_hide_ui,"`mp_dead`, the Monstrosity KO | `{options = {{text, value}, ...}, seconds}` | `1` or `2`. When `seconds` runs out, the game chooses 2 itself | refused: no cancel |"
+mp_invnt,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+mp_invnt,genoxd_ffxi_hide_ui,"`mp_mnnm`, `mp_mntp2`, `mp_kncst` | `mp_invnt` |"
+mp_invnt,genoxd_ffxi_hide_ui,`mp_invnt` |  |
+mp_kncst,genoxd_ffxi_hide_ui,"`mp_mnnm`, `mp_mntp2`, `mp_kncst` | `mp_invnt` |"
+mp_kncst,genoxd_ffxi_hide_ui,`mp_kncst` |  |
+mp_mnabi,genoxd_ffxi_hide_ui,`mp_mnabi` |  |
+mp_mnabi,CatsAndBoats_VanaCore,"Unity's `ut_menu` and Merit Points' `merit1/2/3`), `magicmenu` (`mgcmenu`), `abilitymenu` (`abimenu`, `mp_mnabi`),"
+mp_mncst,hide_ui window list,it opens only with its set
+mp_mncst,genoxd_ffxi_hide_ui,"`instincts` | Monstrosity's instincts: `mp_stat`, `level`, `mp_cstm` and `mp_mncst`, as the main menu's equipment row opens them in Monstrosity. Outside Monstrosity it is refused. |"
+mp_mncst,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+mp_mncst,genoxd_ffxi_hide_ui,`mp_cstm` | `mp_mncst` |
+mp_mncst,genoxd_ffxi_hide_ui,`mp_mncst` | it opens only with its set | `open_set('instincts')` |
+mp_mnnm,genoxd_ffxi_hide_ui,"`mp_mnnm`, `mp_mntp2`, `mp_kncst` | `mp_invnt` |"
+mp_mnnm,genoxd_ffxi_hide_ui,`mp_mnnm` |  |
+mp_mntp2,genoxd_ffxi_hide_ui,"`mp_mnnm`, `mp_mntp2`, `mp_kncst` | `mp_invnt` |"
+mp_mntp2,genoxd_ffxi_hide_ui,`mp_mntp2` |  |
+mp_pmode,hide_ui window list,action menu while in Monstrosity
+mp_pmode,genoxd_ffxi_hide_ui,"- `mp_pmode`, the Monstrosity action menu, 1 to 8"
+mp_pmode,genoxd_ffxi_hide_ui,"up. The four are `gaugewin`, `targetwi`, `playermo` and `mp_pmode`, which the"
+mp_pmode,genoxd_ffxi_hide_ui,`mp_pmode` | action menu while in Monstrosity |
+mp_pmode,CatsAndBoats_VanaCore,"Menu tab), and for the Action Menu and its Magic and Abilities lists (""playermo"", ""mp_pmode"", ""magselec"", ""abiselec"","
+mp_stat,hide_ui window list,it opens only with its set
+mp_stat,genoxd_ffxi_hide_ui,"`instincts` | Monstrosity's instincts: `mp_stat`, `level`, `mp_cstm` and `mp_mncst`, as the main menu's equipment row opens them in Monstrosity. Outside Monstrosity it is refused. |"
+mp_stat,genoxd_ffxi_hide_ui,"`status` | the Status screen: `persona` in the Status row's layout, which opens `level` and `statcom2` with it; in Monstrosity `mp_stat`, which opens them in turn, as the main menu's Status row opens them there |"
+mp_stat,genoxd_ffxi_hide_ui,`mp_stat` | it opens only with its set | `open_set('status')` |
+mp_stat,genoxd_ffxi_hide_ui,- Closing `persona` or `mp_stat` while `statcom2` is open closes the Status
+msgline,hide_ui window list,PlayOnline friend message entry
+msgline,genoxd_ffxi_hide_ui,"Unhiding `passinpu`, `comment` or `msgline` opens the field again and sends"
+msgline,genoxd_ffxi_hide_ui,"message in `msgline` when one of them is unhidden, the message keeps its text,"
+msgline,genoxd_ffxi_hide_ui,but `msgline` stops taking keys. When several of these windows are unhidden at
+msgline,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+msglist,hide_ui window list,PlayOnline messages
+msglist,genoxd_ffxi_hide_ui,`msglist` | `open('msglist')` | none: your PlayOnline mail. Every open asks PlayOnline for the list again. `titlehan` is held off | |
+msglist,genoxd_ffxi_hide_ui,- `msglist` while PlayOnline's mail is busy or not there.
+msglist,genoxd_ffxi_hide_ui,"`mail` | your PlayOnline mail, `msglist` with `titlehan` |"
+msglist,genoxd_ffxi_hide_ui,`msglist` | PlayOnline messages |
+myroom,hide_ui window list,Mog House menu
+myroom,xihq,"XIHQ - the Mog House Moogle's menus in XIHQ's windows: the game's ""myroom"" menu (Storage, Delivery Box,"
+myroom,xihq,"- ""myroom"" (handler 0x146860): row 1 opens ""storage"", 2 ""mogpost"" (Delivery Box), 3 ""jobchang"","
+myroom,xihq,"Row 6 of ""myroom"" opens the house (packet 0x0CB) when byte +0x40CF0 of the player's object (OPENED) is"
+myroom,genoxd_ffxi_hide_ui,`myroom` | Mog House menu |
+nation1,genoxd_ffxi_hide_ui,`nation1` |  |
+nation2,genoxd_ffxi_hide_ui,`nation2` |  |
+nation3,genoxd_ffxi_hide_ui,`nation3` |  |
+ncol,,
+netbar,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+netbar,genoxd_ffxi_hide_ui,`netbar` |  |
+netbar,xikit docs,"- [LobbyUi](functions/LobbyUi.md): 17 functions. Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the original"
+netbar,xikit docs,"Why the file has this name (data/unit_names.json): Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the origin"
+netmeter,,
+netstat,genoxd_ffxi_hide_ui,`netstat` |  |
+netwait,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+netwait,genoxd_ffxi_hide_ui,`netwait` |  |
+netwait,xikit docs,"- [LobbyUi](functions/LobbyUi.md): 17 functions. Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the original"
+netwait,xikit docs,"Why the file has this name (data/unit_names.json): Ui_KeyPrompt_Init, KeyPrompt_Construct, the menus ""lobbywin"", ""netwait"", ""netbar"", ""chmkname"", ""lobyhelp"" (an address range between two evidenced source files, holding several of the origin"
+numctrl,,
+ok,hide_ui window list,whether the engine installed
+olstat,hide_ui window list,online status
+olstat,genoxd_ffxi_hide_ui,`olstat` | online status |
+oplev,genoxd_ffxi_hide_ui,`oplev` |  |
+partywin,hide_ui window list,party list
+partywin,genoxd_ffxi_hide_ui,"- `partywin`, the party list"
+partywin,genoxd_ffxi_hide_ui,"`party_list` | `partywin` | the party list and the windows docked on it, the `target_window` group among them |"
+partywin,genoxd_ffxi_hide_ui,second chat log `logwin2` and the party list `partywin`. You still pass the
+partywin,genoxd_ffxi_hide_ui,"ui:resize('partywin', 3)        -- the party list at 3 rows"
+passinpu,hide_ui window list,text entry prompt
+passinpu,xihq,"XIHQ - the box an event asks a number in (the game's ""passinpu"", lib/numentry), in XIHQ's look: a field to"
+passinpu,xihq,"XIHQ - the game's number box (its menu ""passinpu""), as an event opens it: a Treasure Casket's combination,"
+passinpu,genoxd_ffxi_hide_ui,"Unhiding `passinpu`, `comment` or `msgline` opens the field again and sends"
+passinpu,genoxd_ffxi_hide_ui,"`passinpu`, `link5`, `arealist` | the NPC's script waits until you `answer` or `cancel` it by name. Watch for its `blocked` event; it does not appear in [`pending()`](#questions-with-no-window) |"
+persona,hide_ui window list,status window
+persona,genoxd_ffxi_hide_ui,"`persona` | `open('persona')` | none: the status pane in the equipment screen's layout, alone | |"
+persona,genoxd_ffxi_hide_ui,"`equipment` | `equip`, with `inventor` listing your equipment, `persona`, `money` and `iteminfo`, as the game's equipment menu opens them. It is always your own equipment, never your automaton's. In Monstrosity it is refused, as the game's "
+persona,genoxd_ffxi_hide_ui,"`set_spells` | the blue magic set screen: `persona`, `bluehelp`, `bluinven`, `bluepoin` and `bluequip`, as the magic menu's set row opens it. The game refuses it unless blue mage is your main or support job. |"
+persona,genoxd_ffxi_hide_ui,"`status` | the Status screen: `persona` in the Status row's layout, which opens `level` and `statcom2` with it; in Monstrosity `mp_stat`, which opens them in turn, as the main menu's Status row opens them there |"
+playermo,hide_ui window list,action menu
+playermo,xihq,if not gs.noMenu(menu) or menu == 'playermo' then return 'game menu'; end   -- (its command menu counts)
+playermo,xihq,do all it does. It is one menu (playermo) in its forms: with nothing targeted (Chat / Magic / Abilities / Trust
+playermo,xihq,local MENU = 'playermo';   -- the game's command menu
+playermo,xihq,G.menu = 'playermo'; frames(1);          -- opened afterwards (a click): closed as before
+plnt1,xihq,"""plnt1""-""plnt6"" (a flowerpot, by what's in it; handlers 0x208260-0x208650): Examine (packet 0x0FD),"
+plnt1,genoxd_ffxi_hide_ui,"`plnt1` to `plnt6` | they have no flowerpot's record, and the player's Enter on them crashes the client |"
+plnt1,genoxd_ffxi_hide_ui,`plnt1` |  |
+plnt1,xikit docs,"- [PlantMenu](functions/PlantMenu.md): 19 functions. the menus ""plnt1"" to ""plnt6""; called from YkFurniture and YkMyroom::ChangeMode: read from the code"
+plnt2,genoxd_ffxi_hide_ui,`plnt2` |  |
+plnt3,genoxd_ffxi_hide_ui,`plnt3` |  |
+plnt4,genoxd_ffxi_hide_ui,`plnt4` |  |
+plnt5,genoxd_ffxi_hide_ui,`plnt5` |  |
+plnt6,xihq,"""plnt1""-""plnt6"" (a flowerpot, by what's in it; handlers 0x208260-0x208650): Examine (packet 0x0FD),"
+plnt6,genoxd_ffxi_hide_ui,"`plnt1` to `plnt6` | they have no flowerpot's record, and the player's Enter on them crashes the client |"
+plnt6,genoxd_ffxi_hide_ui,`plnt6` |  |
+plnt6,xikit docs,"- [PlantMenu](functions/PlantMenu.md): 19 functions. the menus ""plnt1"" to ""plnt6""; called from YkFurniture and YkMyroom::ChangeMode: read from the code"
+pname,relliko_ahpro,"A rank on its nation's crest, as the game draws it ('menu pname': the crest 27 + nation, the digits"
+post1,hide_ui window list,incoming delivery box
+post1,genoxd_ffxi_hide_ui,"or 2. `delivery`, `post1` and `post2` ask whenever they are up."
+post1,genoxd_ffxi_hide_ui,"`post1` and `post2`, the incoming delivery box | the delivery-box session stays open until `ui:cancel('post1')` |"
+post1,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+post1,genoxd_ffxi_hide_ui,"`post1`, `post2`, the incoming box | refused | refused | ends the session; the windows close when the server answers |"
+post2,hide_ui window list,incoming delivery box actions
+post2,genoxd_ffxi_hide_ui,"or 2. `delivery`, `post1` and `post2` ask whenever they are up."
+post2,genoxd_ffxi_hide_ui,"`post1` and `post2`, the incoming delivery box | the delivery-box session stays open until `ui:cancel('post1')` |"
+post2,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+post2,genoxd_ffxi_hide_ui,"`post1`, `post2`, the incoming box | refused | refused | ends the session; the windows close when the server answers |"
+profile,hide_ui window list,profile (status menu)
+profile,genoxd_ffxi_hide_ui,`profile` | profile (status menu) |
+profile,CatsAndBoats_VanaCore,"kProfile = VANA_FONT_PROFILE, // the Status screen's Profile panel (""menu    profile""): the same, its own keys alone"
+profile,CatsAndBoats_VanaCore,"and Craft Skills (their names beside ""menu    profile"" in FFXiMain's table of the Status menu's windows, 0x1036F6C0)"
+profile,CatsAndBoats_VanaCore,"profile.clean's labels. The panel's picture (CatsEyeXI's ROM\119\51 ""menu    profile"", 252 x 178, read live"
+prty1,hide_ui window list,party menu
+prty1,genoxd_ffxi_hide_ui,`prty1` | party menu |
+prty1,CatsAndBoats_VanaCore,"The main menu's Party list (""menu    prty1"": Seek Party, Find Member, Request, View Request, Autogroup, Languages,"
+prty1,CatsAndBoats_VanaCore,"`element` names one of the game's windows by its layout, as menu_open gives it (""configwi"", ""prty1""): 1 to 8 letters and"
+prty1,CatsAndBoats_VanaCore,"Party open (""mgcmenu"", ""abimenu"", ""cmbmenu"", ""prty1""...)"
+prty2,hide_ui window list,party and alliance member row
+prty2,genoxd_ffxi_hide_ui,`prty2` | party and alliance member row |
+prty3,hide_ui window list,party and alliance member row
+prty3,genoxd_ffxi_hide_ui,`prty3` | party and alliance member row |
+prty4,hide_ui window list,party and alliance member row
+prty4,genoxd_ffxi_hide_ui,`prty4` | party and alliance member row |
+prty5,hide_ui window list,party and alliance member row
+prty5,genoxd_ffxi_hide_ui,`prty5` | party and alliance member row |
+prty5de,genoxd_ffxi_hide_ui,`prty5de` |  |
+prty5fr,genoxd_ffxi_hide_ui,`prty5fr` |  |
+prty5us,hide_ui window list,party language
+prty5us,genoxd_ffxi_hide_ui,`prty5us` | party language |
+prty7,hide_ui window list,party and alliance member row
+prty7,genoxd_ffxi_hide_ui,`prty7` | party and alliance member row |
+prty8,hide_ui window list,party and alliance member row
+prty8,genoxd_ffxi_hide_ui,`prty8` | party and alliance member row |
+prty8,CatsAndBoats_VanaCore,"`synthmenu` (`cmbmenu`, `cmbhwin`), `partymenu` (`prty1`...`prty8`, `prty5us/fr/de`; not the invite's `prtyjoin`),"
+prtyjoin,hide_ui window list,party invite screen (party menu)
+prtyjoin,genoxd_ffxi_hide_ui,"`prtyjoin`, the party menu's invite screen | the invite waits until you `answer` or `cancel` it |"
+prtyjoin,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+prtyjoin,genoxd_ffxi_hide_ui,"`prtyjoin`, a party invite | `{inviter = 'Somebody', alliance = false}` | `true` accept, `false` decline | declines |"
+prtyjoin,genoxd_ffxi_hide_ui,`prtyjoin` | party invite screen (party menu) |
+prvdungp,genoxd_ffxi_hide_ui,"`tabula` with an index | the editor of the Maze Tabula at that inventory index: `prvdungp`, `bluehelp` and `bluinven`, as using the tabula opens them |"
+prvdungp,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+prvdungp,genoxd_ffxi_hide_ui,"`bluehelp` | `bluequip`, `automato`, `prvdungp`, `meritcat`, `merit2ca`, `fp_cat`, `fp_cat2`, `mp_mncst` |"
+prvdungp,genoxd_ffxi_hide_ui,`prvdungp` |  |
+prvdunsi,genoxd_ffxi_hide_ui,`prvdunsi` |  |
+ptc10che,genoxd_ffxi_hide_ui,`ptc10che` |  |
+ptc1prog,genoxd_ffxi_hide_ui,`ptc1prog` |  |
+ptc2warn,genoxd_ffxi_hide_ui,`ptc2warn` |  |
+ptc3bar1,genoxd_ffxi_hide_ui,`ptc3bar1` |  |
+ptc4bar2,genoxd_ffxi_hide_ui,`ptc4bar2` |  |
+ptc6yesn,genoxd_ffxi_hide_ui,`ptc6yesn` |  |
+ptc6yesn,CatsAndBoats_VanaCore,"Yes / No     ""menu    ptc6yesn""  CIwYesNoMenu: flag +0x30, message +0x18 (0xD: play this character?), answer +0x14"
+ptc7vup,genoxd_ffxi_hide_ui,`ptc7vup` |  |
+ptc8lice,genoxd_ffxi_hide_ui,`ptc8lice` |  |
+ptc8lice,CatsAndBoats_VanaCore,"terms        ""menu    ptc8lice""  CIwLicenceMenu: flag +0x1C, answer +0x18 (0 Accept, 1 Decline)"
+ptc9dele,genoxd_ffxi_hide_ui,`ptc9dele` |  |
+ptcbgwin,genoxd_ffxi_hide_ui,`ptcbgwin` |  |
+ptw0,,
+ptw1,,
+ptw2,,
+ptw3,,
+ptw4,,
+ptw5,,
+ptw6,,
+pupequip,hide_ui window list,automaton equip menu
+pupequip,genoxd_ffxi_hide_ui,`pupequip` | automaton equip menu |
+pupsibor,hide_ui window list,attachment element filter on the automaton equipment screen
+pupsibor,genoxd_ffxi_hide_ui,`pupsibor` | attachment element filter on the automaton equipment screen |
+query,hide_ui window list,NPC choice list
+query,xihq,"game waits on, and the menus of an event (its choice menu ""query"", its wait menu ""rem4li2"")."
+query,genoxd_ffxi_hide_ui,"- `query`, every NPC choice list"
+query,genoxd_ffxi_hide_ui,"`query`, the NPC choice list | the game reads the list as it opens, so a refused open crashes the client |"
+query,genoxd_ffxi_hide_ui,"`cursor` | the game's cursor in an open window moved to row `e.row`; for `query` and `arealist`, `e.row` is the index into the list `options()` returns, so it also fires when the list scrolls under a cursor that stays put on screen |"
+quest00,hide_ui window list,the quest log's menu; Unity Information; Ranking Information
+quest00,genoxd_ffxi_hide_ui,"`quest01` | `open('quest01', list)` | 1 to 7, the row of `quest00` it opens from: 1 to 5 are the rows of its mode 1, in that order, and 6 and 7 those of its mode 3. Two rows read ""Current"", so the lists go by number. Refused unless `quest00"
+quest00,genoxd_ffxi_hide_ui,- `quest01` with a list that `quest00`'s current mode does not offer: lists
+quest00,genoxd_ffxi_hide_ui,"The mission logs are the names the game's mission list shows, and `quest00`'s"
+quest00,genoxd_ffxi_hide_ui,`quest00` are the game's own text for those rows.
+quest01,genoxd_ffxi_hide_ui,"`quest01` | `open('quest01', list)` | 1 to 7, the row of `quest00` it opens from: 1 to 5 are the rows of its mode 1, in that order, and 6 and 7 those of its mode 3. Two rows read ""Current"", so the lists go by number. Refused unless `quest00"
+quest01,genoxd_ffxi_hide_ui,- `quest01` with a list that `quest00`'s current mode does not offer: lists
+quest01,genoxd_ffxi_hide_ui,"- where two rows read the same, as for `quest01`'s lists"
+quest01,genoxd_ffxi_hide_ui,`quest01` | `quest00` |
+race1,genoxd_ffxi_hide_ui,`race1` |  |
+race2,genoxd_ffxi_hide_ui,`race2` |  |
+race3,genoxd_ffxi_hide_ui,`race3` |  |
+race4,genoxd_ffxi_hide_ui,`race4` |  |
+race5,genoxd_ffxi_hide_ui,`race5` |  |
+race6,genoxd_ffxi_hide_ui,`race6` |  |
+race7,genoxd_ffxi_hide_ui,`race7` |  |
+race8,genoxd_ffxi_hide_ui,`race8` |  |
+racecard,genoxd_ffxi_hide_ui,"`chocobor`, `racecard`, `mes1rcv`, `mes2frnd` | they would send the server a request made of nothing |"
+racecard,genoxd_ffxi_hide_ui,`racecard` |  |
+raid1,genoxd_ffxi_hide_ui,`raid1` |  |
+raid1,CatsAndBoats_VanaCore,"kAlliance = VANA_FONT_ALLIANCE, // the alliance lists (""menu    raid1"", ""raid2""): the same"
+raid1,CatsAndBoats_VanaCore,"The True Font area of the party list's layout (""menu    partywin"") or an alliance list's (""raid1"", ""raid2""), -1 for any other"
+raid2,genoxd_ffxi_hide_ui,`raid2` |  |
+raid2,CatsAndBoats_VanaCore,"kAlliance = VANA_FONT_ALLIANCE, // the alliance lists (""menu    raid1"", ""raid2""): the same"
+raid2,CatsAndBoats_VanaCore,"The True Font area of the party list's layout (""menu    partywin"") or an alliance list's (""raid1"", ""raid2""), -1 for any other"
+ranking,genoxd_ffxi_hide_ui,"`auc1`, `auclist`, `auchisto`, `ranking`, `shopmain`, `guildsho` | they open for a message from the server or an NPC's script; alone they close at once or misbehave |"
+ranking,genoxd_ffxi_hide_ui,`ranking` |  |
+region,hide_ui window list,region balance of power
+region,xihq,"local display = {};   -- line ('name', 'region') -> its display face (false: none)"
+region,xihq,"capitals, drawn smaller; other fonts get them drawn); line: 'name' or 'region' (its display face)."
+region,xihq,"What is being looked at. follow: your own map, kept on you. level: nil (an area), 'region' or 'continent'."
+region,genoxd_ffxi_hide_ui,"`cnqframe` | it opens only with a kind's points window | `open_set('region', kind)` |"
+rem4li2,hide_ui window list,"NPC dialogue, over the second chat log"
+rem4li2,xihq,"game waits on, and the menus of an event (its choice menu ""query"", its wait menu ""rem4li2"")."
+rem4li2,genoxd_ffxi_hide_ui,"`rem4line`, `rem4li2`, the NPC dialogue | nothing moves the dialogue on, and the NPC's script waits forever |"
+rem4li2,genoxd_ffxi_hide_ui,"`page` | an NPC dialogue box, `rem4line` or `rem4li2`, shows a new page; read it with `options(e.name)`. When the dialogue ends, the box's `closed` follows |"
+rem4li2,genoxd_ffxi_hide_ui,"[The NPC dialogue](#the-npc-dialogue) | `rem4line`, `rem4li2` |"
+rem4line,hide_ui window list,"NPC dialogue, over the chat log"
+rem4line,genoxd_ffxi_hide_ui,"`rem4line`, `rem4li2`, the NPC dialogue | nothing moves the dialogue on, and the NPC's script waits forever |"
+rem4line,genoxd_ffxi_hide_ui,"`page` | an NPC dialogue box, `rem4line` or `rem4li2`, shows a new page; read it with `options(e.name)`. When the dialogue ends, the box's `closed` follows |"
+rem4line,genoxd_ffxi_hide_ui,"[The NPC dialogue](#the-npc-dialogue) | `rem4line`, `rem4li2` |"
+rem4line,genoxd_ffxi_hide_ui,"Every page appears in two boxes at once, `rem4line` over the chat log and"
+resyn,hide_ui window list,"raise prompt (one of four, by client language)"
+resyn,genoxd_ffxi_hide_ui,"`resyn`, `resynus`, `resynde`, `resynfr`, the raise prompt | the player could never accept a raise |"
+resyn,genoxd_ffxi_hide_ui,"[Yes or no](#yes-or-no) | `comyn`, `merityn`, `shopbuy`, `shopsell`, `resyn`, `resynus`, `resynde`, `resynfr` |"
+resyn,genoxd_ffxi_hide_ui,"`resyn`, `resynus`, `resynde`, `resynfr` | whether to accept a raise; one name per client language |"
+resyn,genoxd_ffxi_hide_ui,"`resyn` | raise prompt (one of four, by client language) |"
+resynde,hide_ui window list,"raise prompt (one of four, by client language)"
+resynde,genoxd_ffxi_hide_ui,"`resyn`, `resynus`, `resynde`, `resynfr`, the raise prompt | the player could never accept a raise |"
+resynde,genoxd_ffxi_hide_ui,"[Yes or no](#yes-or-no) | `comyn`, `merityn`, `shopbuy`, `shopsell`, `resyn`, `resynus`, `resynde`, `resynfr` |"
+resynde,genoxd_ffxi_hide_ui,"`resyn`, `resynus`, `resynde`, `resynfr` | whether to accept a raise; one name per client language |"
+resynde,genoxd_ffxi_hide_ui,"`resynde` | raise prompt (one of four, by client language) |"
+resynfr,hide_ui window list,"raise prompt (one of four, by client language)"
+resynfr,genoxd_ffxi_hide_ui,"`resyn`, `resynus`, `resynde`, `resynfr`, the raise prompt | the player could never accept a raise |"
+resynfr,genoxd_ffxi_hide_ui,"[Yes or no](#yes-or-no) | `comyn`, `merityn`, `shopbuy`, `shopsell`, `resyn`, `resynus`, `resynde`, `resynfr` |"
+resynfr,genoxd_ffxi_hide_ui,"`resyn`, `resynus`, `resynde`, `resynfr` | whether to accept a raise; one name per client language |"
+resynfr,genoxd_ffxi_hide_ui,"`resynfr` | raise prompt (one of four, by client language) |"
+resynus,hide_ui window list,"raise prompt (one of four, by client language)"
+resynus,xihq,if ko.up() then base.dead = true; base[ko.RAISE] = true; end   -- and its raise menu (resynus)
+resynus,xihq,"A raise (the game's ""resynus"": ""Allow yourself to be revived? Yes / No"", its cursor on Yes when it opens):"
+resynus,xihq,"M.RAISE = 'resynus';      -- the game's ""Allow yourself to be revived?"" (Yes / No)"
+resynus,xihq,"tractor answered from it (the game's ""resynus"": its cursor moved, then Enter, only while it has the focus)."
+rmlo1,xihq,"""rmlo1"" (0x1F5D20: Layout, Remove All, Back), ""rmlo2"" (a piece picked: Move, Remove, Layout, Remove All),"
+rmlo1,xihq,"a menu up (rmlo1): that menu, not the picker"
+rmlo1,genoxd_ffxi_hide_ui,"`rmlo1`, `rmlo2`, `rmlo4` | they read the Mog House's layout, which exists only while the game lays out the room |"
+rmlo1,genoxd_ffxi_hide_ui,`rmlo1` |  |
+rmlo2,xihq,"""rmlo1"" (0x1F5D20: Layout, Remove All, Back), ""rmlo2"" (a piece picked: Move, Remove, Layout, Remove All),"
+rmlo2,genoxd_ffxi_hide_ui,"`rmlo1`, `rmlo2`, `rmlo4` | they read the Mog House's layout, which exists only while the game lays out the room |"
+rmlo2,genoxd_ffxi_hide_ui,`rmlo2` |  |
+rmlo4,xihq,"""rmlo4"" (a mannequin: its equipment, then as rmlo2). Remove All asks Yes / No. Esc on rmlo1 leaves the"
+rmlo4,genoxd_ffxi_hide_ui,"`rmlo1`, `rmlo2`, `rmlo4` | they read the Mog House's layout, which exists only while the game lays out the room |"
+rmlo4,genoxd_ffxi_hide_ui,`rmlo4` |  |
+rmpost,genoxd_ffxi_hide_ui,`rmpost` |  |
+roomlist,xihq,"4 /garden, 5 /layout, 6 opens or closes the house to your party, 7 ""roomlist"" (Remodel)."
+roomlist,xihq,"- ""roomlist"" (Remodel; a list window, helper 0x1D7D10, kept in a global the signature REMODEL finds): its"
+roomlist,xihq,"Remodel's helper (the game's object behind ""roomlist""), found once; nil when not."
+roomlist,genoxd_ffxi_hide_ui,"`netwait`, `netbar`, `keypad2`, `keyselec`, `keypad3`, `roomlist`, `mogdoor`, `bankmenu` | they have no controller until the game's opener makes one; `keypad2`, `keyselec` and `keypad3` never do outside a Japanese client |"
+roommenu,,
+sc_item,,
+sc_item_,,
+scanlist,hide_ui window list,wide scan list
+scanlist,genoxd_ffxi_hide_ui,"`scanlist` | `open('scanlist')` | none: the Wide Scan list, as the map's Wide Scan row opens it. While the map tracks someone, the row first asks on `comyn` whether to stop, and so does the open. Answer it as any [yes or no](#yes-or-no); a "
+scanlist,genoxd_ffxi_hide_ui,"`mapv3`, `scanlist` | `map0` |"
+scanlist,genoxd_ffxi_hide_ui,`mapscan` | `scanlist` |
+scanlist,genoxd_ffxi_hide_ui,- `scanlist` closes `mapscan`
+scchar,hide_ui window list,search by level
+scchar,genoxd_ffxi_hide_ui,"`searchjo`, `searchna`, `searchra`, `searchle`, `scchar` | `open('searchjo', mode)` | `'new'`: a fresh search of your area, after the same reset of the search that the Search row runs first; `'refine'`: added to the search on screen. A pick"
+scchar,genoxd_ffxi_hide_ui,`scchar` | search by level |
+sccomite,hide_ui window list,search comment: items
+sccomite,genoxd_ffxi_hide_ui,"`sccomite`, `sccomls` | `open('sccomite', purpose)` | `'comment'` or `'refine'`: the sub-categories of comment category 4 or 5 | required |"
+sccomite,genoxd_ffxi_hide_ui,"`sccompar`, `sccomite`, `sccomls` | `comgenre`, `scresult` |"
+sccomite,genoxd_ffxi_hide_ui,`sccomite` | search comment: items |
+sccomls,hide_ui window list,search comment: linkshell
+sccomls,genoxd_ffxi_hide_ui,"`sccomite`, `sccomls` | `open('sccomite', purpose)` | `'comment'` or `'refine'`: the sub-categories of comment category 4 or 5 | required |"
+sccomls,genoxd_ffxi_hide_ui,"`sccompar`, `sccomite`, `sccomls` | `comgenre`, `scresult` |"
+sccomls,genoxd_ffxi_hide_ui,`sccomls` | search comment: linkshell |
+sccompar,hide_ui window list,search comment: party
+sccompar,genoxd_ffxi_hide_ui,"`sccompar` | `open('sccompar', {purpose = 'comment', category = 2})` | the sub-categories of comment category 1, 2 or 3, for your own comment (`'comment'`) or to narrow the search on screen (`'refine'`) | required |"
+sccompar,genoxd_ffxi_hide_ui,"`sccompar`, `sccomite`, `sccomls` | `comgenre`, `scresult` |"
+sccompar,genoxd_ffxi_hide_ui,`quest00`. A child that another of its parents keeps stays open: `sccompar`
+sccompar,genoxd_ffxi_hide_ui,`sccompar` | search comment: party |
+scmlev,hide_ui window list,search by master level
+scmlev,genoxd_ffxi_hide_ui,`scmlev` | search by master level |
+scname,hide_ui window list,search by name
+scname,genoxd_ffxi_hide_ui,"`comment`, `scname`, `link11` | nothing waits: the message, the search or the linkshell does not happen |"
+scname,genoxd_ffxi_hide_ui,"[Text](#text) | `passinpu`, `stringdl`, `scname`, `msgline`, `comment`, `link11` |"
+scname,genoxd_ffxi_hide_ui,"`scname`, the player search by name | a name of up to 15 letters, A to Z; starts the search | closes it |"
+scname,genoxd_ffxi_hide_ui,"`scname` | `{max_length, text}` |"
+scoption,hide_ui window list,search result actions
+scoption,genoxd_ffxi_hide_ui,"`scoption`, `acoption`, `scsibori` | `scresult` |"
+scoption,genoxd_ffxi_hide_ui,- `scresult` closes `scoption` and `acoption`
+scoption,genoxd_ffxi_hide_ui,`scoption` | search result actions |
+scresult,hide_ui window list,search results
+scresult,genoxd_ffxi_hide_ui,"`scoption`, `acoption`, `scsibori` | `scresult` |"
+scresult,genoxd_ffxi_hide_ui,"`sccompar`, `sccomite`, `sccomls` | `comgenre`, `scresult` |"
+scresult,genoxd_ffxi_hide_ui,"stays while `scresult` is open, even after `comgenre` closes."
+scresult,genoxd_ffxi_hide_ui,- `scresult` closes `scoption` and `acoption`
+scroll,,
+scsibori,genoxd_ffxi_hide_ui,"- `'refine'`, and `scsibori`, before a search has run. A pick appends to the"
+scsibori,genoxd_ffxi_hide_ui,"`scoption`, `acoption`, `scsibori` | `scresult` |"
+scsibori,genoxd_ffxi_hide_ui,`scsibori` |  |
+searchjo,hide_ui window list,search by job
+searchjo,genoxd_ffxi_hide_ui,"`searchjo`, `searchna`, `searchra`, `searchle`, `scchar` | `open('searchjo', mode)` | `'new'`: a fresh search of your area, after the same reset of the search that the Search row runs first; `'refine'`: added to the search on screen. A pick"
+searchjo,genoxd_ffxi_hide_ui,`searchjo` | search by job |
+searchle,hide_ui window list,search by rank
+searchle,genoxd_ffxi_hide_ui,"`searchjo`, `searchna`, `searchra`, `searchle`, `scchar` | `open('searchjo', mode)` | `'new'`: a fresh search of your area, after the same reset of the search that the Search row runs first; `'refine'`: added to the search on screen. A pick"
+searchle,genoxd_ffxi_hide_ui,`searchle` | search by rank |
+searchma,hide_ui window list,search menu
+searchma,genoxd_ffxi_hide_ui,`searchma` | search menu |
+searchma,CatsAndBoats_VanaCore,"Region Info, View House, Bazaar, Macros and Config open (""searchma"", ""region"", ""mogcont"","
+searchma,CatsAndBoats_VanaCore,"again as the main menu, over its own box (seen 2026-10-22): Search's (Area, Name, ... Edit Comment: ""searchma"", and"
+searchma,CatsAndBoats_VanaCore,"`searchmenu` (`searchma` and the `search*`/`sc*` lists in its slot), `regionmenu` (`region`), `housemenu` (View House's"
+searchna,hide_ui window list,search by nation
+searchna,genoxd_ffxi_hide_ui,"`searchjo`, `searchna`, `searchra`, `searchle`, `scchar` | `open('searchjo', mode)` | `'new'`: a fresh search of your area, after the same reset of the search that the Search row runs first; `'refine'`: added to the search on screen. A pick"
+searchna,genoxd_ffxi_hide_ui,`searchna` | search by nation |
+searchra,hide_ui window list,search by race
+searchra,genoxd_ffxi_hide_ui,"`searchjo`, `searchna`, `searchra`, `searchle`, `scchar` | `open('searchjo', mode)` | `'new'`: a fresh search of your area, after the same reset of the search that the Search row runs first; `'refine'`: added to the search on screen. A pick"
+searchra,genoxd_ffxi_hide_ui,`searchra` | search by race |
+shop,hide_ui window list,shop item list
+shop,genoxd_ffxi_hide_ui,"`inventor`, `bank`, `itmstora`, `shop`, `bluinven`, `bluequip`, `cmbhlst`, `mp_invnt` | they read a list only their opener sets; use `open_set('equipment')` for `inventor` and `open_set('set_spells')` for `bluequip` |"
+shop,genoxd_ffxi_hide_ui,`shop` | shop item list |
+shopbuy,hide_ui window list,buy confirm
+shopbuy,genoxd_ffxi_hide_ui,"`merityn`, `shopbuy`, `shopsell` | the game's question is never asked, and what asked it does not happen |"
+shopbuy,genoxd_ffxi_hide_ui,"- the shop windows, except the confirmations `shopbuy` and `shopsell`"
+shopbuy,genoxd_ffxi_hide_ui,"[Yes or no](#yes-or-no) | `comyn`, `merityn`, `shopbuy`, `shopsell`, `resyn`, `resynus`, `resynde`, `resynfr` |"
+shopbuy,genoxd_ffxi_hide_ui,"`shopbuy`, `shopsell` | to confirm a purchase or a sale |"
+shopmain,hide_ui window list,shop menu
+shopmain,genoxd_ffxi_hide_ui,"`auc1`, `auclist`, `auchisto`, `ranking`, `shopmain`, `guildsho` | they open for a message from the server or an NPC's script; alone they close at once or misbehave |"
+shopmain,genoxd_ffxi_hide_ui,`shopmain` | shop menu |
+shopsell,hide_ui window list,sell confirm
+shopsell,genoxd_ffxi_hide_ui,"`merityn`, `shopbuy`, `shopsell` | the game's question is never asked, and what asked it does not happen |"
+shopsell,genoxd_ffxi_hide_ui,"- the shop windows, except the confirmations `shopbuy` and `shopsell`"
+shopsell,genoxd_ffxi_hide_ui,"[Yes or no](#yes-or-no) | `comyn`, `merityn`, `shopbuy`, `shopsell`, `resyn`, `resynus`, `resynde`, `resynfr` |"
+shopsell,genoxd_ffxi_hide_ui,"`shopbuy`, `shopsell` | to confirm a purchase or a sale |"
+social,,
+socialme,hide_ui window list,system menu (the one Escape opens)
+socialme,genoxd_ffxi_hide_ui,`socialme` | system menu (the one Escape opens) |
+socialme,CatsAndBoats_VanaCore,"kMainMenu = VANA_FONT_MAINMENU, // the main menu's buttons' labels (""menu    menuwind"", ""socialme"", the menus they open in their"
+socialme,CatsAndBoats_VanaCore,"Map) and ""menu    socialme"" (Missions ... Log Out), flipped with Left / Right or the menu key; with this on, page 2's"
+socialme,CatsAndBoats_VanaCore,"place (True Font's mainmenu.font windows: ""menuwind"", ""socialme"", Config, Search, ...) are mainmenu.buttons.* (its Main"
+sortyn,hide_ui window list,confirm for dropping an item or sorting
+sortyn,genoxd_ffxi_hide_ui,"`moneyctr`, `itemctrl`, `sortyn`, `evitem01`, `bankmenu`, `maplist`, `ok`, `mogdoor`, `msgline` | the question waits with no window, to be answered or canceled through the library. See [Questions with no window](#questions-with-no-window) |"
+sortyn,genoxd_ffxi_hide_ui,"[Everything else](#everything-else) | `prtyjoin`, `link5`, `delivery`, `post1`, `post2`, `gmtell`, `sortyn`, `evitem01`, `confyn`, `bankmenu`, `maplist`, `mogdoor`, `mp_dead`, `ok` |"
+sortyn,genoxd_ffxi_hide_ui,"`sortyn`, dropping an item, or sorting a bag or a spell list | `{text, title, default, cancellable}` | `true` or `false` | as the window's cancel |"
+sortyn,genoxd_ffxi_hide_ui,"under [Hide and block](#hide-and-block) lists: the number boxes, `sortyn`,"
+splmsg2,genoxd_ffxi_hide_ui,`splmsg2` |  |
+splmsg2,CatsAndBoats_VanaCore,"The hold window (Config > Chat Filters, a channel on ""Hold"": the windows ""spoolmsg"" and ""splmsg2"", laid on each log's"
+splmsg2,CatsAndBoats_VanaCore,"`g_hold_sites[0]` (`chat_lineheight.h`) | the hold window's draw (Chat Filters ""Hold"", `spoolmsg`/`splmsg2`): last row's place, `lea edx,[eax+ecx-12h]` | `0F BF 46 6C 0F BF 4E 36 0F BF 3B 8D 54 08 EE` | `site+14` = `-(height+2)` |"
+spoolmsg,genoxd_ffxi_hide_ui,`spoolmsg` |  |
+spoolmsg,CatsAndBoats_VanaCore,"The hold window (Config > Chat Filters, a channel on ""Hold"": the windows ""spoolmsg"" and ""splmsg2"", laid on each log's"
+spoolmsg,CatsAndBoats_VanaCore,"window (a Chat Filters channel on Hold, ""spoolmsg"") with no lines held is 5 high, laid on the chat log's top, and cut a"
+spoolmsg,CatsAndBoats_VanaCore,"`g_hold_sites[0]` (`chat_lineheight.h`) | the hold window's draw (Chat Filters ""Hold"", `spoolmsg`/`splmsg2`): last row's place, `lea edx,[eax+ecx-12h]` | `0F BF 46 6C 0F BF 4E 36 0F BF 3B 8D 54 08 EE` | `site+14` = `-(height+2)` |"
+statcom,genoxd_ffxi_hide_ui,`statcom` |  |
+statcom2,hide_ui window list,status menu
+statcom2,genoxd_ffxi_hide_ui,"`status` | the Status screen: `persona` in the Status row's layout, which opens `level` and `statcom2` with it; in Monstrosity `mp_stat`, which opens them in turn, as the main menu's Status row opens them there |"
+statcom2,genoxd_ffxi_hide_ui,- Closing `persona` or `mp_stat` while `statcom2` is open closes the Status
+statcom2,genoxd_ffxi_hide_ui,"screen as its Escape does: `statcom2` closes, and its own close takes"
+statcom2,genoxd_ffxi_hide_ui,`statcom2` | status menu |
+statpup,hide_ui window list,automaton status
+statpup,genoxd_ffxi_hide_ui,"`attachments` | the automaton's attachments: `bluehelp`, `bluinven`, `statpup` and `automato`, as the automaton menu's row opens them. The game refuses it unless puppetmaster is your main or support job. |"
+statpup,genoxd_ffxi_hide_ui,`statpup` | automaton status |
+storage,hide_ui window list,Mog House storage menu
+storage,xihq,"Change Jobs, Gardening, Layout, Open Mog House, Remodel), its Storage list (""storage"") and Change Jobs"
+storage,xihq,"- ""myroom"" (handler 0x146860): row 1 opens ""storage"", 2 ""mogpost"" (Delivery Box), 3 ""jobchang"","
+storage,xihq,"- ""storage"" (0x147270): rows 1-15 open Mog Safe, Mog Safe 2, Storage, Mog Locker, Satchel, Sack, Case,"
+storage,genoxd_ffxi_hide_ui,"`storage` | `open('storage')` | none: the Mog House's storage list (Mog Safe, Storage, Mog Locker, Satchel, Sack, Case, Wardrobes), in the Mog House only | |"
+storage2,hide_ui window list,Nomad Moogle storage menu
+storage2,xihq,"menu object under ""storage2""."
+storage2,xihq,"- ""mogext"" (0x146B60): the Moogle away from your own house: row 1 the look-only Storage (""storage2""),"
+storage2,xihq,M.lookOnly = M.at ~= nil and M.at.name == 'storage2';   -- the look-only Storage list
+storage2,genoxd_ffxi_hide_ui,"`storage2` | `open('storage2')` | none: the Nomad Moogle's storage list, the same bags without Storage, only where a Nomad Moogle serves | |"
+stringdl,hide_ui window list,delivery recipient name entry
+stringdl,genoxd_ffxi_hide_ui,"`stringdl` again, empty, and the player's Escape is what leaves it. So expect"
+stringdl,genoxd_ffxi_hide_ui,"`stringdl`, the delivery box's name entry | the delivery box gives up and closes |"
+stringdl,genoxd_ffxi_hide_ui,"[Text](#text) | `passinpu`, `stringdl`, `scname`, `msgline`, `comment`, `link11` |"
+stringdl,genoxd_ffxi_hide_ui,"`stringdl`, the delivery box's recipient | a name of 3 to 15 letters, A to Z; the game sets the case. When `mode` is `'confirm'`, the window asks about a delivery slot and takes `true` or `false` instead | backs out, as the window's own can"
+subwindo,hide_ui window list,sub-target panel under the target window
+subwindo,genoxd_ffxi_hide_ui,"`abisortw` or its detail pane `subwindo`, and the magic window without its"
+subwindo,genoxd_ffxi_hide_ui,sort window. The game's magic list opens `subwindo` every time it opens; the
+subwindo,genoxd_ffxi_hide_ui,"library stops that open, so no `subwindo` appears and no event about it is"
+subwindo,genoxd_ffxi_hide_ui,"that window is held off, as `subwindo` is for the lists above: `open` still"
+targetwi,hide_ui window list,the target window and the arrows over your target never appear; see [The target arrows](#the-target-arrows)
+targetwi,xihq,"stays 0, but its target window (targetwi) is open: among its menus, never the one with the focus (XIHQ"
+targetwi,xihq,"menu = 'targetwi';   -- the game targeted the door: index 0, its target window up"
+targetwi,genoxd_ffxi_hide_ui,"- `targetwi`, the target window"
+targetwi,genoxd_ffxi_hide_ui,ui:hide('targetwi')        -- the target window is no longer drawn
+textcol1,hide_ui window list,text color picker
+textcol1,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+textcol1,genoxd_ffxi_hide_ui,`textcol2` | `textcol1` |
+textcol1,genoxd_ffxi_hide_ui,"- Closing `textcol1` closes `textcol2` first, then `textcol1`, as Escape on"
+textcol1,genoxd_ffxi_hide_ui,"- the Escapes above close `map0`'s, the palettes', `textcol1`'s, `mp_mncst`'s"
+textcol2,hide_ui window list,text color picker
+textcol2,genoxd_ffxi_hide_ui,`textcol2` | `textcol1` |
+textcol2,genoxd_ffxi_hide_ui,"- Closing `textcol1` closes `textcol2` first, then `textcol1`, as Escape on"
+textcol2,genoxd_ffxi_hide_ui,`textcol2` | text color picker |
+textcol3,genoxd_ffxi_hide_ui,"`holdtime`, `mcrledit`, `mcresed`, `loot`, `lootope`, `prvdungp`, `conquer1`, `beseige2`, `campsan`, `camparea`, `auc4`, `faqmain`, `textcol1`, `textcol3`, `conf11s` | they read a record, an index or another window's state only their opener"
+textcol3,genoxd_ffxi_hide_ui,`textcol3` |  |
+titlehan,genoxd_ffxi_hide_ui,`friend` | `open('friend')` | none: your friend list. The header strip `titlehan` is held off | |
+titlehan,genoxd_ffxi_hide_ui,`msglist` | `open('msglist')` | none: your PlayOnline mail. Every open asks PlayOnline for the list again. `titlehan` is held off | |
+titlehan,genoxd_ffxi_hide_ui,"`friend` | your friend list, `friend` with its header strip `titlehan` |"
+titlehan,genoxd_ffxi_hide_ui,"`mail` | your PlayOnline mail, `msglist` with `titlehan` |"
+titlewin,xihq,The top bar: the title of the game menu in use (titlewin) and the help line explaining its choices (helpwind).
+titlewin,genoxd_ffxi_hide_ui,`titlewin` |  |
+titlewin,CatsAndBoats_VanaCore,"layout's +0x46, a window's +4 being its layout): ""menu    helpwind"" (the long bar), ""menu    titlewin"" (the box at"
+titlewin,CatsAndBoats_VanaCore,"The help bar's title box (""menu    titlewin""): its handler (window +0xC; made in 0x1014F800, 0x450 bytes) keeps where"
+trade,hide_ui window list,the trade is canceled
+trade,genoxd_ffxi_hide_ui,"`gift`, your side of a trade | if blocked, it does not open with the next trade, but the trade still moves its cursor through `gift`'s window, so the player's keys on the trade crash the client. A close is refused only while `trade` is open"
+trade,genoxd_ffxi_hide_ui,`trade` | the trade is canceled |
+trade,genoxd_ffxi_hide_ui,`gift` | `trade` |
+trade,genoxd_ffxi_hide_ui,"- `gift` while `trade` is open, since the trade's keys would crash the client"
+trddummy,genoxd_ffxi_hide_ui,`trddummy` |  |
+trdskill,hide_ui window list,craft skills (status menu)
+trdskill,genoxd_ffxi_hide_ui,`trdskill` | craft skills (status menu) |
+tskill1,hide_ui window list,it opens only for a crystal
+tskill1,genoxd_ffxi_hide_ui,"`synthesis` with an index | synthesis with the crystal at that inventory index: `tskill1`, with `inventor` listing what can go in and `iteminfo`, as using the crystal from the main menu's Items opens them |"
+tskill1,genoxd_ffxi_hide_ui,"`tskill1` | it opens only for a crystal | `open_set('synthesis', index)` |"
+tskill1,genoxd_ffxi_hide_ui,`tskill1` | synthesis confirm |
+tskill2,genoxd_ffxi_hide_ui,`tskill2` |  |
+tskill2,CatsAndBoats_VanaCore,"ingredients: ""menu    tskill1 "", and ""tskill2"" laid out under it, seen live 2026-10-23; the Mog House's delivery box as it's"
+ut_menu,hide_ui window list,Unity menu
+ut_menu,genoxd_ffxi_hide_ui,`ut_menu` | Unity menu |
+ut_menu,CatsAndBoats_VanaCore,"Currencies, ...) and the lists Unity and Merit Points open in its place (""ut_menu"","
+ut_menu,CatsAndBoats_VanaCore,"With it the lists it opens in its own place: Unity's (""ut_menu"", from its handler at 0x10148771) and Merit Points'"
+ut_menu,CatsAndBoats_VanaCore,"Unity's `ut_menu` and Merit Points' `merit1/2/3`), `magicmenu` (`mgcmenu`), `abilitymenu` (`abimenu`, `mp_mnabi`),"
+ut_point,hide_ui window list,Unity (status menu)
+ut_point,genoxd_ffxi_hide_ui,`ut_point` | Unity (status menu) |
+wepsort,genoxd_ffxi_hide_ui,"`auc2`, `auc3`, `aucweapo`, `aucammo`, `aucarmor`, `aucmagic`, `aucmater`, `aucfood`, `aucmeals`, `aucitem`, `wepsort`, `armsort` | `auc1` |"
+wepsort,genoxd_ffxi_hide_ui,"- `auc1` closes its category lists, `auc3`, `wepsort` and `armsort`"
+wepsort,genoxd_ffxi_hide_ui,`wepsort` |  |
+wepsort,CatsAndBoats_VanaCore,"auction.move/.x/.y     the auction house's menus (""menu    auc1"", ""auc2"", ""aucweapo"", ... ""wepsort"", ""armsort""):"
+windowps,CatsAndBoats_VanaCore,"down its left (ids 1 to 13, Gameplay first, the 13th, Gamepad, at the bottom), each a ""menu    windowps"" sprite, and its"
+windowps,CatsAndBoats_VanaCore,"VanaCore's sheet: its one sprite, the label, as the game's Config labels are made (""menu    windowps"" 338, Gameplay):"
+windowps,CatsAndBoats_VanaCore,"Its layout, ""menu    conf2win"": a window 366 x 296 whose one picture is ""menu    windowps"" sprite 465 (the panel: its"
+worldsel,genoxd_ffxi_hide_ui,`worldsel` |  |

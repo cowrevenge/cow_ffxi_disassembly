@@ -1,0 +1,110 @@
+"""Hand-built states for 10260880 - the refcount-bracketed field read (54 B, 22 instructions).
+
+Two inputs and one field decide everything:
+
+  [sp0+4]  the object buffer (edi). It is read at +0x44 and its header 0x64 bytes BELOW it is what both import
+           calls are handed, so a state pins a 0x110-byte window around it: the header words at buf-0x64 and
+           buf-0x4, and the reported word at buf+0x44.
+  [sp0+8]  the out pointer (ebx). Null is the whole error path - eax = 0x80004003, one push and one pop,
+           `ret 8`, and NEITHER import reached - so it is exercised on its own as well as in combination.
+  [edi+0x44]  the word that gets copied out to [ebx], between the two import calls.
+
+Every write is laid in <=32-byte chunks and every pointer is the address-of form, per the standing pin rules.
+
+The two imports are NOT pinned or stubbed: the prover binds the image's unbound hint/name slots to thunks at
+start-up, and what this row has to prove is that the function makes those two calls, in that order, with the
+header pointer, writes the field out between them, and cleans up its own frame. What the imports answer is
+thrown away (`xor eax,eax` before the last pop), so pinning them would only make the state lie about the world.
+
+  python build/mk_10260880_many.py && python build/try_pair.py 10260880 build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+
+def w(v):
+    return struct.pack('<I', v & 0xffffffff).hex()
+
+
+def chunked(region, base, data):
+    """Lay `data` at `base` in <=32-byte writes: a longer single write does not take."""
+    return [{'where': region, 'off': hex(base + i), 'bytes': bytes(data[i:i + 32]).hex()}
+            for i in range(0, len(data), 32)]
+
+
+def state(note, buf=0x1000, buf_region='heap', out=None, out_region='heap', field=0, head=0,
+          out_field=0, regs=None):
+    mem = []
+    # the window the entry touches: [buf-0x64, buf+0x48)
+    lo = bytearray(0x64)
+    lo[0x00:0x04] = struct.pack('<I', head & 0xffffffff)       # buf-0x64, the refcount the imports get
+    lo[0x60:0x64] = struct.pack('<I', (head ^ 0x01010101) & 0xffffffff)   # buf-0x4
+    mem += chunked(buf_region, buf - 0x64, lo)
+    mid = bytearray(0x48)
+    mid[0x44:0x48] = struct.pack('<I', field & 0xffffffff)     # buf+0x44, the reported word
+    mem += chunked(buf_region, buf, mid)
+    args = ['@%s+0x%x' % (buf_region, buf), '0', '0', '0']
+    if out is not None:
+        ob = bytearray(8)
+        ob[0:4] = struct.pack('<I', out_field & 0xffffffff)
+        mem += chunked(out_region, out, ob)
+        args[1] = '@%s+0x%x' % (out_region, out)
+    return {'note': note,
+            'args': args,
+            'nargs': 2,
+            'regs': dict({'eax': '0', 'ecx': '0', 'edx': '0', 'esi': '0', 'edi': '0', 'ebp': '0'},
+                         **(regs or {})),
+            'mem': mem}
+
+
+S = []
+
+# ---- the error path: no out pointer, so E_POINTER and neither import is reached -------------
+for f in (0, 1, 0x80004003, 0xffffffff, 0x12345678):
+    S.append(state('null out pointer, field %#x never read' % f, out=None, field=f))
+
+# ---- the success path across the field that is copied out -----------------------------------
+for f in (0, 1, 2, 3, 7, 8, 0x10, 0x64, 0x100, 0x80004003, 0x7fffffff, 0x80000000,
+          0xffffffff, 0x12345678, 0xdeadbeef, 0xcafebabe, 0x0099fffc, 0x103467b0):
+    S.append(state('field %#x copied to the out pointer' % f, out=0x2000, field=f))
+
+# ---- the buffer base: the imports are handed buf-0x64, so the header has to be real memory ---
+for base in (0x1000, 0x1100, 0x1200, 0x1400, 0x1800, 0x2400, 0x2800, 0x3000, 0x3400, 0x3800,
+             0x4000, 0x4800):
+    S.append(state('buffer at heap+%#x' % base, buf=base, out=0x2000, field=base, head=base ^ 0x5a))
+
+# ---- the refcount header the two imports are handed ------------------------------------------
+for h in (0, 1, 2, 3, 0x7fffffff, 0xffffffff):
+    S.append(state('header %#x' % h, buf=0x1000, out=0x2000, head=h, field=h * 3))
+
+# ---- where the result is written: heap, another heap slot, the stack --------------------------
+for i, (o, r) in enumerate(((0x2000, 'heap'), (0x2100, 'heap'), (0x2200, 'heap'),
+                            (0x40, 'stack'), (0x80, 'stack'))):
+    S.append(state('out pointer at %s+%#x' % (r, o), buf=0x1000, out=o, out_region=r,
+                   field=0xA5000000 + i, out_field=0xDEAD0000 + i))
+
+# ---- the entry registers, because REGS_STORE hands them to both imports -----------------------
+for i, regs in enumerate(({'eax': '0x1'}, {'ecx': '0x0099fffc'}, {'edx': '0x80000000'},
+                          {'esi': '0x103467b0'}, {'edi': '0x1'}, {'ebp': 'stack+0x40'},
+                          {'eax': '0xffffffff', 'ecx': '0xffffffff'},
+                          {'ebx': '0x10260880'}, {'esi': 'heap+0xf9c'}, {'edi': 'heap+0x1000'})):
+    S.append(state('entry registers set %d' % i, buf=0x1000, out=0x2000, field=i * 0x111, regs=regs))
+
+# ---- repeats: each state restores the world, so a second identical state is a real test that the
+# ---- two import calls behaved the same twice (a refcount shim with internal state would show up)
+for i in range(20):
+    S.append(state('repeat success %d' % i, buf=0x1000, out=0x2000, field=i))
+for i in range(10):
+    S.append(state('repeat error %d' % i, buf=0x1000, out=None, field=i))
+
+out = os.path.join('build', 'seeds_near', '10260880.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 10260880 written by hand (build/mk_10260880_many.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

@@ -1,0 +1,94 @@
+"""Add the cow_entry_fix that 10323f62's unit is missing, so --pin-entry is armed at all.
+
+The file on disk carries rise's block-entry switch (`case 0x10323f7du: ... goto E_10323f7d`) but predates
+rise's `cow_entry_fix` emitter, so the batch row's `entry_fix` pointer is NULL and `entry_arm()`
+(tools/cow/cowdiff.c:3153) drops EVERY --pin-entry in silence - the state runs from the function's entry,
+which in this SEH-resume fragment is an unconditional `goto L_10323fc6`, and seven sites stay unreached
+forever (`10323f8b, 10323f91, 10323f92, 10323f95, 10323f98, 10323f9b, 10323f9c` - the GetStringTypeA call).
+
+The fix is written in the shape tools/cow/rise/rise.py emits (rise.py:6113-6139), and says the two things the
+block assumes:
+
+  1. the frame it pushes into is `sp0 - 0x18000` (its own switch says `sp2 = sp0 - 0x18000u`), so that is
+     where esp must be when both sides start - entry_arm then checks it is committed;
+  2. it writes through `t3 * 2u` and `t3 * 2u - 2u` with t3 = [ebp+0x10], an index no state can name: a
+     pinned value gets doubled by the block and no region token survives that. The fix names a committed,
+     writable pair instead - half of an even address inside the very frame the block runs on. It runs ONCE,
+     before both sides (run_side(entry_fix_side, ...)), so the original and the unit still start from one and
+     the same state, which is the whole point of judge 14.
+
+The unit is backed up to build/ first: try_seed.py restores the SEED on no improvement, and this edit also
+changes the file whose sha the booked record stores, so restoring the unit is the caller's job
+(`git checkout -- src/lifted/cow_10323f62.c`).
+
+  python build/add_entry_fix_10323f62.py
+"""
+import io
+import os
+import shutil
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+P = os.path.join('src', 'lifted', 'cow_10323f62.c')
+BAK = os.path.join('build', 'cow_10323f62.c.pre-entry-fix')
+ANCHOR = '/* COW_ADAPTER BEGIN */'
+
+FIX = '''#ifdef COW_BLOCK_ENTRY
+/* BLOCK ENTRY (judge 14): the guest made to agree with what the unit assumes at a block, before both sides
+   start there (tools/cow/cowdiff.c, --pin-entry). 0: not a block the unit can start at.
+
+   Hand-written in the shape tools/cow/rise/rise.py emits: this file carries rise's block-entry switch but
+   predates its cow_entry_fix emitter, so the row's entry_fix pointer was NULL and every --pin-entry was
+   dropped in silence - and from this fragment's own entry the body is unreachable, because the entry block
+   ends in an unconditional jump to the epilogue.
+
+   The blocks below assume two things. (1) The frame the pushes go into is `sp0 - 0x18000` (the switch's own
+   `sp2 = sp0 - 0x18000u`), so esp is put there - entry_arm checks it names a committed page. (2) The block
+   at 0x10323f7d writes through `t3 * 2u` and `t3 * 2u - 2u` with `t3 = [ebp+0x10]`: a word-array index, which
+   a state cannot name because the block doubles whatever it is given and no region token survives that. The
+   fix supplies the pair instead - half of an even address in the frame the block itself runs on, so both
+   writes land in memory the state laid down. It runs once, before both sides, so the original and the unit
+   still start from one and the same state. */
+int cow_entry_fix_10323f62(Guest* g, uint32_t at)
+{
+    const uint32_t sp0 = g->esp;
+    switch (at)
+    {
+    case 0x10323f71u:                                /* the string-type query: [ebp+0x1c] names the string */
+    case 0x10323f78u:                                /* its global fallback, [0x109b27b8] */
+    {
+        uint32_t esp2 = (sp0 - 0x18000u) & ~1u;
+        g->esp = esp2;
+        (void)sp0;
+        return 1;
+    }
+    case 0x10323f7du:                                /* the block with the seven sites the entry can never reach */
+    {
+        uint32_t esp2 = (sp0 - 0x18000u) & ~1u;
+        g->esp = esp2;
+        wr32(g->ebp + 0x10u, esp2 >> 1u);            /* 2 * t3 == esp2: the writable array it ORs 0xffff into */
+        (void)sp0;
+        return 1;
+    }
+    }
+    return 0;
+}
+#endif
+
+'''
+
+src = io.open(P, encoding='utf-8').read()
+if 'cow_entry_fix_10323f62' in src:
+    print('the fix is already there')
+    raise SystemExit(0)
+if src.count(ANCHOR) != 1:
+    raise SystemExit('anchor %r found %d times' % (ANCHOR, src.count(ANCHOR)))
+if not os.path.isfile(BAK):
+    shutil.copyfile(P, BAK)
+src = src.replace(ANCHOR, FIX + ANCHOR, 1)
+with io.open(P, 'w', encoding='utf-8', newline='\n') as fh:
+    fh.write(src)
+print('added cow_entry_fix_10323f62 to %s (%d B); backup at %s' % (P, os.path.getsize(P), BAK))

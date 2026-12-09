@@ -1,0 +1,101 @@
+{
+  "comment": "Hand-written cowdiff states for f_10118db0 (ret=void stack_args=2). The unreached run is one shape repeated twice and then a comparison: 0x10118de9/0x10118e0a read `[eax+0x10]`, zero `[eax+0x24]`, and when the dword is not 5 push 0 (then 3) and call 0x10119970; 0x10118e1f writes edi to self+0x4c and calls 0x10118170; 0x10118e2b reads the object the global at 0x104e1d4c points at, compares the float at +0x48 with the constant at 0x103295d8, and tests the byte at +0x4e. The synthesized states leave eax and the globals to the fuzzer, so the `if (eax != 0u)` above the arms sent every state out early and the two callees were never answered - a call into a function whose world nobody set up faults both sides, which is agreement but not proof, so the sites after it never counted. rise says all of these blocks (each case takes eax/ecx/edx/self=esi/edi from the state and puts esp at sp0-0x10u where the callee reads its argument), so a state names the objects: eax an object with a readable +0x10 and writable +0x24, esi the same object as `self` (its +0x4c is written), the global image+0x4e1d4c & an object with the float at +0x48 and the byte at +0x4e - and the two callees ANSWERED, which is the only way the code after them is ever looked at.",
+  "states": [
+    {
+      "note": "0x10118de9 with [eax+0x10] = 1: the byte zero lands at eax+0x24 and 0x10118df5 pushes 0 and calls 0x10119970, which is answered so the walk continues past it",
+      "entry": "0x10118de9",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9000", "ecx": "0", "edx": "0", "esi": "heap+0x9000", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9010", "bytes": "01000000" },
+        { "where": "heap", "off": "0x9024", "bytes": "00" },
+        { "where": "heap", "off": "0x904c", "bytes": "0000" }
+      ],
+      "stubs": [ { "target": "0x10119970", "eax": "0", "pop": "0x4", "nargs": 1 } ]
+    },
+    {
+      "note": "0x10118de9 with [eax+0x10] = 5: the `if (t3 != 5u)` is false, so no call happens and 0x10118dfe runs on - the other side of the branch",
+      "entry": "0x10118de9",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9000", "ecx": "0", "edx": "0", "esi": "heap+0x9000", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9010", "bytes": "05000000" },
+        { "where": "heap", "off": "0x9024", "bytes": "ff" }
+      ]
+    },
+    {
+      "note": "0x10118e0a, the twin: [eax+0x10] = 1 so 0x10118e16 pushes 3 and calls 0x10119970 (answered)",
+      "entry": "0x10118e0a",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9040", "ecx": "0", "edx": "0", "esi": "heap+0x9040", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9050", "bytes": "01000000" },
+        { "where": "heap", "off": "0x9064", "bytes": "00" },
+        { "where": "heap", "off": "0x908c", "bytes": "0000" }
+      ],
+      "stubs": [ { "target": "0x10119970", "eax": "0", "pop": "0x4", "nargs": 1 } ]
+    },
+    {
+      "note": "and 0x10118e0a with [eax+0x10] = 5, the arm that skips the call",
+      "entry": "0x10118e0a",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "heap+0x9040", "ecx": "0", "edx": "0", "esi": "heap+0x9040", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x9050", "bytes": "05000000" },
+        { "where": "heap", "off": "0x9064", "bytes": "ff" }
+      ]
+    },
+    {
+      "note": "0x10118e1f: edi is written to self+0x4c (self is esi here) and 0x10118170 is called with the frame word - answered, so 0x10118e2b is reached",
+      "entry": "0x10118e1f",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "esi": "heap+0x90c0", "edi": "0x1234", "ebp": "0" },
+      "mem": [
+        { "where": "heap", "off": "0x910c", "bytes": "0000" }
+      ],
+      "stubs": [ { "target": "0x10118170", "eax": "0", "pop": "0x0", "nargs": 1 } ]
+    },
+    {
+      "note": "0x10118e2b: the global at 0x104e1d4c names an object whose float at +0x48 is 1.0 and whose byte at +0x4e is 0 - the fcomp with 0x103295d8 and the byte test then both run on values the state named rather than the fuzzer's",
+      "entry": "0x10118e2b",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "esi": "heap+0x90c0", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "image", "off": "0x4e1d4c", "bytes": "&heap+0x9200" },
+        { "where": "heap", "off": "0x9248", "bytes": "0000803f" },
+        { "where": "heap", "off": "0x924e", "bytes": "00" }
+      ]
+    },
+    {
+      "note": "the same block with the byte at +0x4e non-zero, which is the other side of the test at 0x10118e43, and the float a different value so the fcomp takes the other way",
+      "entry": "0x10118e2b",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "0", "ecx": "0", "edx": "0", "esi": "heap+0x90c0", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "image", "off": "0x4e1d4c", "bytes": "&heap+0x9280" },
+        { "where": "heap", "off": "0x92c8", "bytes": "0000c040" },
+        { "where": "heap", "off": "0x92ce", "bytes": "01" }
+      ]
+    },
+    {
+      "note": "0x10118e6b, the last block: it is the `else` of the byte test on eax, so eax's low byte is non-zero; it lays 0x41900000 and a pointer to sp0-8 in the frame and calls 0x10124700 with eax and the global at 0x104e1d4c - the global names an object and the callee is answered, so 0x10118e80 (the only site left) is walked instead of faulted in",
+      "entry": "0x10118e6b",
+      "nargs": 2,
+      "args": ["0", "0"],
+      "regs": { "eax": "1", "ecx": "0", "edx": "0", "esi": "heap+0x90c0", "edi": "0", "ebp": "0" },
+      "mem": [
+        { "where": "image", "off": "0x4e1d4c", "bytes": "&heap+0x9300" },
+        { "where": "heap", "off": "0x9348", "bytes": "0000803f" },
+        { "where": "heap", "off": "0x934e", "bytes": "00" },
+        { "where": "heap", "off": "0x9300", "bytes": "00000000" }
+      ]
+    }
+  ]
+}

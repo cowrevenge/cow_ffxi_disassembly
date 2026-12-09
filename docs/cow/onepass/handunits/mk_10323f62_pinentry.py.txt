@@ -1,0 +1,125 @@
+"""States for 10323f62 - starting the SEH-resume fragment AT its unreachable block.
+
+    10323f62: mov esp,[ebp-0x18] / ... / wr32([ebp-4],0xffffffff) / if (1) goto L_10323fc6
+
+The entry block's own tail is an unconditional jump to the epilogue (the machine folded
+`xor ebx,ebx / xor edi,edi / cmp ebx,edi / je` into `if (1)`), so from the function's entry the body can never
+run and seven sites sit unreached forever: 10323f8b, 10323f91, 10323f92, 10323f95, 10323f98, 10323f9b,
+10323f9c - the pushes and the `call dword ptr [0x103292c4]` (kernel32!GetStringTypeA).
+
+judge 14 is the answer, and it needed one thing this row lacked: the unit's `cow_entry_fix_10323f62`
+(build/add_entry_fix_10323f62.py). With it armed, a state's `entry` starts BOTH sides at the labelled block,
+and everything after that is the ordinary comparison.
+
+What a state has to supply is the frame the block reads and the epilogue unwinds:
+
+  [ebp+0x1c]      the string the query is about - pinned with the address-of form to a window this file lays,
+                  because the import dereferences it
+  [ebp-0x28] [ebp-0x2c] [ebp+8]   pushed as the import's arguments, so read
+  [ebp+0x10]      the word-array index - the fix overwrites this with half of a committed even address, because
+                  the block doubles whatever it finds there and no region token survives that
+  [ebp-0x10]      read back by the epilogue's `mov ecx,[ebp-0x10]; mov fs:[0],ecx`
+  [ebp-0x20]      written by the epilogue's first word
+  [ebp-0x38] down  the epilogue does `lea esp,[ebp-0x38]` and pops several registers, so that window has to be
+                  committed memory - hence the 0x100 bytes of pinned frame around ebp
+  [ebp] [ebp+4]   `leave` reads [ebp]
+
+All writes are <=32-byte chunks, and every pointer is the address-of form, per the standing pin rules.
+
+  python build/mk_10323f62_pinentry.py && python build/try_seed.py 10323f62
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+BLOCK = '0x10323f7d'          # the labelled block holding the seven unreached sites
+FRAME = 0xf00                 # ebp, inside the 4 KB `frame` region
+STR = 0x3000                  # where [ebp+0x1c] points
+
+
+def w(v):
+    return struct.pack('<I', v & 0xffffffff).hex()
+
+
+def chunked(region, base, data):
+    return [{'where': region, 'off': hex(base + i), 'bytes': bytes(data[i:i + 32]).hex()}
+            for i in range(0, len(data), 32)]
+
+
+def state(note, str_ptr='&heap+0x%x' % STR, c28=0x22222222, c2c=0x33333333, e8=0x11111111,
+          e1c=None, regs=None):
+    fr = bytearray(0x140)                       # ebp-0x40 .. ebp+0x100: the frame the block and epilogue use
+    def put(off, val):
+        fr[(off + 0x40) & 0x1ff] = 0            # touch, then write below
+    def setw(off, val):
+        i = (off + 0x40) & 0x1ff
+        fr[i:i + 4] = struct.pack('<I', val & 0xffffffff)
+    setw(0x8, e8)                               # pushed as an argument
+    setw(0x10, 0)                               # the array index: the fix supplies a committed pair
+    setw(0x14, 0)
+    setw(0x1c, (0 if e1c is None else e1c))     # the string pointer, unless it is the address-of below
+    setw(-0x10, 0)                              # the value the epilogue puts back into fs:[0]
+    setw(-0x18, 0)
+    setw(-0x20, 0)                              # written by the epilogue
+    setw(-0x28, c28)                            # pushed as an argument
+    setw(-0x2c, c2c)                            # pushed as an argument
+    setw(-0x40, 0)
+    setw(0, 0)                                  # `leave` reads [ebp]
+    setw(4, 0)
+    mem = chunked('frame', FRAME - 0x40, fr)
+    mem += chunked('heap', STR, bytearray(b'c:\\\x00\x00\x00\x00' + b'\x00' * 0x5c))
+    # THE PART THAT WAS MISSING FIRST TIME. The fix for this block does `g->esp = sp0 - 0x18000u`, and
+    # entry_arm() (tools/cow/cowdiff.c:3167) then refuses the pin-entry unless BOTH `g->esp` and
+    # `g->esp + 0x40` name committed pages - "a fix whose esp names no committed page read the state's
+    # argument words from nowhere and ended the chunk" (judge 17). sp0 - 0x18000 is inside the 512 KB `deep`
+    # stack region (deep+0x68000), which is there but NOT committed until a state writes it, so the frame the
+    # pushes go into is pinned here. Without these writes --pin-entry is dropped in silence and the row keeps
+    # reporting the same 36/43 as though the states had never been added.
+    mem += chunked('deep', 0x68000 - 0x20, bytearray(0x20))
+    mem += chunked('deep', 0x68000, bytearray(0x60))
+    if e1c is None and isinstance(str_ptr, str):
+        mem.append({'where': 'frame', 'off': hex(FRAME + 0x1c), 'bytes': str_ptr})
+    return {'note': note,
+            'entry': BLOCK,
+            'args': ['0', '0', '0', '0'],
+            'regs': dict({'ebp': 'frame+0x%x' % FRAME, 'eax': '0', 'ecx': '0', 'edx': '0',
+                          'ebx': '0', 'esi': '0', 'edi': '0'}, **(regs or {})),
+            'mem': mem}
+
+
+S = []
+
+# ---- the block, across what the query is handed ----------------------------------------------
+for i, e1c in enumerate((None, 0, 1, 0x7fffffff, 0xffffffff)):
+    S.append(state('query with [ebp+0x1c]=%s' % (('heap+0x3000' if e1c is None else hex(e1c))),
+                   e1c=e1c))
+for c28 in (0, 1, 0x40, 0x100, 0xffffffff):
+    S.append(state('argument [ebp-0x28]=%#x' % c28, c28=c28))
+for c2c in (0, 1, 0x20, 0xffff):
+    S.append(state('argument [ebp-0x2c]=%#x' % c2c, c2c=c2c))
+for e8 in (0, 1, 0x100, 0xdeadbeef):
+    S.append(state('argument [ebp+8]=%#x' % e8, e8=e8))
+
+# ---- the registers the block carries into the call --------------------------------------------
+for i, regs in enumerate(({'eax': '0x1'}, {'ecx': '0x0099fffc'}, {'edx': '0x80000000'},
+                          {'esi': '0x103467b0'}, {'edi': '0x1'},
+                          {'eax': '0xffffffff', 'ecx': '1', 'edx': '2'})):
+    S.append(state('entry registers set %d' % i, regs=regs))
+
+# ---- repeats: the block writes 0xffff through the array the fix named, so a second identical
+# ---- state proves the write is reproducible rather than left over from the previous one
+for i in range(30):
+    S.append(state('repeat block %d' % i, c28=i, c2c=i * 3, e8=i * 7))
+
+out = os.path.join('build', 'seeds_near', '10323f62.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'pin-entry states for 10323f62 (build/mk_10323f62_pinentry.py): the fragment entry '
+                          'block ends in an unconditional jump to the epilogue, so the body has to be started '
+                          'at its block with --pin-entry, which needs the unit cow_entry_fix',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

@@ -1,0 +1,2891 @@
+{
+ "comment": "IAT tail jump 102d8f9b: the single instruction reads the import slot at 0x103cc4ec and jumps through it, so the state has to be the loader and name a target that returns; both sides see one world because pins are applied before either side runs",
+ "states": [
+  {
+   "note": "state 0: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 1: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 2: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 3: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 4: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 5: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 6: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 7: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 8: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 9: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 10: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 11: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 12: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 13: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 14: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 15: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 16: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 17: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 18: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 19: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 20: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 21: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 22: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 23: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 24: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 25: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 26: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 27: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 28: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 29: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 30: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 31: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 32: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 33: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 34: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 35: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 36: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 37: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 38: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 39: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 40: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 41: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 42: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 43: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 44: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 45: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 46: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 47: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 48: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 49: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 50: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 51: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 52: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 53: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 54: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 55: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 56: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 57: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 58: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 59: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 60: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 61: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 62: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 63: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 64: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 65: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 66: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 67: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 68: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 69: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 70: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 71: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 72: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 73: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 74: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 75: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 76: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 77: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 78: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 79: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 80: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 81: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 82: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 83: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 84: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 85: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 86: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 87: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 88: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 89: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 90: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 91: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 92: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 93: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 94: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 95: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 96: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 97: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 98: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 99: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 100: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 101: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 102: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 103: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 104: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 105: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 106: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 107: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 108: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 109: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  },
+  {
+   "note": "state 110: the loader filled 0x103cc4ec with 0x100010e0 (mov eax,imm; ret), so the tail jump has a target that returns",
+   "nargs": 4,
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "esi": "0",
+    "edi": "0",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "image",
+     "off": "0x3cc4ec",
+     "bytes": "e0100010"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3925 @@
+{
+  "comment": "hand states for 10109180 (cow_text_from_int, wearedone.txt part 1). The row hung in a callee: the digit formatter 0x1010a090 -> 0x10109fe0 -> 0x101091d0 strlen's whatever [self+4] holds (`repne scasb` at 0x10109216), and three quarters of fuzz states run those callees for real (cowdiff.c answers the row's stub list only for the quarter with (st & 0x30)==0x30), so the fuzz tail never came back (measured: --states 40 passes 11/11 clean=17, --states 100 is killed). These states ANSWER the callees the way the file says (part 1: 'the hang was in a callee. The judge answers callees, so states that answer them should go gold'), with self in the sandbox so the vtable store at 0x10109183 lands in mapped memory. Family A lets 0x10109100 run for real so the buffer clear is still executed; family B answers both and walks the formatter's digit classes.",
+  "states": [
+    {
+      "note": "A: value 0, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "A: value 1, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "1"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "A: value -1, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "-1"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "A: value 7, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "7"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "A: value -7, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "-7"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "A: value 123, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "123"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "A: value -123, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "-123"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "A: value 2147483647, 0x10109100 runs for real (clears the buffer word), formatter answered",
+      "nargs": 1,
+      "args": [
+        "2147483647"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 1, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "1"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -1, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-1"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 2, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "2"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -2, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-2"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 3, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "3"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -3, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-3"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 4, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "4"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -4, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-4"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 5, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "5"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -5, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-5"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 6, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "6"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -6, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-6"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 7, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "7"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -7, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-7"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 8, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "8"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -8, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-8"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 9, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "9"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -9, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-9"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 10, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "10"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -10, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-10"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 11, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "11"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -11, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-11"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 19, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "19"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -19, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-19"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 20, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "20"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -20, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-20"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 42, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "42"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -42, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-42"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 99, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "99"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -99, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-99"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 100, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "100"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -100, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-100"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 101, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "101"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -101, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-101"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 199, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "199"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -199, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-199"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 250, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "250"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -250, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-250"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 500, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "500"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -500, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-500"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 999, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "999"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -999, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-999"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 1000, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "1000"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -1000, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-1000"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 1001, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "1001"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -1001, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-1001"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 4096, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "4096"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -4096, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-4096"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 9999, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "9999"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -9999, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-9999"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 10000, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "10000"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -10000, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-10000"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 65535, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "65535"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -65535, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-65535"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 99999, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "99999"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -99999, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-99999"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 100000, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "100000"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -100000, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-100000"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 2147483647, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "2147483647"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value -2147483648, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "-2147483648"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2000, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2000"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2004",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2100, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2100"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2104",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2200, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2200"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2204",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2300, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2300"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2304",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2400, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2400"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2404",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2500, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2500"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2504",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2600, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2600"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2604",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    },
+    {
+      "note": "B: value 0, self heap+0x2700, both callees answered (the entry has one block: 0x10109180..0x1010919b)",
+      "nargs": 1,
+      "args": [
+        "0"
+      ],
+      "regs": {
+        "ecx": "heap+0x2700"
+      },
+      "mem": [
+        {
+          "where": "heap",
+          "off": "0x2704",
+          "bytes": "00000000"
+        }
+      ],
+      "stubs": [
+        {
+          "target": "0x10109100",
+          "eax": "0",
+          "pop": "0",
+          "nargs": "0"
+        },
+        {
+          "target": "0x1010a090",
+          "eax": "0",
+          "pop": "4",
+          "nargs": "1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4384 @@
+{
+ "comment": "hand states for 102e8a03 by build/forest.py: one object whose dereferenced fields point back at itself, so every pointer chase the unit performs lands in mapped memory, and the frame words the fix cases read laid down in the unit's own sp1-relative spelling",
+ "states": [
+  {
+   "note": "entry with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    }
+   ]
+  },
+  {
+   "note": "block 102e8a1c with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a1c"
+  },
+  {
+   "note": "block 102e8a2a with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a2a"
+  },
+  {
+   "note": "block 102e8a2c with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a2c"
+  },
+  {
+   "note": "block 102e8a33 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a33"
+  },
+  {
+   "note": "block 102e8a4b with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a4b"
+  },
+  {
+   "note": "block 102e8a4f with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a4f"
+  },
+  {
+   "note": "block 102e8a66 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a66"
+  },
+  {
+   "note": "block 102e8a6e with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a6e"
+  },
+  {
+   "note": "block 102e8a7b with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a7b"
+  },
+  {
+   "note": "block 102e8a89 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a89"
+  },
+  {
+   "note": "block 102e8a90 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8a90"
+  },
+  {
+   "note": "block 102e8aa5 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8aa5"
+  },
+  {
+   "note": "block 102e8aad with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8aad"
+  },
+  {
+   "note": "block 102e8ab4 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8ab4"
+  },
+  {
+   "note": "block 102e8ac2 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8ac2"
+  },
+  {
+   "note": "block 102e8ace with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8ace"
+  },
+  {
+   "note": "block 102e8ad0 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8ad0"
+  },
+  {
+   "note": "block 102e8ad9 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8ad9"
+  },
+  {
+   "note": "block 102e8ae0 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8ae0"
+  },
+  {
+   "note": "block 102e8ae5 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8ae5"
+  },
+  {
+   "note": "block 102e8af8 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8af8"
+  },
+  {
+   "note": "block 102e8afc with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8afc"
+  },
+  {
+   "note": "block 102e8b0a with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8b0a"
+  },
+  {
+   "note": "block 102e8b1d with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8b1d"
+  },
+  {
+   "note": "block 102e8b25 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8b25"
+  },
+  {
+   "note": "block 102e8b2e with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8b2e"
+  },
+  {
+   "note": "block 102e8b3a with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8b3a"
+  },
+  {
+   "note": "block 102e8b3e with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8b3e"
+  },
+  {
+   "note": "block 102e8b53 with the self-similar object",
+   "args": [
+    "@heap+0x2000"
+   ],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x2000",
+    "edx": "0",
+    "ebx": "heap+0x2000",
+    "esi": "heap+0x2000",
+    "edi": "heap+0x2000",
+    "ebp": "frame+0xffc"
+   },
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x200c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2010",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2014",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2018",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x201c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2020",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2024",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2030",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2034",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2050",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2064",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2068",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x2460",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "heap",
+     "off": "0x246c",
+     "bytes": "&heap+0x2000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfcc",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd0",
+     "bytes": "00000000"
+    },
+    {
+     "where": "frame",
+     "off": "0xfd4",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x102e8b53"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+"""build/triage_rows.py - rank hand-model candidates by DIFFICULTY, not size.
+
+The cost of a hand unit is not its bytes; it is (a) how many indirect calls it
+has to pair with a FAKE+stub, (b) whether it divides (a zero divisor is a same-
+crash that buys no coverage), (c) how deep an object graph its states have to
+build before the interesting branch is reached, and (d) how many distinct
+blocks it has to light up to satisfy blocks N/N.
+
+Reads the same ground truth the model lane reads (conveyor.facts / contract_for)
+and prints one line per row, cheapest first.
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.join('tools', 'cow'))
+sys.path.insert(0, 'tools')
+
+import conveyor  # noqa: E402
+
+
+def ins_lines(entry):
+    try:
+        cline, ctext = conveyor.contract_for(entry)
+    except Exception as e:                                   # noqa: BLE001
+        return None, None, ['contract: %s' % e]
+    try:
+        f = conveyor.facts(entry)
+    except Exception as e:                                   # noqa: BLE001
+        return cline, ctext, ['facts: %s' % e]
+    return cline, ctext, f
+
+
+DIV = re.compile(r'\b(idiv|div)\b')
+LOOP = re.compile(r'^\s*[0-9a-f]{8}:\s*(loop|loope|loopne)\b')
+PUSH = re.compile(r'^\s*[0-9a-f]{8}:\s*push\b')
+
+
+def score(entry):
+    cline, ctext, f = ins_lines(entry)
+    ins = f.get('ins') or [] if isinstance(f, dict) else []
+    calls = f.get('calls') or [] if isinstance(f, dict) else []
+    rets = f.get('rets') if isinstance(f, dict) else None
+    virt = [c for c in calls if not c.get('callee')]
+    direct = [c for c in calls if c.get('callee')]
+    lines = []
+    for x in ins:
+        if isinstance(x, str):
+            lines.append(x)
+        else:
+            a = x[0]
+            rest = ' '.join(str(y) for y in x[1:])
+            lines.append('%x: %s' % (a, rest) if isinstance(a, int) else '%s: %s' % (a, rest))
+    txt = '\n'.join(lines)
+    div = len(DIV.findall(txt))
+    pushes = len(PUSH.findall(txt))
+    loops = len(LOOP.findall(txt))
+    # memory-depth proxy: how many distinct [reg + disp] loads with a nonzero
+    # displacement (each one is a word a state has to pin)
+    flds = set(re.findall(r'mov\s+\w+,\s*dword ptr \[(e\w+|esi|edi)\s*\+\s*(0x[0-9a-f]+)\]', txt))
+    hard = (2 * len(virt)) + div + loops + len(flds) // 4
+    return dict(entry=entry, size=len(ins) and None or 0, ins=len(ins), calls=len(calls),
+                virt=len(virt), direct=len(direct), div=div, loops=loops,
+                fields=len(flds), pushes=pushes, hard=hard,
+                rets=rets, contract=cline)
+
+
+def main():
+    q = json.load(open(os.path.join('build', 'model_queue.json'), encoding='utf-8'))
+    rows = q if isinstance(q, list) else q.get('rows', [])
+    out = []
+    for r in rows:
+        try:
+            out.append(score(r['entry']))
+        except Exception as e:                               # noqa: BLE001
+            out.append(dict(entry=r['entry'], err=str(e)))
+    out.sort(key=lambda d: (d.get('hard', 99), -d.get('ins', 0)))
+    print('%-11s %5s %4s %4s %4s %3s %3s %3s %3s  %s' % (
+        'entry', 'ins', 'call', 'virt', 'dir', 'div', 'lop', 'flds', 'hard', 'contract'))
+    for d in out:
+        if 'err' in d:
+            print('%-11s ERR %s' % (d['entry'], d['err']))
+            continue
+        print('%-11s %5d %4d %4d %4d %3d %3d %3d %3d  %s' % (
+            d['entry'], d['ins'], d['calls'], d['virt'], d['direct'], d['div'],
+            d['loops'], d['fields'], d['hard'], (d['contract'] or '')[:52]))
+
+
+if __name__ == '__main__':
+    main()

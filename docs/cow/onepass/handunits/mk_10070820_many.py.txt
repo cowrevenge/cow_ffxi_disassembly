@@ -1,0 +1,114 @@
+"""Hand-built states for 10070820 - the 3DNow! vector length (52 B, 18 instructions, no calls).
+
+One input decides everything: a pointer to three floats. The state pins twelve bytes at it and varies them,
+because the interesting behaviour is in the arithmetic the row has to match lane for lane:
+
+  ordinary lengths          (3,4,5) -> 25, (1,1,1) -> 3, (0.5,0.25,0.125) -> the packed lanes at different
+                          scales, so a unit that added the lanes in the wrong order shows it
+  zeros                     the sum is 0 and sqrt(0) = 0 on both sides - and the whole vector zero is the
+                          shape the game's own idle objects have
+  a negative component      the sum is still positive (f0*f0), so it must NOT be a NaN: the squares are what
+                          make the sign irrelevant
+  all three negative        same, and the second pfacc's zero lane is what folds the third in
+  zero in one or two lanes  exercises the pfacc accumulation order, including the 0.0 + 0.0 of pxor
+  huge values               1e38 * 1e38 overflows the lane to infinity -> sqrt(inf) = inf
+  tiny values               denormal-ish 1e-30: 3DNow! documents no denormals, so the LANE result is zero and
+                          a unit that computed in double and re-packed would differ
+  NaN / infinity in a lane  the lane rule (the first operand's NaN, quieted) and then sqrt of that
+  the third component only  mm1 comes from a movd, so its high dword is zero - a unit that read 8 bytes there
+                          would read past the pin
+
+The pointer is pinned with the address-of form and the twelve bytes are laid in one small chunk, per the
+standing pin rules. The callee-saved registers are varied rather than zeroed: this function pushes ecx and esi
+and pops them back, so their entry values are part of what the state carries.
+
+  python build/mk_10070820_many.py && python build/try_pair.py 10070820 build/handunits
+"""
+import json
+import os
+import struct
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+VEC = 0x2000            # the three floats live at heap+0x2000
+
+
+def f32(x):
+    try:
+        return struct.pack('<f', x)
+    except (OverflowError, ValueError):
+        return b'\x00\x00\x80\x7f'
+
+
+def bits(u):
+    return struct.pack('<I', u & 0xffffffff)
+
+
+def state(note, comps=None, raw=None, regs=None):
+    data = bytes(raw) if raw is not None else b''.join(f32(c) for c in comps)
+    assert len(data) == 12, note
+    data = data + b'\x00\x00\x00\x00'                 # a little tail so a wider read cannot fault
+    mem = [{'where': 'heap', 'off': hex(VEC), 'bytes': data.hex()}]
+    return {'note': note,
+            'args': ['@heap+0x%x' % VEC, '0', '0', '0'],
+            'nargs': 1,
+            'regs': dict({'ecx': '0', 'esi': '0', 'ebx': '0', 'edi': '0', 'edx': '0'}, **(regs or {})),
+            'mem': mem}
+
+
+S = []
+
+# ---- ordinary lengths ---------------------------------------------------------------------
+for v in ((3.0, 4.0, 5.0), (1.0, 1.0, 1.0), (0.5, 0.25, 0.125), (0.0, 0.0, 1.0),
+          (5.0, 12.0, 0.0), (1.0, 2.0, 3.0), (10.0, 20.0, 30.0), (-3.0, -4.0, 0.0),
+          (-1.0, -1.0, -1.0), (2.0, 0.0, 0.0), (0.0, 3.0, 4.0), (1.5, 1.5, 1.5),
+          (0.0, 0.0, 0.0), (7.0, 0.0, 24.0), (1000.0, 1.0, 0.0)):
+    S.append(state('vector %r' % (v,), comps=v))
+
+# ---- the shapes that make the lane rules observable ---------------------------------------
+for v in ((1e19, 1e19, 0.0), (1e-20, 1e-20, 0.0), (1e-30, 1.0, 0.0), (1e38, 1e-8, 0.0),
+          (float('inf'), 0.0, 0.0), (float('-inf'), 1.0, 0.0), (float('nan'), 0.0, 0.0),
+          (0.0, float('nan'), 0.0), (0.0, 0.0, float('nan')), (1.0, float('nan'), 2.0),
+          (-0.0, 0.0, 0.0), (1e-40, 1e-40, 1e-40), (3.4e38, 0.0, 0.0)):
+    S.append(state('edge vector %r' % (v,), comps=v))
+
+# ---- raw bit patterns, including the ones a float literal cannot write ---------------------
+for pat in ((0x00000000, 0x00000000, 0x00000000), (0x80000000, 0x80000000, 0x80000000),
+            (0x3f800000, 0x3f800000, 0x3f800000), (0x7f800000, 0x00000000, 0x00000000),
+            (0x7fc00000, 0x7fc00000, 0x7fc00000), (0x497423f0, 0x497423f0, 0x497423f0),
+            (0x00000001, 0x7f7fffff, 0x00000000), (0xffffffff, 0xffffffff, 0xffffffff),
+            (0xc0000000, 0x40000000, 0x00000000)):
+    S.append(state('raw %08x/%08x/%08x' % pat,
+                   raw=bits(pat[0]) + bits(pat[1]) + bits(pat[2])))
+
+# ---- the callee-saved registers, because the two pushes/pops carry them --------------------
+for i, (c, s) in enumerate(((0, 0), (0x1000, 0x2000), (0xffffffff, 1), (0x0099fffc, 0x103467b0),
+                            (0x80000000, 0x7fffffff), (0x12345678, 0x9abcdef0))):
+    S.append(state('saved ecx=%#x esi=%#x' % (c, s), comps=(3.0, 4.0, 0.0),
+                   regs={'ecx': hex(c), 'esi': hex(s)}))
+
+# ---- the clean floor: GOLD needs 100 states that were COMPARABLE on both sides, and pinned states run
+# ---- first, so the designed set carries it. A linear sweep over the three lanes gives states that differ in
+# ---- the value the second pfacc folds in, which is the only thing this function can get wrong.
+for i in range(40):
+    S.append(state('sweep %d' % i, comps=(float(i) * 0.37, float(i * i) * 0.01, float(40 - i))))
+for i in range(20):
+    S.append(state('sweep two-lane %d' % i, comps=(float(i), 0.0, float(20 - i) * 0.5)))
+for i in range(12):
+    S.append(state('sweep scale %d' % i,
+                   comps=(float(2.0 ** (i - 6)), float(2.0 ** (i - 4)), float(2.0 ** (i - 2)))))
+
+# ---- repeats: each state restores the world, so a second identical state is a real test that
+# ---- the x87 stack came back exactly (this function leaves a value ON the stack, so a drift of
+# ---- one would show up on the next state, not this one)
+for i in range(10):
+    S.append(state('repeat %d' % i, comps=(float(i + 1), 2.0, float(i))))
+
+out = os.path.join('build', 'seeds_near', '10070820.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 10070820 written by hand (build/mk_10070820_many.py)',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

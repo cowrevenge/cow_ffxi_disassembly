@@ -1,0 +1,217 @@
+{
+ "comment": "hand states for 102668c0 by build/mk_102668c0.py: the four unreached blocks are all start-able and their fix cases rebase g->esp, so a state only names the image global and each stdcall import's answer with its own cleanup",
+ "states": [
+  {
+   "note": "a74: global clear - walks a74, a7d, a88 and the pump at a91",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "ebp": "0",
+    "esi": "0",
+    "edi": "0x7"
+   },
+   "stubs": [
+    {
+     "target": "0x1032933c",
+     "eax": "0x1234",
+     "pop": "0x4",
+     "nargs": 1
+    },
+    {
+     "target": "0x103293e8",
+     "eax": "0x0",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x10329218",
+     "eax": "0x1234",
+     "pop": "0x0",
+     "nargs": 3
+    },
+    {
+     "target": "0x10329328",
+     "eax": "0x0",
+     "pop": "0x10",
+     "nargs": 4
+    }
+   ],
+   "mem": [
+    {
+     "where": "0x1067a2a4",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x10266a74"
+  },
+  {
+   "note": "a74: the global already holds an id - the jne goes straight to the pump",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "ebp": "0",
+    "esi": "0",
+    "edi": "0x3"
+   },
+   "stubs": [
+    {
+     "target": "0x1032933c",
+     "eax": "0x1234",
+     "pop": "0x4",
+     "nargs": 1
+    },
+    {
+     "target": "0x103293e8",
+     "eax": "0x0",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x10329218",
+     "eax": "0x1234",
+     "pop": "0x0",
+     "nargs": 3
+    },
+    {
+     "target": "0x10329328",
+     "eax": "0x0",
+     "pop": "0x10",
+     "nargs": 4
+    }
+   ],
+   "mem": [
+    {
+     "where": "0x1067a2a4",
+     "off": "0",
+     "bytes": "78560000"
+    }
+   ],
+   "entry": "0x10266a74"
+  },
+  {
+   "note": "a7d: RegisterWindowMessageA fails, so the je at 10266a8f leaves the pump out",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "ebp": "0",
+    "esi": "0",
+    "edi": "0x0"
+   },
+   "stubs": [
+    {
+     "target": "0x1032933c",
+     "eax": "0x0",
+     "pop": "0x4",
+     "nargs": 1
+    },
+    {
+     "target": "0x103293e8",
+     "eax": "0x0",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x10329218",
+     "eax": "0x1234",
+     "pop": "0x0",
+     "nargs": 3
+    },
+    {
+     "target": "0x10329328",
+     "eax": "0x0",
+     "pop": "0x10",
+     "nargs": 4
+    }
+   ],
+   "mem": [
+    {
+     "where": "0x1067a2a4",
+     "off": "0",
+     "bytes": "00000000"
+    }
+   ],
+   "entry": "0x10266a7d"
+  },
+  {
+   "note": "aa2: the pump returned a message - one more pass, then PeekMessage says stop",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x1",
+    "ecx": "0",
+    "edx": "0",
+    "ebx": "0",
+    "ebp": "0",
+    "esi": "0",
+    "edi": "0x0"
+   },
+   "stubs": [
+    {
+     "target": "0x1032933c",
+     "eax": "0x1234",
+     "pop": "0x4",
+     "nargs": 1
+    },
+    {
+     "target": "0x103293e8",
+     "eax": "0x0",
+     "pop": "0x14",
+     "nargs": 5
+    },
+    {
+     "target": "0x10329218",
+     "eax": "0x1234",
+     "pop": "0x0",
+     "nargs": 3
+    },
+    {
+     "target": "0x10329328",
+     "eax": "0x0",
+     "pop": "0x10",
+     "nargs": 4
+    }
+   ],
+   "mem": [
+    {
+     "where": "0x1067a2a4",
+     "off": "0",
+     "bytes": "78560000"
+    }
+   ],
+   "entry": "0x10266aa2"
+  }
+ ]
+}

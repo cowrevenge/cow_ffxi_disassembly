@@ -1,0 +1,121 @@
+"""Hand-built states for 102eb2c8 - the shader-register-name parser (929 B, 320 instructions, 5 calls).
+
+The row has never had a unit or a seed, so the only states it ever ran were fuzzed ones: 75 clean, 157 that
+fault on both sides, and 10 where the two sides disagree because a fuzzed name walks into the error reporter
+on one side only. Coverage was therefore never counted (blocks 0/0).
+
+What the function reads, in full:
+  ecx          -> self; the only fields it touches are [self+0xac] (does the object have a modifier table)
+                  and [self+0x98] (the error flag it sets when it reports)
+  [ebp+8]      -> name, a NUL-terminated string that is walked by two character classes and then TRUNCATED IN
+                  PLACE at the digit boundary (the byte is parked in the caller's own slot [ebp+0x13])
+  [ebp+0xc]    -> arg_c: an index (masked to 0x1fff) or, on the indexed path, part of the returned value
+  [ebp+0x10]   -> arg_10: non-zero selects the indexed form, which matches only the class letter 'c' and
+                  reports with one of two format strings chosen by bit 13 of arg_c
+
+So every branch is reachable from four knobs: the bytes of `name`, whether [self+0xac] is zero, arg_10, and
+bit 13 of arg_c. The character classes are the CTYPE TABLE'S (0x1031471e accepts a letter, 0x1031479c a
+digit), which live in the image, so nothing here pins them - both sides read the same bytes.
+
+  python build/mk_102eb2c8_many.py && python build/try_pair.py 102eb2c8 docs/cow/onepass/handunits
+"""
+import json
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+SELF = 'heap+0x2000'
+NAME = 0x9000                 # the name lives at heap+0x9000; args[0] is '@heap+0x9000'
+TABLE = 0x2800                # what [self+0xac] points at when the object HAS a modifier table
+CHUNK = 14                    # words per mem write: a single write longer than ~32 bytes does not take
+
+
+def hexbytes(data, base):
+    """raw little-endian hex for a byte string laid at `base`"""
+    return data.hex()
+
+
+def state(note, name, table=True, arg_c=0, arg_10=0):
+    """one state: the name packet, self's 0xac word, and the three stack arguments"""
+    buf = bytearray(name.encode('latin-1') if isinstance(name, str) else bytes(name))
+    while len(buf) % 2:
+        buf += b'\x00'
+    mem = []
+    for i in range(0, len(buf), CHUNK * 2):
+        piece = bytes(buf[i:i + CHUNK * 2])
+        mem.append({'where': 'heap', 'off': hex(NAME + i), 'bytes': hexbytes(piece, NAME + i)})
+    # [self + 0xac]: the modifier table pointer, or zero for the no-table branch
+    mem.append({'where': 'heap', 'off': '0x20ac',
+                'bytes': ('&heap+0x%x' % TABLE) if table else '00000000'})
+    return {'note': note,
+            'args': ['@heap+0x%x' % NAME, hex(arg_c), hex(arg_10), '0'],
+            'regs': {'ecx': SELF},
+            'mem': mem}
+
+
+S = []
+
+# ---- the table branch: each class letter with a digit part, so the parse returns (suf|num|class) ----------
+for cls, want in (('v', 0x10000000), ('r', 0x00000000), ('c', 0x20000000), ('t', 0x30000000)):
+    S.append(state('table: class %s with a digit part -> 0x%08x' % (cls, want), '%s3' % cls))
+
+# ---- the table branch: every modifier suffix (the compare length includes the terminator, so the suffix has
+# to END the name; the adds are 5/4/3/3/3 as in the disassembly) --------------------------------------------
+for suf, bits in (('_bias', 0x2000000), ('_bx2', 0x4000000), ('_x2', 0x7000000),
+                  ('_dz', 0x9000000), ('_db', 0x9000000), ('_dw', 0xa000000), ('_da', 0xa000000)):
+    S.append(state('table: v3%s -> 0x%08x' % (suf, bits | 3 | 0x10000000), 'v3' + suf))
+
+# a suffix that matches none of the seven: the ladder falls out at 102eb3cb with [ebx] still '_' -> report
+S.append(state('table: v3_zz matches no suffix -> 3-arg report', 'v3_zz'))
+# '_' is not a letter or a digit, so a name that merely STARTS with one skips the ladder at 102eb332
+S.append(state('table: _v3 is not a letter -> the ladder is skipped, then the class match fails', '_v3'))
+
+# ---- the no-table branch: the four output names (these need the digit part ABSENT) -------------------------
+for nm, want in (('oPos', 0x40000000), ('oPts', 0x40000002), ('oFog', 0x40000001)):
+    S.append(state('no table: %s -> 0x%08x' % (nm, want), nm, table=False))
+
+# ---- the no-table branch: the class letters (these need the digit part PRESENT) ----------------------------
+for cls, want in (('v', 0x10000000), ('r', 0x00000000), ('c', 0x20000000), ('a', 0x30000000)):
+    S.append(state('no table: class %s3 -> 0x%08x' % (cls, want | 3), '%s3' % cls, table=False))
+for nm, want in (('oD', 0x50000000), ('oT', 0x60000000)):
+    S.append(state('no table: %s3 -> 0x%08x' % (nm, want | 3), nm + '3', table=False))
+
+# ---- the failure paths -------------------------------------------------------------------------------------
+# a digit part the parse rejects (103128b2 is atoi-like; >= 0x2000 sets keep=0 at 102eb3fa)
+S.append(state('table: v9000 - the number is out of range -> keep=0 -> 3-arg report', 'v9000'))
+# trailing junk after the digits: 102eb3fe jne report
+S.append(state('table: v0zz - trailing junk after the digits -> 3-arg report', 'v0zz'))
+# nothing the class match knows: all nine compares fail -> 102eb5da restores the byte, then reports
+S.append(state('table: x3 matches no class -> restore the byte, 3-arg report', 'x3'))
+# the empty name: both walks break immediately, saw=0, keep=1, and no class matches
+S.append(state('table: the empty name -> 3-arg report', ''))
+# a name of only letters: the digit walk never runs, so saw=0 and the parse is skipped (102eb3e7)
+S.append(state('table: vvv - letters only, saw=0, no class match', 'vvv'))
+
+# ---- the indexed path (arg_10 != 0): only the class letter 'c' is accepted, and it needs saw == 0 ----------
+S.append(state('indexed: "c" with saw=0 -> 0x20000000 | arg_c', 'c', arg_c=0x11, arg_10=1))
+S.append(state('indexed: "c[3]" - the name is not just "c" -> 4-arg report, format A (bit 13 clear)',
+               'c[3]', arg_c=0x11, arg_10=1))
+S.append(state('indexed: "v" is not "c" -> 4-arg report, format A', 'v', arg_c=0x11, arg_10=1))
+S.append(state('indexed: "v" with arg_c bit 13 set -> 4-arg report, format B', 'v',
+               arg_c=0x2011, arg_10=1))
+S.append(state('indexed: "c" but arg_c has bit 13 set -> returns with the index', 'c',
+               arg_c=0x2011, arg_10=7))
+# an indexed name whose digit part exists -> saw != 0 -> the 'c' compare passes but the saw test fails
+S.append(state('indexed: "c3" has a digit part, so saw != 0 -> report', 'c3', arg_c=0x11, arg_10=1))
+
+# ---- a number that lands in the low 13 bits, so the returned value is not just the class --------------------
+S.append(state('table: r12 -> num=12, no class bits', 'r12'))
+S.append(state('table: t8_bias -> 0x2000000 | 8 | 0x30000000', 't8_bias'))
+S.append(state('no table: oT7 -> 0x50000000 | 7', 'oT7', table=False))
+
+out = os.path.join('build', 'seeds_near', '102eb2c8.json')
+with open(out, 'w', encoding='utf-8', newline='\n') as fh:
+    json.dump({'comment': 'states for 102eb2c8 written by hand (build/mk_102eb2c8_many.py) - the name packet, '
+                          'the modifier-table flag, and the two index arguments are the only knobs',
+               'states': S}, fh, indent=1)
+print('wrote %s with %d states' % (out, len(S)))

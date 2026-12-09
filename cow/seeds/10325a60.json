@@ -1,0 +1,71 @@
+{
+ "comment": "hand states for 10325a60 (the string-handle worker). The unreached blocks are the tail of the arg1==1 path: every one sits behind a call the fuzz never answers. Two things a generated state never got right together: (1) the unit's frame is the ENTRY's frame - COW_ENTRY_SP0 is cow_entry_sp0, the esp before cow_entry_fix rebases side A - so the epilogue's own-frame check wants ebp = frame+0xffc, whatever depth the block's pushes take A down to; (2) the body reads the caller's words through [ebp+8..0x14], which with that ebp are exactly the entry's argument words, so they are named as args and not as raw frame bytes.",
+ "states": [
+  {
+   "note": "hand: starts at 10325abe - the handle path with every callee answered non-null, so the unit reaches its own epilogue",
+   "entry": "0x10325abe",
+   "nargs": 4,
+   "args": ["0", "0", "0", "@heap+0x9100"],
+   "regs": {
+    "eax": "1",
+    "ecx": "heap+0x9000",
+    "edx": "0",
+    "ebx": "0",
+    "ebp": "frame+0xffc",
+    "esi": "heap+0x9080",
+    "edi": "heap+0x90c0"
+   },
+   "stubs": [
+    { "target": "0x10312fd6", "eax": "heap+0x9200", "pop": "0", "nargs": 1 },
+    { "target": "0x103267b8", "eax": "heap+0x9240", "pop": "0", "nargs": 5 },
+    { "target": "0x10312090", "eax": "heap+0x9280", "pop": "0", "nargs": 3 },
+    { "target": "0x10312eed", "eax": "0", "pop": "0", "nargs": 1 }
+   ],
+   "mem": [
+    { "where": "heap", "off": "0x9100", "bytes": "00000000" }
+   ]
+  },
+  {
+   "note": "hand: starts at 10325af9 with the caller's flag word CLEAR - the branch that returns -1 without releasing",
+   "entry": "0x10325af9",
+   "nargs": 4,
+   "args": ["0", "0", "0", "@heap+0x9100"],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x9000",
+    "edx": "0",
+    "ebx": "0",
+    "ebp": "frame+0xffc",
+    "esi": "heap+0x9080",
+    "edi": "heap+0x90c0"
+   },
+   "stubs": [
+    { "target": "0x10312eed", "eax": "0", "pop": "0", "nargs": 1 }
+   ],
+   "mem": [
+    { "where": "heap", "off": "0x9100", "bytes": "00000000" }
+   ]
+  },
+  {
+   "note": "hand: starts at 10325af9 with the caller's flag word SET - the release tail 10325afe / 10325b04",
+   "entry": "0x10325af9",
+   "nargs": 4,
+   "args": ["1", "0", "0", "@heap+0x9100"],
+   "regs": {
+    "eax": "0",
+    "ecx": "heap+0x9000",
+    "edx": "0",
+    "ebx": "0",
+    "ebp": "frame+0xffc",
+    "esi": "heap+0x9080",
+    "edi": "heap+0x90c0"
+   },
+   "stubs": [
+    { "target": "0x10312eed", "eax": "0", "pop": "0", "nargs": 1 }
+   ],
+   "mem": [
+    { "where": "heap", "off": "0x9100", "bytes": "00000000" }
+   ]
+  }
+ ]
+}

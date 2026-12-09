@@ -1,0 +1,78 @@
+"""Patch build/handunits/cow_10139b00.c so the three `pop edi / pop esi` exits actually move esp.
+
+The first grade came back `reg=esp 00cc37d8/00cc37d0, clean=0`: every exit wrote g->esp while esp was still at
+sp0-8, because the pops were comments rather than the two words the machine takes off the stack. This replaces
+each exit's register-restore trio with COW_LEAVE2(), which reads and steps over both words (a pop is a guest
+memory read: it has to fault where the original faults) and then publishes what the pushes saved.
+
+  python build/patch_10139b00_pops.py
+"""
+import io
+import os
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+P = os.path.join('build', 'handunits', 'cow_10139b00.c')
+src = io.open(P, encoding='utf-8').read()
+
+MACRO_ANCHOR = '/* the recompiler\'s REGS_STORE / REGS_LOAD'
+MACRO = '''/* what the three exits have in common: `pop edi / pop esi` take two words off the guest stack - each is a
+   real read, so it faults where the original faults - and put back the values the pushes saved, which are the
+   entry's. Then ret 4, which is the adapter's. */
+#define COW_LEAVE2()                                                                   \\
+    do { (void)rd32(esp); esp += 4u; (void)rd32(esp); esp += 4u;                        \\
+         g->edi = in_edi; g->esi = in_esi; g->esp = esp; } while (0)
+
+'''
+
+old_exit = """        g->esi = in_esi;                                 /* 10139b5a pop edi / 10139b5b pop esi: the words the
+                                                            pushes saved, which are the entry's */
+        g->edi = in_edi;
+        g->esp = esp;                                    /* still sp0-8: the ret itself is the adapter's */
+"""
+new_exit = """        COW_LEAVE2();                                    /* 10139b5a pop edi / 10139b5b pop esi */
+"""
+
+old_noth = """        g->esi = in_esi;
+        g->edi = in_edi;
+        g->esp = esp;
+        return eax;                                      /* nothing to announce, and eax IS that half-written
+                                                            value - which is why it is tracked at all */
+"""
+new_noth = """        COW_LEAVE2();                                    /* 10139bbf pop edi / 10139bc0 pop esi */
+        return eax;                                      /* nothing to announce, and eax IS that half-written
+                                                            value - which is why it is tracked at all */
+"""
+
+old_b9f = """        g->esi = in_esi;                                 /* 10139b9f pop edi / 10139ba0 pop esi */
+        g->edi = in_edi;
+        g->esp = esp;
+"""
+new_b9f = """        COW_LEAVE2();                                    /* 10139b9f pop edi / 10139ba0 pop esi */
+"""
+
+old_tail = """    g->esi = in_esi;                                     /* 10139bbf pop edi / 10139bc0 pop esi */
+    g->edi = in_edi;
+    g->esp = esp;
+"""
+new_tail = """    COW_LEAVE2();                                        /* 10139bbf pop edi / 10139bc0 pop esi */
+"""
+
+for old, new, howmany in ((old_exit, new_exit, 1), (old_noth, new_noth, 1),
+                          (old_b9f, new_b9f, 1), (old_tail, new_tail, 1)):
+    n = src.count(old)
+    if n != howmany:
+        raise SystemExit('anchor found %d times, expected %d:\n%s' % (n, howmany, old[:80]))
+    src = src.replace(old, new)
+
+if MACRO_ANCHOR in src and 'COW_LEAVE2()' in src and '#define COW_LEAVE2' not in src:
+    src = src.replace(MACRO_ANCHOR, MACRO + MACRO_ANCHOR, 1)
+elif '#define COW_LEAVE2' not in src:
+    raise SystemExit('cannot find the macro anchor')
+
+with io.open(P, 'w', encoding='utf-8', newline='\n') as fh:
+    fh.write(src)
+print('patched %s (%d B); COW_LEAVE2 uses: %d' % (P, os.path.getsize(P), src.count('COW_LEAVE2();')))

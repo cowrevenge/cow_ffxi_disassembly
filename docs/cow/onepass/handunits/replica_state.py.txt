@@ -1,0 +1,76 @@
+"""Pin an exact replica of a diverging FUZZ state, N times, and see whether the FIRST one already disagrees.
+
+A fuzz state's registers and argument words are printed on the FAIL line
+(`in=eax:..,ecx:..,...,args=..,..,..,..`), so one can be rebuilt as a pinned state. Pinned states run first
+and each one restores the tracked regions from the snapshot, so:
+
+  * if replica #1 already mismatches, the difference is in the UNIT and can be chased like any other; and
+  * if replica #1 passes and a later copy fails, the state's outcome depends on what ran before it - leaked
+    machine state, not the model (the run-variant-global signature).
+
+This is how the 10152150 `memory` mismatch at state 82 gets classified instead of argued about.
+
+  python build/replica_state.py 10152150 82 "eax=00990c20,ecx=009999c4,edx=80000000,ebx=0099fffc,esi=ffffffff,edi=20202020,ebp=0099fffc" "00cc3f68,10227fb5,101d1b71,10434a7d" [reps]
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+REPO = r'D:\Projects\ffxi_disassembly\Cow_kuluu_xi_anything'
+os.chdir(REPO)
+sys.path.insert(0, os.path.join(REPO, 'tools', 'cow'))
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+import cow_row_state as R                                          # noqa: E402
+
+e = sys.argv[1].lower().replace('0x', '')
+st = sys.argv[2]
+regstr = sys.argv[3]
+argstr = sys.argv[4]
+reps = int(sys.argv[5]) if len(sys.argv) > 5 else 6
+srcdir = sys.argv[6] if len(sys.argv) > 6 else 'build/handunits'
+
+regs = {}
+for pair in regstr.split(','):
+    k, v = pair.split('=')
+    regs[k.strip()] = '0x' + v.strip()
+args = ['0x' + a.strip() for a in argstr.split(',')]
+state = {'note': 'replica of fuzz state %s' % st, 'args': args + ['0'] * (8 - len(args)),
+         'nargs': len(args), 'regs': regs}
+
+unit = os.path.join('src', 'lifted', 'cow_%s.c' % e)
+cand = os.path.join(srcdir, 'cow_%s.c' % e)
+seed = os.path.join('cow', 'seeds', '%s.json' % e)
+bak = seed + '.replica'
+
+had_seed = os.path.isfile(seed)
+try:
+    shutil.copy2(cand, unit)
+    if had_seed:
+        shutil.copyfile(seed, bak)
+    with open(seed, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump({'comment': 'replica of fuzz state %s x%d (build/replica_state.py)' % (st, reps),
+                   'states': [dict(state, note='replica %d' % i) for i in range(reps)]}, fh, indent=1)
+    scratch = os.path.join('build', 'scratch_%s.json' % e)
+    if os.path.isfile(scratch):
+        os.remove(scratch)
+    R.drop_stale_chunk(e)
+    R.cmd_grade(e)
+    out = R._run(e, str(reps + 40), COWDIFF_PINS=1, COWDIFF_CALLS=1)
+    p = os.path.join('build', 'replica_%s_%s.txt' % (e, st))
+    with open(p, 'w', encoding='utf-8') as fh:
+        fh.write(out)
+    for line in out.split('\n'):
+        if any(k in line for k in ('PINSTATE', 'COWDIFF FAIL', 'COWDIFF PASS', 'TRACESTATE', 'CALLS')):
+            print(line[:230])
+    print('full output: %s' % p)
+finally:
+    if os.path.isfile(unit):
+        os.remove(unit)
+    if had_seed:
+        shutil.move(bak, seed)
+    elif os.path.isfile(seed):
+        os.remove(seed)
+    print('tree: %s' % (subprocess.run(['git', 'status', '--porcelain'],
+                                       capture_output=True, text=True).stdout.strip() or 'CLEAN'))

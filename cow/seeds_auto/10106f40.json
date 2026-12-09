@@ -1,0 +1,315 @@
+{
+ "comment": "synthesized by tools/cow/rise/seek.py through tools/cow/aim.py - states that take the branches random states do not; regenerated, never hand-edited",
+ "states": [
+  {
+   "note": "seek: drives to 10106f73",
+   "args": [
+    "@heap+0x40",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0x1000fda0"
+   ],
+   "stubs": [
+    {
+     "target": "0x10104f00",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 7
+    }
+   ],
+   "nargs": 8,
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x8e",
+     "bytes": "ff"
+    }
+   ]
+  },
+  {
+   "note": "seek: drives to 10106f8e",
+   "args": [
+    "@heap+0x40",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0xc0de0000"
+   ],
+   "stubs": [
+    {
+     "target": "0x10104f00",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 7
+    },
+    {
+     "target": "0xc0de0000",
+     "eax": "heap+0x4040",
+     "pop": "0x0",
+     "nargs": 0
+    }
+   ],
+   "nargs": 8,
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x8e",
+     "bytes": "ff"
+    }
+   ]
+  },
+  {
+   "note": "seek: starts at 10106f9a",
+   "entry": "0x10106f9a",
+   "args": [
+    "@heap+0x40",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "note": "seek: drives to 10106f9a",
+   "args": [
+    "@heap+0x40",
+    "0",
+    "0",
+    "0"
+   ],
+   "stubs": [
+    {
+     "target": "0x10104f00",
+     "eax": "0x0",
+     "pop": "0x0",
+     "nargs": 7
+    }
+   ],
+   "mem": [
+    {
+     "where": "heap",
+     "off": "0x8e",
+     "bytes": "08"
+    }
+   ]
+  },
+  {
+   "note": "seek: starts at 10106fb8",
+   "entry": "0x10106fb8",
+   "args": [
+    "@heap+0x40",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  {
+   "note": "aim: starts at block 10106f9a",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "entry": "0x10106f9a"
+  },
+  {
+   "note": "aim: starts at block 10106f9a, registers as objects",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "@heap+0x18040"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "heap+0x8040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x10040"
+   },
+   "entry": "0x10106f9a",
+   "nargs": 7
+  },
+  {
+   "note": "aim: starts at block 10106fb8",
+   "args": [
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "entry": "0x10106fb8"
+  },
+  {
+   "note": "aim: starts at block 10106fb8, registers as objects",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "heap+0x8040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x10040",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10106fb8"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in esi, arguments 0",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "0x0",
+    "edi": "0x0"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424b7a94a8a41:32:1"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in eax+edx+esi, arguments 0",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "0x0",
+    "edx": "heap+0xc040",
+    "ebx": "0x0",
+    "edi": "0x0"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424bdd7754b2b:42:1"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in ecx+ebx+esi, arguments 0",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "heap+0x8040",
+    "edx": "0x0",
+    "ebx": "heap+0x10040",
+    "edi": "0x0"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424c405a00c15:52:1"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in eax+ecx+edx+ebx+esi, arguments 0",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "heap+0x8040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x10040",
+    "edi": "0x0"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424ca33caccff:62:1"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in edx+esi+edi, arguments 0",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "0x0",
+    "edx": "heap+0xc040",
+    "ebx": "0x0",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424e428e4c409:104:1"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in eax+ebx+esi+edi, arguments 0",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "0x0",
+    "edx": "0x0",
+    "ebx": "heap+0x10040",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424ea570f84f3:114:1"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in ecx+edx+ebx+esi+edi, arguments 0",
+   "args": [
+    "@heap+0x14040",
+    "0",
+    "0",
+    "0"
+   ],
+   "regs": {
+    "eax": "0x0",
+    "ecx": "heap+0x8040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x10040",
+    "edi": "heap+0x18040"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424f0853a45dd:124:1"
+  },
+  {
+   "note": "aim: starts at block 10106fa8, objects in eax+edx, arguments objects (mended)",
+   "args": [
+    "@heap+0x1d4040",
+    "@heap+0x24040",
+    "@heap+0x28040",
+    "@heap+0x2c040"
+   ],
+   "regs": {
+    "eax": "heap+0x4040",
+    "ecx": "heap+0x1dc040",
+    "edx": "heap+0xc040",
+    "ebx": "heap+0x1d8040",
+    "edi": "0x0"
+   },
+   "entry": "0x10106fa8",
+   "keep": "5c0424aa1086150b:10:1"
+  }
+ ],
+ "unit": "b48217121e8ddfdd85c1b84ebc70d64bfc2c7a0e"
+}

@@ -1,0 +1,51 @@
+/* f_0x101cea30 - RISE UNIT. COW_OWNER: conveyor   station: rise
+
+   Lifted from the instructions by tools/cow/rise/rise.py and kept ONLY because the judge proved it.
+   Names are the machine's (registers, stack offsets); naming and structs come later.
+*/
+#include "cow.h"
+#include "cow_call.h"
+#include "cow_rise.h"
+
+/* COW_CONTRACT ret=void stack_args=1 */
+void cow_fn_101cea30(Guest* g)
+{
+    uint32_t eax;
+    uint32_t edx;
+    uint32_t esi;
+    uint32_t t1;
+    const uint32_t self = g->ecx;
+    const uint32_t arg1 = rd32(g->esp + 0x4u);
+
+    if ((int32_t)rd32(self + 0x6cu) < 32)
+    {
+        edx = rd32(self + 0x6cu);
+        if ((int32_t)edx <= 0) goto L_101cea53;
+        eax = 0u;
+        esi = self + 0x70u;
+L_101cea47: ;
+        if (rd32(esi) == arg1) goto L_101cea5e;
+        if ((int32_t)(eax + 1u) < (int32_t)edx)
+        {
+            eax = eax + 1u;
+            esi = esi + 4u;
+            goto L_101cea47;
+        }
+L_101cea53: ;
+        wr32(edx * 4u + self + 0x70u, arg1);
+        t1 = rd32(self + 0x6cu) + 1u;
+        wr32(self + 0x6cu, t1);
+    }
+L_101cea5e: ;
+    return;
+}
+
+/* COW_ADAPTER BEGIN */
+void cow_adapter_101cea30(Guest* g)
+{
+    const uint32_t sp0 = g->esp;
+    cow_fn_101cea30(g);
+    g->esp = sp0;
+    rt_return(g, g->eax, 4u);
+}
+/* COW_ADAPTER END */
