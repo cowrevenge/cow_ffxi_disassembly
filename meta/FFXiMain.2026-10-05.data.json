@@ -1,0 +1,103 @@
+{
+ "module": "FFXiMain.dll",
+ "build": "2026-10-05",
+ "image_base": 268435456,
+ "text": [
+  268439552,
+  271747072
+ ],
+ "generated_by": "tools/cow/data_ranges.py",
+ "note": "ranges of .text that are data, not code. No function claims them and the judge does not read this file: it records what the bytes are, so the question is answered once instead of re-argued.",
+ "ranges": [
+  {
+   "start": 271638392,
+   "end": 271646208,
+   "bytes": 7816,
+   "kind": "data",
+   "evidence": "48.0% of its bytes are zero, 2452 instructions decode, 0 returns, and it has a table shape: constant field at +8 (0x10341dec) every 16 bytes (first decoded opcode is in al, dx, which is only the walk starting mid-instruction and is not evidence)",
+   "zero_pct": 48.0,
+   "rets": 0
+  },
+  {
+   "start": 271647162,
+   "end": 271647547,
+   "bytes": 385,
+   "kind": "data",
+   "evidence": "18.4% of its bytes are zero, 70 instructions decode, 0 returns",
+   "zero_pct": 18.4,
+   "rets": 0
+  },
+  {
+   "start": 271648130,
+   "end": 271648702,
+   "bytes": 572,
+   "kind": "data",
+   "evidence": "18.4% of its bytes are zero, 104 instructions decode, 0 returns",
+   "zero_pct": 18.4,
+   "rets": 0
+  },
+  {
+   "start": 271648724,
+   "end": 271649054,
+   "bytes": 330,
+   "kind": "data",
+   "evidence": "18.2% of its bytes are zero, 60 instructions decode, 0 returns",
+   "zero_pct": 18.2,
+   "rets": 0
+  },
+  {
+   "start": 271649736,
+   "end": 271650066,
+   "bytes": 330,
+   "kind": "data",
+   "evidence": "18.5% of its bytes are zero, 60 instructions decode, 0 returns",
+   "zero_pct": 18.5,
+   "rets": 0
+  },
+  {
+   "start": 271650715,
+   "end": 271650946,
+   "bytes": 231,
+   "kind": "data",
+   "evidence": "18.2% of its bytes are zero, 42 instructions decode, 0 returns",
+   "zero_pct": 18.2,
+   "rets": 0
+  },
+  {
+   "start": 271652222,
+   "end": 271652981,
+   "bytes": 759,
+   "kind": "data",
+   "evidence": "18.4% of its bytes are zero, 138 instructions decode, 0 returns",
+   "zero_pct": 18.4,
+   "rets": 0
+  },
+  {
+   "start": 271653058,
+   "end": 271653553,
+   "bytes": 495,
+   "kind": "data",
+   "evidence": "18.4% of its bytes are zero, 90 instructions decode, 0 returns",
+   "zero_pct": 18.4,
+   "rets": 0
+  },
+  {
+   "start": 271653564,
+   "end": 271653850,
+   "bytes": 286,
+   "kind": "data",
+   "evidence": "18.2% of its bytes are zero, 52 instructions decode, 0 returns",
+   "zero_pct": 18.2,
+   "rets": 0
+  },
+  {
+   "start": 271746606,
+   "end": 271747072,
+   "bytes": 466,
+   "kind": "data",
+   "evidence": "100.0% of its bytes are zero, 233 instructions decode, 0 returns",
+   "zero_pct": 100.0,
+   "rets": 0
+  }
+ ]
+}

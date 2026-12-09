@@ -27682,3 +27682,77 @@ project now lives at **`cowrevenge/cow_ffxi_disassembly`**, which held only the 
 Before the authorized force-push, that history went to `archive/dancer-vault-2026-12-09`, which costs nothing
 and protects two things: the research notes themselves, and `d91e0cc15`, which `vendor/cow_ffxi_disassembly`
 is pinned to as a submodule and would otherwise have become an unfetchable gitlink.
+## 411. What the 85 "missing functions" hid: 61,798 unclaimed bytes, one correction of my own evidence, and a data declaration
+
+Judge `1650084a7206`. No judge file touched. Board unchanged by this section by design, and that is a checked
+claim, not an assumption (control below).
+
+### A retraction I owe the record
+
+Worklog 410, and my report to the owner, both said `0x1030df80` is data partly because it "opens with the
+privileged `in al, dx`". **That was never evidence.** A hole's start address is wherever the last claimed range
+stopped, which is not an instruction boundary, so the first opcode is the middle of somebody else's `mov` and
+capstone happily reads it as `in`. The same trap produced `out dx` / `cli` / `sti` "openers" on ranges that are
+plainly code. The privileged-opener test is now removed from the decision and kept only as a printed fact,
+labelled in the written record as not evidence. `tools/cow/data_ranges.py` carries that sentence in the code so
+the next reader does not re-make my mistake.
+
+What actually makes `0x1030df80` data is unaffected: 48% zero bytes, a constant field `0x10341dec` at +8 every
+16 bytes, and zero returns.
+
+### The scan nobody had run
+
+`meta/<build>.meta.json` has one vocabulary for a range of `.text`: a function, `{entry, ranges, thunk}`. There
+is no word for "table". So unclaimed bytes have nowhere to go - leave them out and they belong to nobody, add
+them as functions and the panel bills tables as unproven code. `tools/cow/data_ranges.py` asks the image
+directly what is left over, and classifies it from bytes with its numbers printed:
+
+    FFXiMain.2026-10-05.meta.json: .text [0x10001000, 0x10328800), 21762 function ranges
+    303 unclaimed hole(s) >= 64 bytes
+    61,798 unclaimed bytes in 303 holes; 10 classify as DATA (11670 bytes),
+    293 as something a human should look at
+
+That 61,798 B is the real size of the question the NamesLookup file was pointing at. It is **not** 61,798 bytes
+of missing functions: it is padding, thunk stubs, tail fragments, jump-table neighbourhoods, and, among them,
+genuinely unclaimed code - `0x10309370` was one such hole and it turned out to be a liftable function that is
+now gold. The tool exists so the next one is a query instead of a discovery.
+
+### The declaration, conservative on purpose
+
+    start        end             bytes   zero%  insns  rets  shape
+    0x1030df78   0x1030fe00       7816    48.0   2452     0  constant field at +8 (0x10341dec) every 16 bytes
+    0x1031157e   0x10311875        759    18.4    138     0
+    0x10310582   0x103107be        572    18.4    104     0
+    0x1032862e   0x10328800        466   100.0    233     0
+    ... 10 ranges, 11,670 bytes
+
+`0x1030df80` is inside the first, and it is marked data as the owner asked - the true extent is **7,816 B, not
+the CSV's 4,169**: the table starts 8 bytes earlier and runs to the next claimed range at `0x1030fe00`.
+
+The rule is `rets == 0` in every branch, plus real zero density or a table shape. My first version accepted a
+440-byte range with 8 returns and 19% zeros, which is a region I have no business calling data; tightening it
+cost one range and 440 bytes, and the file is worth more without a claim in it that someone would later have
+to argue with. A table has no returns - that is the whole test, and it is cheap to check.
+
+The data ranges live in `meta/FFXiMain.2026-10-05.data.json`, a sibling of the metadata rather than a new field
+inside it: the recompiler and the judge do not read it, so no verdict depends on it and it cannot move the
+board. It exists so "what are those bytes" is answered once, with its evidence, instead of re-litigated every
+time somebody runs a gap report. `ledger.py`'s own docstring says hand-recorded facts belong in a separate
+file, not in the generated one; this is that idea applied to meta.
+
+### CONTROL
+
+Written before and after, the same command, the same judge:
+
+    before: gold 21020 functions 3137662 bytes 99.888% of 3141195 B
+    after : gold 21020 functions 3137662 bytes 99.888% of 3141195 B
+
+Identical, which is the point: a data declaration that moved the board would mean something started reading it.
+
+### The queue this leaves behind
+
+293 holes are unclassified or look like code. The biggest are `0x102d320f` (4,456 B, 1,596 instructions, 9
+returns), `0x102ff43e` (990 B), `0x1005dc1c` (980 B), `0x100bc95f` (881 B, 29 returns and a field stepping by
+8192 - which reads to me like a jump table with code between, not a function). Each is a candidate for the same
+treatment `0x10309370` got: bound it from bytes, guard it, and if it lifts, judge it. That is the next grind,
+and unlike the 0.112% guess tier it is not blocked on a hashed file.
