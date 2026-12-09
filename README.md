@@ -5,10 +5,11 @@ actually read — real functions, real names, and proof that it still does what 
 
 That's the whole project. Two artifacts come out of it:
 
-- 👉 **[`friendly/`](friendly)** — **14,428 functions named by what they do.** Start here.
+- 👉 **[`friendly/`](friendly)** — **all 21,464 functions, named.** Start here.
   `CTkInspect_BeginInspect_101347b0.c`, `FsConfig_loadCharacterConfig_101959a0.c`,
-  `YkWndAuctionHistory_CloseWindow_101d6d10.c` …
-- [`src/lifted/`](src/lifted) — **21,464 functions** as the judge proved them, named by address.
+  `YkWndAuctionHistory_CloseWindow_101d6d10.c` … 14,680 named by a source, 6,784 named by a rule and filed
+  under [`friendly/provisional/`](friendly/provisional) so you can tell them apart.
+- [`src/lifted/`](src/lifted) — the same **21,464 functions** as the judge proved them, named by address.
 
 | | functions | code bytes | of the code |
 | :-- | --: | --: | --: |
@@ -82,8 +83,9 @@ python tools/cow/conveyor.py check       # the daily integrity stations
 ## What "done" looks like
 
 Every byte of FFXiMain proven equal to the original, and every function carrying a name a person chose on
-purpose. Today: **99.89% proven, 91.01% clean C, 14,428 of 21,051 named.** The last 0.11% isn't a grind — it
-waits on named decisions about the judge itself, written up and priced on
+purpose. Today: **99.89% proven, 91.01% clean C, and the name table covers 100% of the functions** - 14,680
+named by a source with evidence, 6,784 named by a rule and kept visibly apart. The last 0.11% isn't a grind —
+it waits on named decisions about the judge itself, written up and priced on
 [the ask sheet](docs/cow/onepass/ASK_SHEET.md) rather than quietly worked around.
 
 ## License
