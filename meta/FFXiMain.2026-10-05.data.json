@@ -1,103 +1,439 @@
 {
- "module": "FFXiMain.dll",
  "build": "2026-10-05",
- "image_base": 268435456,
- "text": [
-  268439552,
-  271747072
- ],
  "generated_by": "tools/cow/data_ranges.py",
+ "image_base": 268435456,
+ "module": "FFXiMain.dll",
  "note": "ranges of .text that are data, not code. No function claims them and the judge does not read this file: it records what the bytes are, so the question is answered once instead of re-argued.",
  "ranges": [
   {
-   "start": 271638392,
-   "end": 271646208,
+   "bytes": 118,
+   "end": 269292240,
+   "evidence": "25.4% zero bytes, 66 instructions decode, 0 returns; a switch table at 0x100d125c was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 269292122
+  },
+  {
+   "bytes": 154,
+   "end": 269632352,
+   "evidence": "6.5% zero bytes, 78 instructions decode, 0 returns; a switch table at 0x101242c8 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 269632198
+  },
+  {
+   "bytes": 92,
+   "end": 269649536,
+   "evidence": "1.1% zero bytes, 28 instructions decode, 0 returns; a switch table at 0x10128624 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 269649444
+  },
+  {
+   "bytes": 128,
+   "end": 269656672,
+   "evidence": "0.0% zero bytes, 47 instructions decode, 0 returns; a switch table at 0x1012a1e0 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 269656544
+  },
+  {
+   "bytes": 67,
+   "end": 269692512,
+   "evidence": "3.0% zero bytes, 28 instructions decode, 0 returns; a switch table at 0x10132e20 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 269692445
+  },
+  {
+   "bytes": 69,
+   "end": 269703248,
+   "evidence": "0.0% zero bytes, 38 instructions decode, 0 returns; a switch table at 0x1013580c was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 269703179
+  },
+  {
+   "bytes": 103,
+   "end": 270079904,
+   "evidence": "1.9% zero bytes, 63 instructions decode, 0 returns; a switch table at 0x1019173c was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270079801
+  },
+  {
+   "bytes": 64,
+   "end": 270085312,
+   "evidence": "1.6% zero bytes, 39 instructions decode, 0 returns; a switch table at 0x10192c80 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270085248
+  },
+  {
+   "bytes": 93,
+   "end": 270102528,
+   "evidence": "1.1% zero bytes, 47 instructions decode, 0 returns; a switch table at 0x10196fa4 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270102435
+  },
+  {
+   "bytes": 244,
+   "end": 270105200,
+   "evidence": "0.4% zero bytes, 122 instructions decode, 0 returns; a switch table at 0x1019797c was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270104956
+  },
+  {
+   "bytes": 189,
+   "end": 270112272,
+   "evidence": "0.5% zero bytes, 94 instructions decode, 0 returns; a switch table at 0x10199554 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270112083
+  },
+  {
+   "bytes": 222,
+   "end": 270114272,
+   "evidence": "0.9% zero bytes, 62 instructions decode, 0 returns; a switch table at 0x10199d04 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270114050
+  },
+  {
+   "bytes": 195,
+   "end": 270118496,
+   "evidence": "1.0% zero bytes, 177 instructions decode, 0 returns; a switch table at 0x1019ada0 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270118301
+  },
+  {
+   "bytes": 133,
+   "end": 270120656,
+   "evidence": "0.8% zero bytes, 104 instructions decode, 0 returns; a switch table at 0x1019b64c was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270120523
+  },
+  {
+   "bytes": 93,
+   "end": 270127328,
+   "evidence": "10.8% zero bytes, 44 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270127235
+  },
+  {
+   "bytes": 104,
+   "end": 270128304,
+   "evidence": "6.7% zero bytes, 53 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270128200
+  },
+  {
+   "bytes": 78,
+   "end": 270385616,
+   "evidence": "0.0% zero bytes, 24 instructions decode, 0 returns; a switch table at 0x101dc184 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270385538
+  },
+  {
+   "bytes": 81,
+   "end": 270387760,
+   "evidence": "0.0% zero bytes, 27 instructions decode, 0 returns; a switch table at 0x101dc9e0 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270387679
+  },
+  {
+   "bytes": 73,
+   "end": 270483760,
+   "evidence": "0.0% zero bytes, 35 instructions decode, 0 returns; a switch table at 0x101f40e8 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270483687
+  },
+  {
+   "bytes": 93,
+   "end": 270535520,
+   "evidence": "1.1% zero bytes, 43 instructions decode, 0 returns; a switch table at 0x10200b04 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270535427
+  },
+  {
+   "bytes": 64,
+   "end": 270609040,
+   "evidence": "0.0% zero bytes, 32 instructions decode, 0 returns; a switch table at 0x10212a50 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270608976
+  },
+  {
+   "bytes": 328,
+   "end": 270703776,
+   "evidence": "0.9% zero bytes, 143 instructions decode, 0 returns; a switch table at 0x10229b58 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270703448
+  },
+  {
+   "bytes": 217,
+   "end": 270704384,
+   "evidence": "0.5% zero bytes, 133 instructions decode, 0 returns; a switch table at 0x10229e28 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270704167
+  },
+  {
+   "bytes": 93,
+   "end": 270893424,
+   "evidence": "0.0% zero bytes, 23 instructions decode, 0 returns; a switch table at 0x10258114 was attempted and not proved, so these bytes are declared data rather than left unowned",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 270893331
+  },
+  {
+   "bytes": 168,
+   "end": 271305086,
+   "evidence": "0.0% zero bytes, 28 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271304918
+  },
+  {
    "bytes": 7816,
-   "kind": "data",
+   "end": 271646208,
    "evidence": "48.0% of its bytes are zero, 2452 instructions decode, 0 returns, and it has a table shape: constant field at +8 (0x10341dec) every 16 bytes (first decoded opcode is in al, dx, which is only the walk starting mid-instruction and is not evidence)",
-   "zero_pct": 48.0,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271638392,
+   "zero_pct": 48.0
   },
   {
-   "start": 271647162,
-   "end": 271647547,
+   "bytes": 120,
+   "end": 271646336,
+   "evidence": "0.8% zero bytes, 30 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271646216
+  },
+  {
+   "bytes": 88,
+   "end": 271647140,
+   "evidence": "18.2% zero bytes, 16 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271647052
+  },
+  {
    "bytes": 385,
-   "kind": "data",
+   "end": 271647547,
    "evidence": "18.4% of its bytes are zero, 70 instructions decode, 0 returns",
-   "zero_pct": 18.4,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271647162,
+   "zero_pct": 18.4
   },
   {
-   "start": 271648130,
-   "end": 271648702,
+   "bytes": 66,
+   "end": 271647624,
+   "evidence": "18.2% zero bytes, 12 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271647558
+  },
+  {
+   "bytes": 121,
+   "end": 271648108,
+   "evidence": "18.2% zero bytes, 22 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271647987
+  },
+  {
    "bytes": 572,
-   "kind": "data",
+   "end": 271648702,
    "evidence": "18.4% of its bytes are zero, 104 instructions decode, 0 returns",
-   "zero_pct": 18.4,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271648130,
+   "zero_pct": 18.4
   },
   {
-   "start": 271648724,
+   "bytes": 330,
    "end": 271649054,
-   "bytes": 330,
-   "kind": "data",
    "evidence": "18.2% of its bytes are zero, 60 instructions decode, 0 returns",
-   "zero_pct": 18.2,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271648724,
+   "zero_pct": 18.2
   },
   {
-   "start": 271649736,
-   "end": 271650066,
+   "bytes": 66,
+   "end": 271649153,
+   "evidence": "18.2% zero bytes, 12 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271649087
+  },
+  {
+   "bytes": 165,
+   "end": 271649516,
+   "evidence": "18.2% zero bytes, 30 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271649351
+  },
+  {
+   "bytes": 77,
+   "end": 271649648,
+   "evidence": "18.2% zero bytes, 14 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271649571
+  },
+  {
    "bytes": 330,
-   "kind": "data",
+   "end": 271650066,
    "evidence": "18.5% of its bytes are zero, 60 instructions decode, 0 returns",
-   "zero_pct": 18.5,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271649736,
+   "zero_pct": 18.5
   },
   {
-   "start": 271650715,
-   "end": 271650946,
+   "bytes": 165,
+   "end": 271650242,
+   "evidence": "18.2% zero bytes, 30 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271650077
+  },
+  {
+   "bytes": 77,
+   "end": 271650352,
+   "evidence": "18.2% zero bytes, 14 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271650275
+  },
+  {
+   "bytes": 66,
+   "end": 271650495,
+   "evidence": "18.2% zero bytes, 12 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271650429
+  },
+  {
    "bytes": 231,
-   "kind": "data",
+   "end": 271650946,
    "evidence": "18.2% of its bytes are zero, 42 instructions decode, 0 returns",
-   "zero_pct": 18.2,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271650715,
+   "zero_pct": 18.2
   },
   {
-   "start": 271652222,
-   "end": 271652981,
+   "bytes": 176,
+   "end": 271651166,
+   "evidence": "18.8% zero bytes, 32 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271650990
+  },
+  {
+   "bytes": 165,
+   "end": 271651342,
+   "evidence": "18.2% zero bytes, 30 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271651177
+  },
+  {
+   "bytes": 209,
+   "end": 271651628,
+   "evidence": "18.2% zero bytes, 38 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271651419
+  },
+  {
+   "bytes": 66,
+   "end": 271651716,
+   "evidence": "18.2% zero bytes, 12 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271651650
+  },
+  {
+   "bytes": 99,
+   "end": 271652002,
+   "evidence": "18.2% zero bytes, 18 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271651903
+  },
+  {
+   "bytes": 195,
+   "end": 271652208,
+   "evidence": "17.4% zero bytes, 36 instructions decode, 0 returns",
+   "kind": "data",
+   "source": "hole grind",
+   "start": 271652013
+  },
+  {
    "bytes": 759,
-   "kind": "data",
+   "end": 271652981,
    "evidence": "18.4% of its bytes are zero, 138 instructions decode, 0 returns",
-   "zero_pct": 18.4,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271652222,
+   "zero_pct": 18.4
   },
   {
-   "start": 271653058,
-   "end": 271653553,
    "bytes": 495,
-   "kind": "data",
+   "end": 271653553,
    "evidence": "18.4% of its bytes are zero, 90 instructions decode, 0 returns",
-   "zero_pct": 18.4,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271653058,
+   "zero_pct": 18.4
   },
   {
-   "start": 271653564,
-   "end": 271653850,
    "bytes": 286,
-   "kind": "data",
+   "end": 271653850,
    "evidence": "18.2% of its bytes are zero, 52 instructions decode, 0 returns",
-   "zero_pct": 18.2,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271653564,
+   "zero_pct": 18.2
   },
   {
-   "start": 271746606,
-   "end": 271747072,
-   "bytes": 466,
+   "bytes": 136,
+   "end": 271741920,
+   "evidence": "0.0% zero bytes, 24 instructions decode, 0 returns",
    "kind": "data",
+   "source": "hole grind",
+   "start": 271741784
+  },
+  {
+   "bytes": 466,
+   "end": 271747072,
    "evidence": "100.0% of its bytes are zero, 233 instructions decode, 0 returns",
-   "zero_pct": 100.0,
-   "rets": 0
+   "kind": "data",
+   "rets": 0,
+   "start": 271746606,
+   "zero_pct": 100.0
   }
+ ],
+ "text": [
+  268439552,
+  271747072
  ]
 }

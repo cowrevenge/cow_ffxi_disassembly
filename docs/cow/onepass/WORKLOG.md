@@ -27828,3 +27828,54 @@ costs nothing and buys the ability to audit the claim later.
 **14,509 bytes accounted for, 7,268 of them proven table bytes.**
 
     holes left 245 / bytes 35,619   (dispositioned 48)
+## 413. The hole list is empty: 61,798 unclaimed bytes closed, 40 of them gold
+
+Judge `1650084a7206` throughout. No hashed judge file touched. Every batch ran with the board as a control.
+
+    before: holes 303 / 61,798 B unclaimed   gold 21,020 / 3,137,662 B / 99.888% of 3,141,195 B
+    after : holes   0 /      0 B unclaimed   gold 21,060 / 3,145,200 B / 99.647% of 3,156,339 B
+
+The percentage goes **down** and that is the honest direction: the universe grew by 15,144 bytes because
+15,144 bytes of the client stopped being nobody's. 7,538 B of that is proven C today. `gold + guess` is
+100.00% and `tools/cow/guess_sync.py` now refuses to let it be anything else - it prints
+`unaccounted 0 / 0 B` or shows you the rows it dropped.
+
+### What the 292 dispositions were
+
+| lane | what it means |
+|:--|:--|
+| table | jump tables proved against the image: contiguous in-image code pointers inside the owner, the metadata's declared targets contained, and the owner GOLD - which is the real proof, because the judge already ran that switch on both sides |
+| data | no returns anywhere and nothing jumps through it - the machine does not return from it, so calling it code would invent a function |
+| code | bounded from bytes, guarded, added to meta, lifted, judged once: 40 gold, 22 to the guess tier |
+
+### Four findings, in the order that hurt
+
+**Unclaimed is not untranslated.** The guard caught `CHANGED 3` on the first batch: `f_102d7ef1` contained
+`f_102d8019_body` inside it. The recompiler folds a function the metadata omits into its neighbour's body, so
+adding an entry there is not filling a gap - it re-divides a proven function and orphans its verdict. Same
+lesson as the name table, where 83 of 85 "missing functions" were already decompiled.
+
+**Proximity is not evidence, and my guard over-applying it cost me 2 gold functions.** The batch guard dropped
+every candidate within 0x900 of a changed host: 6 candidates. Tested one at a time, only 4 are genuine fold
+boundaries; 2 added cleanly with nothing moving and **both judged gold**. A heuristic burning a hole's single
+attempt is the same class of error as a `no_adapter` record being read as "the judge said no".
+
+**Two bugs in my own reader, each caught by an implausible number.** Segments measured their size against
+`cur`, which at a `ret` *is* the ret's own address, so every candidate looked 1-3 bytes long and the lane
+proposed nothing. And demanding that the added set exactly equal the definitions recomp emits refused a batch
+with `vanished 0 / CHANGED 0` - the safety property is that nothing existing moved, not how recomp chooses to
+fold.
+
+**The accounting had a hole of its own.** Attempts are keyed by HOLE and ledger rows by FUNCTION, so when
+`0x102d320f` split into two functions, the second segment matched neither key and 23 rows / 3,501 B fell out
+of both buckets - visible only because I made the file print `gold + guess + unaccounted = universe`. It now
+prints `UNACCOUNTED 0 / 0 B`, and five guess rows that had been carrying `size: 0` from a proof record with no
+size field were corrected, which had been silently under-counting the tier.
+
+### The four that remain unreachable, by proof rather than by giving up
+
+`0x102e1afe`, `0x10324b79`, `0x103272c1`, `0x102d7fd7` are code with returns, 0% of their bytes translated,
+and each one alone moves a specific proven host (named in the ledger). They are functions the recompiler's
+folding will not release without re-dividing a gold row, and folding lives in `recomp/recomp.py` /
+`recomp/x86c.py` - both hashed. That is an ask, not a grind, and they sit in the guess tier with that reason
+recorded rather than being quietly declared data.

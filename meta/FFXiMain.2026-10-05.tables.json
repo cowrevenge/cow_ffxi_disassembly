@@ -10930,6 +10930,52 @@
    "unexplained": 0
   },
   {
+   "bytes": 74,
+   "coverage_pct": 86.5,
+   "end": 270961680,
+   "kind": "table",
+   "remainder": [
+    {
+     "bytes": 2,
+     "end": 270961608,
+     "kind": "data-like",
+     "start": 270961606
+    },
+    {
+     "bytes": 8,
+     "end": 270961680,
+     "kind": "data-like",
+     "start": 270961672
+    }
+   ],
+   "remainder_code_bytes": 0,
+   "start": 270961606,
+   "table_bytes": 64,
+   "tables": [
+    {
+     "base_off": 0,
+     "capped_at_hole_end": false,
+     "declared": 11,
+     "declared_order_matched": false,
+     "end": 270961672,
+     "entries": 16,
+     "index_reg": "EAX",
+     "matched_in_unit": 11,
+     "owner": 270961152,
+     "owner_range": [
+      270961152,
+      270961606
+     ],
+     "owner_verdict": "gold",
+     "proof": "16 contiguous in-image code pointers at 0x10268bc8+0, all inside the owner [0x10268a00,0x10268bc6); all 11 targets the metadata declares are present; the unit jumps to 11 of the 11 targets; owner is GOLD under the judge, which already ran this switch against the original",
+     "switch_site": 270961297,
+     "table": 270961608,
+     "unit_evidence": "the unit jumps to 11 of the 11 targets"
+    }
+   ],
+   "unexplained": 0
+  },
+  {
    "bytes": 199,
    "coverage_pct": 96.5,
    "end": 271211152,

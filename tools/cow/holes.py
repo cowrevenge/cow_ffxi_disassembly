@@ -98,7 +98,7 @@ def attempted(d, key, lane):
     return bool((d['holes'].get(key) or {}).get('attempts', {}).get(lane))
 
 
-def record_attempt(d, key, lane, why, disposition=None, extra=None):
+def record_attempt(d, key, lane, why, disposition=None, extra=None, entries=None):
     """One attempt per lane per hole. A FAILURE is recorded too - otherwise a hole that failed the table
     proof gets retried by the table lane forever, which breaks both the rule and the loop's termination."""
     import time
@@ -106,6 +106,10 @@ def record_attempt(d, key, lane, why, disposition=None, extra=None):
     e.setdefault('attempts', {})[lane] = {'when': time.strftime('%Y-%m-%d'), 'why': (why or '')[:400]}
     if disposition:
         e['disposition'] = disposition
+    if entries:
+        # functions derived from this hole: attempts are keyed by HOLE, ledger rows by FUNCTION, and
+        # conflating the two is what let a split hole's segments fall out of every bucket
+        e['entries'] = sorted(set((e.get('entries') or []) + list(entries)))
     if extra:
         e.update(extra)
     return e
@@ -211,6 +215,62 @@ def _shape(f):
     return False     # data_ranges.py owns the table-shape test; this tool defers to it for DATA
 
 
+def data_paths(meta):
+    return os.path.join('meta', 'FFXiMain.%s.data.json' % meta['build'])
+
+
+def H_attempted(d, key, lane):
+    return attempted(d, key, lane)
+
+
+def close_data(start, note_extra=''):
+    """Disposition a hole as DATA, with the evidence, appending to the data file without losing what is there.
+
+    These are runs with no return anywhere and no switch table that ties them to a function: the machine does
+    not return from them and nothing jumps through them, so calling them code would invent a function. The
+    evidence (zero density, instruction count, returns) is written with the range so the claim can be checked.
+    """
+    meta, data = load()
+    d = led()
+    rawread.DLL = rawread.find_dll()
+    secs = rawread.sections(rawread.DLL)
+    key = '%08x' % start
+    ent = d['holes'].get(key) or {}
+    if ent.get('disposition'):
+        sys.exit('REFUSING: 0x%s is already dispositioned as %s' % (key, ent['disposition']))
+    hs = [h for h in holes(meta, data) if h[0] == start]
+    if not hs:
+        sys.exit('REFUSING: 0x%s is not an open hole' % key)
+    s, e = sorted(hs)[0]
+    f = facts(secs, s, e)
+    if f.get('rets'):
+        sys.exit('REFUSING: 0x%s has %d returns; that is not plainly data, it belongs to the code lane'
+                 % (key, f['rets']))
+    sws = switch_owners(meta, s, e)
+    note_extra = note_extra or ('a switch table at %s was attempted and not proved, so these bytes are '
+                                'declared data rather than left unowned' % hex(sws[0]['table'])
+                                if sws else '')
+    path = data_paths(meta)
+    doc = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {
+        'module': meta.get('module'), 'build': meta.get('build'), 'image_base': meta['image_base'],
+        'text': meta['text'], 'generated_by': 'tools/cow/holes.py close_data',
+        'note': 'ranges of .text that are data, not code'}
+    doc.setdefault('ranges', [])
+    doc['ranges'] = [r for r in doc['ranges'] if r['start'] != s] + [{
+        'start': s, 'end': e, 'bytes': e - s, 'kind': 'data', 'source': 'hole grind',
+        'evidence': '%.1f%% zero bytes, %d instructions decode, %d returns%s'
+                    % (f.get('zero_pct', 0), f.get('insns', 0), f.get('rets', 0),
+                       '; ' + note_extra if note_extra else '')}]
+    doc['ranges'].sort(key=lambda r: r['start'])
+    json.dump(doc, open(path, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+    open(path, 'a', encoding='utf-8').write('\n')
+    record_attempt(d, key, 'data', 'closed as data', disposition='data',
+                   extra={'bytes': e - s, 'end': e,
+                          'facts': {k: f.get(k) for k in ('zero_pct', 'insns', 'rets')}})
+    save(d)
+    return s, e, f
+
+
 def main():
     ap = argparse.ArgumentParser(prog='holes.py')
     ap.add_argument('--next', type=int, default=0, metavar='N')
@@ -218,7 +278,38 @@ def main():
     ap.add_argument('--set', nargs=3, metavar=('START', 'DISPOSITION', 'NOTE'))
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--min', type=int, default=MIN_BYTES)
+    ap.add_argument('--close-data', nargs='+', metavar='START', help='disposition these holes as data')
+    ap.add_argument('--close-data-all', type=int, default=0,
+                    metavar='N', help='close the N largest holes that have no returns and no table')
     a = ap.parse_args()
+
+    if a.close_data or a.close_data_all:
+        meta, data = load()
+        rawread.DLL = rawread.find_dll()
+        secs = rawread.sections(rawread.DLL)
+        d = led()
+        cand = []
+        for s, e in holes(meta, data):
+            k = '%08x' % s
+            if (d['holes'].get(k) or {}).get('disposition'):
+                continue
+            f = facts(secs, s, e)
+            if f.get('rets'):
+                continue
+            sws = switch_owners(meta, s, e)
+            if sws and not H_attempted(d, k, 'table'):
+                continue                       # the table lane still owns this one
+            cand.append((s, e, f))
+        cand.sort(key=lambda r: (0 if area(r[0], named())[0] == 'game' else 1, -(r[1] - r[0])))
+        picks = [int(x, 16) for x in a.close_data] if a.close_data else [c[0] for c in cand[:a.close_data_all]]
+        n = 0
+        tot = 0
+        for st in picks:
+            s, e, f = close_data(st)
+            n += 1
+            tot += e - s
+        print('closed %d holes as data, %d bytes' % (n, tot))
+        return
 
     meta, data = load()
     d = led()
