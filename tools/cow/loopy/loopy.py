@@ -712,7 +712,23 @@ def _stage_commit_push(paths, message):
     present = [p for p in paths if os.path.exists(os.path.join(ROOT, p))]
     gone = [p for p in paths if p not in present]
     if present:
-        code, out = sh(['git', 'add', '-A', '--'] + present)
+        # Ask git which of these it would refuse, and drop exactly those. A named path that .gitignore
+        # ignores makes `git add` stage everything else and still exit 1, and the loop's list has always
+        # named `loop.log`, which is ignored and never tracked. Tracked paths are exempt: ignore rules do
+        # not apply to a file already in the index, and silently dropping one of those is the very failure
+        # mode this stager was rewritten to stop.
+        tracked = {x for x in sh(['git', 'ls-files', '--'] + present)[1].splitlines() if x.strip()}
+        probe = [p for p in present if p not in tracked]
+        ignored = set()
+        if probe:
+            r = subprocess.run(['git', 'check-ignore', '--stdin'], cwd=ROOT,
+                               input='\n'.join(probe) + '\n', capture_output=True, text=True,
+                               encoding='utf-8', errors='replace')
+            ignored = {x.strip() for x in (r.stdout or '').splitlines() if x.strip()}
+        add_list = [p for p in present if p not in ignored]
+        if not add_list:
+            return False, 'nothing to stage'
+        code, out = sh(['git', 'add', '-A', '--'] + add_list)
         if code:
             return False, 'git add failed: %s' % (out or '').strip()[-300:]
     if gone:

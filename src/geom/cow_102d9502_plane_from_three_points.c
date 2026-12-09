@@ -110,9 +110,9 @@ typedef struct CowPlaneThroughPoints
    point's, `fstp` it back out as a float, and use THAT from then on. Separate from the normal below
    because the entry computes and stores this word before it has read the rest of the point it is
    subtracting - 0x102d9534 comes before 0x102d953a - so a bad pointer has to fault before it, not after. */
-float cow_plane_stored_edge(float apex_component, float other_component)
+float cow_plane_stored_edge(Guest* g, float apex_component, float other_component)
 {
-    return (float)((double)apex_component - (double)other_component);
+    return (float)fr(g, (double)apex_component - (double)other_component);
 }
 
 /* The plane's normal: (apex-first) x (apex-second). The two differences are deliberately unlike each
@@ -127,29 +127,41 @@ float cow_plane_stored_edge(float apex_component, float other_component)
    difference and again at 0x102d952d-0x102d9543 for the second - with its two argument pushes and the
    first edge store in between. An apex that points into the caller's own stack therefore does not give
    the same numbers twice, and the fuzzer hits exactly that. */
-void cow_plane_from_three_points(const float near_apex[3], const float first[3],
+void cow_plane_from_three_points(Guest* g, const float near_apex[3], const float first[3],
                                 const float far_apex[3], const float second[3],
                                 float edge_x, float edge_y, CowPlaneThroughPoints* plane)
 {
-    const double near_x = (double)near_apex[0] - (double)first[0]; /* 0x102d950f/0x102d9512: never stored */
-    const double near_y = (double)near_apex[1] - (double)first[1]; /* 0x102d9515/0x102d951b */
-    const double near_z = (double)near_apex[2] - (double)first[2]; /* 0x102d9521/0x102d9527 */
-    const double far_z = (double)far_apex[2] - (double)second[2];  /* 0x102d9540/0x102d9543: likewise
+    /* Every one of these is an x87 operation, so every one of them is rounded by the guest's control
+       word, not by the host's: `fr(g, x)` applies g->fcw's RC field (00 nearest-even, 01 down, 10 up,
+       11 truncate), and the harness FUZZES fcw, so a state can legitimately ask for truncation and a
+       plain C subtraction - which can only ever round nearest-even - disagrees with the original in the
+       last bit. That is the whole difference between this and the previous version of this function:
+       same operands, same operand SHAPES (the two stored edges are floats, the four unstored
+       differences are not), same store addresses, no control word. The generated original and the
+       judge-proven lift both route each op through fr(); a hand unit that hand-rolls the arithmetic has
+       to say so too, or it is a C program that resembles the FPU rather than one that models it. */
+    const double near_x = fr(g, (double)near_apex[0] - (double)first[0]); /* 0x102d950f/0x102d9512: never stored */
+    const double near_y = fr(g, (double)near_apex[1] - (double)first[1]); /* 0x102d9515/0x102d951b */
+    const double near_z = fr(g, (double)near_apex[2] - (double)first[2]); /* 0x102d9521/0x102d9527 */
+    const double far_z = fr(g, (double)far_apex[2] - (double)second[2]);  /* 0x102d9540/0x102d9543: likewise
                                                                        unwritten to memory, unlike its two
                                                                        siblings, which were rounded */
 
+    /* each product is a separate x87 register, so each is rounded on its own, and the subtraction that
+       combines them is rounded a third time. The `volatile` stays: it stops the host compiler contracting
+       a multiply-add pair into one FMA, which would round once where the guest rounded twice. */
     volatile double left, right; /* 0x102d9546-0x102d9551: the x term, first product minus second */
-    left = far_z * near_y;
-    right = (double)edge_y * near_z;
-    plane->normal_x = (float)(left - right);
+    left = fr(g, far_z * near_y);
+    right = fr(g, (double)edge_y * near_z);
+    plane->normal_x = (float)fr(g, left - right);
 
-    left = near_z * (double)edge_x;   /* 0x102d9554-0x102d955f: the y term */
-    right = near_x * far_z;
-    plane->normal_y = (float)(left - right);
+    left = fr(g, near_z * (double)edge_x);  /* 0x102d9554-0x102d955f: the y term */
+    right = fr(g, near_x * far_z);
+    plane->normal_y = (float)fr(g, left - right);
 
-    left = (double)edge_y * near_x;   /* 0x102d9566-0x102d9572: the z term */
-    right = (double)edge_x * near_y;
-    plane->normal_z = (float)(left - right);
+    left = fr(g, (double)edge_y * near_x);  /* 0x102d9566-0x102d9572: the z term */
+    right = fr(g, (double)edge_x * near_y);
+    plane->normal_z = (float)fr(g, left - right);
 }
 
 /* The plane's offset: minus the dot product of the vector the OBJECT holds with the apex. The six floats
@@ -157,13 +169,17 @@ void cow_plane_from_three_points(const float near_apex[3], const float first[3],
    why they are arguments and not the normal this unit computed. The additions run z, y, x because that is
    the order the entry's two `faddp` do them, and the negation is applied to the double sum, where `fchs`
    applies it - so a degenerate triangle stores -0.0f, as the original does. */
-void cow_plane_offset_from_apex(const float normal[3], const float apex[3], CowPlaneThroughPoints* plane)
+void cow_plane_offset_from_apex(Guest* g, const float normal[3], const float apex[3], CowPlaneThroughPoints* plane)
 {
+    /* the two `faddp` at 0x102d9592/0x102d9597 are the reason this is cow_faddp and not `+`: the pop-and-add
+       form rounds its destination register on the way, and fr(g, ·) rounds every product and every sum by
+       the control word. Same order as before (z, then y, then x) and the same negation on the double, so
+       the degenerate triangle still stores -0.0f. */
     volatile double first, second; /* 0x102d9585-0x102d9599: three products, summed z, then y, then x */
-    first = (double)normal[2] * (double)apex[2];
-    second = (double)normal[1] * (double)apex[1];
-    const double sum = (first + second) + (double)normal[0] * (double)apex[0];
-    plane->offset = (float)-sum;
+    first = fr(g, (double)normal[2] * (double)apex[2]);
+    second = fr(g, (double)normal[1] * (double)apex[1]);
+    const double sum = fr(g, cow_faddp(first, second) + fr(g, (double)normal[0] * (double)apex[0]));
+    plane->offset = (float)fr(g, -sum);
 }
 
 /* COW_ADAPTER BEGIN - stdcall, four arguments, `ret 0x10`: rt_return's pop of 0x10 bytes is the esp the
@@ -209,13 +225,13 @@ void cow_adapter_102d9502(Guest* g)
     const float second_x = rdf32(second); /* 0x102d9532: fsub [eax] */
 
     CowPlaneThroughPoints plane;
-    plane.edge_x = cow_plane_stored_edge(far_apex_x, second_x);
+    plane.edge_x = cow_plane_stored_edge(g, far_apex_x, second_x);
     wrf32((uint32_t)(g->ebp - 0x0cu), plane.edge_x); /* 0x102d9534: fstp [ebp-0xc] */
 
     const float far_apex_y = rdf32((uint32_t)(g->ebx + 0x04u)); /* 0x102d9537: fld [ebx+4], third read of
                                                                     that word */
     const float second_y = rdf32((uint32_t)(second + 0x04u));   /* 0x102d953a: fsub [eax+4] */
-    plane.edge_y = cow_plane_stored_edge(far_apex_y, second_y);
+    plane.edge_y = cow_plane_stored_edge(g, far_apex_y, second_y);
     wrf32((uint32_t)(g->ebp - 0x08u), plane.edge_y); /* 0x102d953d: fstp [ebp-8] */
 
     const float far_apex_z = rdf32((uint32_t)(g->ebx + 0x08u)); /* 0x102d9540: fld [ebx+8] */
@@ -227,7 +243,7 @@ void cow_adapter_102d9502(Guest* g)
     const float far_reads[3] = { far_apex_x, far_apex_y, far_apex_z };
     const float first_all[3] = { first_x, first_y, first_z };
     const float second_all[3] = { second_x, second_y, second_z };
-    cow_plane_from_three_points(near_apex, first_all, far_reads, second_all,
+    cow_plane_from_three_points(g, near_apex, first_all, far_reads, second_all,
                                plane.edge_x, plane.edge_y, &plane);
 
     wrf32((uint32_t)(g->ebp - 0x18u), plane.normal_x); /* 0x102d9551: fstp [ebp-0x18] */
@@ -267,7 +283,7 @@ void cow_adapter_102d9502(Guest* g)
     g->ebx = rd32(g->esp); /* 0x102d9598: pop ebx - after the last read through it */
     g->esp += 4u;
 
-    cow_plane_offset_from_apex(read_back, apex_now, &plane);
+    cow_plane_offset_from_apex(g, read_back, apex_now, &plane);
     wrf32((uint32_t)(g->eax + 0x0cu), plane.offset); /* 0x102d959d: fstp [eax+0xc] */
 
     g->esp = g->ebp; /* 0x102d95a0: leave */

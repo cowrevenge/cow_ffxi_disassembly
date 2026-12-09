@@ -1584,7 +1584,7 @@ void cow_adapter_101598b0(Guest* g); /* cow_101598b0  src/tables/cow_trivial.c *
 void cow_adapter_1015dfc0(Guest* g); /* cow_1015dfc0  src/tables/cow_trivial.c */
 void cow_adapter_1015e010(Guest* g); /* cow_1015e010  src/tables/cow_trivial.c */
 void cow_adapter_1015e020(Guest* g); /* cow_1015e020  src/tables/cow_trivial.c */
-void cow_adapter_1015ee40(Guest* g); /* cow_ui_open_main_menu  src/ui/cow_1015ee40_open_main_menu.c */
+void cow_adapter_1015ee40(Guest* g); /* cow_ui_open_main_menu  src/lifted/cow_1015ee40.c */
 void cow_adapter_10160c90(Guest* g); /* cow_10160c90  src/tables/cow_trivial.c */
 void cow_adapter_10160de0(Guest* g); /* cow_10160de0  src/tables/cow_trivial.c */
 void cow_adapter_10160df0(Guest* g); /* cow_10160df0  src/tables/cow_trivial.c */

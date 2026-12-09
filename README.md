@@ -22,7 +22,7 @@ returned, is in [`cow/conveyor/guess_rows.json`](cow/conveyor/guess_rows.json).
 
 The last **0.35%** (62 functions, 11,139 bytes) is **not** proven by the judge. It is our best reading of code whose proof is blocked on changes to the hashed judge files (the x87 status-word and CPUID models, the CRT world inside a state) or, in two cases, on code that is not a function at all. It is listed row by row in `cow/conveyor/guess_rows.json` and is never counted as proven C.
 
-**Line: NOT running (no heartbeat for 244 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 17:30 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
+**Line: NOT running (no heartbeat for 329 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 18:55 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/cow/progress-dark.svg">
@@ -52,9 +52,9 @@ The last **0.35%** (62 functions, 11,139 bytes) is **not** proven by the judge. 
 - Last hand conversions: `0x103165a8` cow_seh_unwind_to_frame; `0x103162e8` cow_seh_unwind_and_clear_record; `0x102e7f5a` cow_orient_from_axes; `0x102da2b2` cow_reflection_matrix_from_plane; `0x102da1d8` cow_matrix_from_plane_and_vector
 - **trivial (tabled): 943 row(s)** in `src/tables/` - entries whose whole body is one or two instructions (a bare `ret`, a getter, a constant). One shared runner, one row each, 943 proven by cowdiff in `cow/table_proof.json`. Not counted as converted, the way thunks are not.
 - **trivial (awaiting a row): 927** more entries the meta calls <=8 bytes, still `todo`: same kind of shape, not yet classified by `tools/cow/mktable.py`. Kept out of the 19,262 so the denominator is only functions with logic; listed here so they stay visible.
-- Our own C: 5,318,372 lines in 21,529 files under `src/` and `layout/`; machine lift: 21,504 units written, 21,463 proven.
+- Our own C: 5,318,477 lines in 21,529 files under `src/` and `layout/`; machine lift: 21,505 units written, 21,464 proven.
 - Names: 635 confirmed, 298 guess, 19 placeholder.
-- This block: commit `3a774a244`, dupes: the 8 duplicate adapters resolved at their owner; two hand units turn out unproven
+- This block: commit `829013fa7`, the last two unproven hand units: one fixed at its cause, one replaced by the lift that was gold
 - [STATUS](docs/cow/STATUS.md) · [MAP](docs/cow/map.svg) · [NAMES_TODO](docs/cow/NAMES_TODO.md) · [LOOP](docs/cow/LOOP.md) · [STYLE](docs/cow/STYLE.md) · [MACHINERY](docs/cow/MACHINERY.md) · [SETUP](docs/cow/SETUP_REPORT.md)
 
 </details>
