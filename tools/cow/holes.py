@@ -1,0 +1,263 @@
+"""The hole queue: every byte of .text no function claims, ranked, dispositioned, and accounted for.
+
+    python tools/cow/holes.py                 # what is left, biggest first (game before library)
+    python tools/cow/holes.py --next 5        # the next 5 to work, with the evidence for each
+    python tools/cow/holes.py --set 102d320f code "lifts, judged gold"
+    python tools/cow/holes.py --left          # just the running numbers
+
+A HOLE is a run of .text that no meta function range claims and no declared data range covers. The metadata
+only has a word for "function" ({entry, ranges, thunk}) and a sibling file for "table", so without this queue
+the leftover bytes are nobody's: not proven, not named, not even counted.
+
+Each hole takes exactly one of four dispositions, and the ledger REFUSES a second attempt at a hole it has
+already seen - the rule that keeps this a grind rather than a way to quietly retry something until it passes.
+
+  table    a meta `switches` entry has its table address inside this hole: it belongs to a function's switch,
+           and the proof is exact - the entries read out of the DLL against the case targets in that unit
+  code     decodes, returns, no table link: bound from bytes, guarded, lifted, judged once
+  data     zero density or a table shape with no returns (the rules in data_ranges.py)
+  padding  short alignment filler between functions
+
+Ranking is "biggest first, game before library" as the owner asked. "Library" is NOT an address threshold -
+the byte-matched library names are scattered from 0x1000f5a0 to 0x10328173, with 1,706 of them in the 0x1020
+megabyte alone - so it is decided from evidence: a hole is library when the named functions around it are
+mostly `Library match` vendors. The neighbour names that decided it are printed, so the label can be argued.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'cow'))
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
+import rawread                                             # noqa: E402
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32           # noqa: E402
+
+MIN_BYTES = 64
+LEDGER = os.path.join('cow', 'conveyor', 'holes_ledger.json')
+TABLE = os.path.join('names', 'name_table', 'names_lookup.csv')
+DISPOSITIONS = ('table', 'code', 'data', 'padding')
+MD = Cs(CS_ARCH_X86, CS_MODE_32)
+
+
+def meta_name():
+    build = json.load(open(os.path.join('generated', 'build.json'), encoding='utf-8')).get('build')
+    return 'FFXiMain.%s.meta.json' % build
+
+
+def load():
+    name = meta_name()
+    meta = json.load(open(os.path.join('meta', name), encoding='utf-8'))
+    data = []
+    dpath = os.path.join('meta', name.replace('.meta.json', '.data.json'))
+    if os.path.exists(dpath):
+        data = [(r['start'], r['end']) for r in json.load(open(dpath, encoding='utf-8'))['ranges']]
+    return meta, data
+
+
+def holes(meta, data):
+    lo, hi = meta['text']
+    claimed = sorted(set([(r[0], r[1]) for f in meta['functions'] for r in f.get('ranges', [])]) | set(data))
+    out, cur = [], lo
+    for s, e in claimed:
+        if s > cur:
+            out.append((cur, min(s, hi)))
+        cur = max(cur, e)
+    if cur < hi:
+        out.append((cur, hi))
+    return [(s, e) for s, e in out if e - s >= MIN_BYTES]
+
+
+def led():
+    try:
+        with open(LEDGER, encoding='utf-8') as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {'note': 'hole dispositions. one attempt per hole; the tool refuses a second.', 'holes': {}}
+
+
+def save(d):
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    with open(LEDGER, 'w', encoding='utf-8') as fh:
+        json.dump(d, fh, indent=1, sort_keys=True)
+        fh.write('\n')
+
+
+def named():
+    """[(addr, vendor)] from the name table, for the game/library call and for context."""
+    import csv
+    try:
+        rows = list(csv.DictReader(open(TABLE, encoding='utf-8')))
+    except OSError:
+        return []
+    return sorted((int(r['address'], 16), r.get('vendor') or '') for r in rows if len(r['address']) == 10)
+
+
+def area(start, names):
+    """game or library, from the vendors of the named functions either side of the hole."""
+    if not names:
+        return 'game', []
+    addrs = [a for a, _ in names]
+    import bisect
+    i = bisect.bisect_left(addrs, start)
+    near = names[max(0, i - 3):i + 3]
+    ven = [v for _, v in near]
+    lib = sum(1 for v in ven if v.startswith('Library match'))
+    return ('library' if ven and lib * 2 > len(ven) else 'game'), ven
+
+
+def facts(secs, start, end):
+    n = end - start
+    b = rawread.bytesat(secs, start, n)[0]
+    if not b or len(b) < n:
+        return {'bytes': n, 'readable': False}
+    words = [int.from_bytes(b[i:i + 4], 'little') for i in range(0, len(b) - 3, 4)]
+    zeros = b.count(0)
+    rets = insns = bad = 0
+    cur = start
+    while cur < end and insns < 4000:
+        chunk = rawread.bytesat(secs, cur, min(16, end - cur))[0]
+        if not chunk:
+            break
+        got = None
+        for ins in MD.disasm(chunk, cur):
+            got = ins
+            break
+        if got is None:
+            bad += 1
+            cur += 1
+            continue
+        if got.mnemonic == 'ret':
+            rets += 1
+        cur = got.address + len(got.bytes)
+        insns += 1
+    pure = all(x in (0x00, 0xcc) for x in b)
+    return {'bytes': n, 'readable': True, 'zero_pct': round(100.0 * zeros / n, 1), 'insns': insns,
+            'rets': rets, 'undecodable': bad, 'pure_fill': pure,
+            'head': b[:16].hex()}
+
+
+def switch_owners(meta, start, end):
+    """meta `switches` entries whose TABLE sits inside this hole: the provable link for a `table` hole."""
+    out = []
+    for sw in meta.get('switches') or []:
+        t = sw.get('table')
+        if t is not None and start <= t < end:
+            out.append({'table': t, 'at': sw.get('at'), 'index_reg': sw.get('index_reg'),
+                        'targets': list(sw.get('targets') or []), 'n_targets': len(sw.get('targets') or [])})
+    return out
+
+
+def owner_of(meta, at):
+    """The function whose range contains `at` - the function a table in this hole belongs to."""
+    best = None
+    for f in meta['functions']:
+        for lo, hi in f.get('ranges', []):
+            if lo <= at < hi:
+                if best is None or (at - lo) < (at - best[1]):
+                    best = (f['entry'], lo, hi)
+    return best
+
+
+def classify(secs, meta, start, end, names):
+    f = facts(secs, start, end)
+    sw = switch_owners(meta, start, end)
+    ar, ven = area(start, names)
+    if sw:
+        kind = 'table'
+    elif not f.get('readable'):
+        kind = 'unknown'
+    elif f['pure_fill']:
+        kind = 'padding'
+    elif (f['zero_pct'] > 15.0 or _shape(f)) and f['rets'] == 0:
+        kind = 'data'
+    elif f['rets'] or f['insns'] >= 8:
+        kind = 'code'
+    else:
+        kind = 'unknown'
+    f.update({'area': ar, 'suggest': kind, 'switches': sw, 'vendors': ven[:6]})
+    return f
+
+
+def _shape(f):
+    return False     # data_ranges.py owns the table-shape test; this tool defers to it for DATA
+
+
+def main():
+    ap = argparse.ArgumentParser(prog='holes.py')
+    ap.add_argument('--next', type=int, default=0, metavar='N')
+    ap.add_argument('--left', action='store_true')
+    ap.add_argument('--set', nargs=3, metavar=('START', 'DISPOSITION', 'NOTE'))
+    ap.add_argument('--json', action='store_true')
+    ap.add_argument('--min', type=int, default=MIN_BYTES)
+    a = ap.parse_args()
+
+    meta, data = load()
+    d = led()
+    rawread.DLL = rawread.find_dll()
+    secs = rawread.sections(rawread.DLL)
+    names = named()
+
+    if a.set:
+        start_s, dispo, note = a.set
+        start = int(start_s, 16) if not start_s.startswith('0x') else int(start_s, 16)
+        key = '%08x' % start
+        if dispo not in DISPOSITIONS:
+            sys.exit('disposition must be one of %s' % (DISPOSITIONS,))
+        if key in d['holes']:
+            sys.exit('REFUSING: 0x%s was already dispositioned as %r on %s (%s). One attempt per hole.'
+                     % (key, d['holes'][key].get('disposition'), d['holes'][key].get('when'),
+                        d['holes'][key].get('note')))
+        hs = {h for h in holes(meta, data) if h[0] == start}
+        if not hs:
+            sys.exit('REFUSING: 0x%s is not a hole right now (already claimed, covered by a data range, '
+                     'or below the %d byte floor)' % (key, a.min))
+        s, e = sorted(hs)[0]
+        f = classify(secs, meta, s, e, names)
+        d['holes'][key] = {'disposition': dispo, 'note': note, 'bytes': e - s, 'end': e,
+                           'suggested': f['suggest'], 'area': f['area'], 'when': __import__('time').strftime('%Y-%m-%d'),
+                           'facts': {k: f[k] for k in ('zero_pct', 'insns', 'rets') if k in f}}
+        save(d)
+        print('0x%s [%s,%s) %d B -> %s%s' % (key, hex(s), hex(e), e - s, dispo,
+                                             '' if dispo == f['suggest'] else
+                                             '  (tool suggested %s - recorded anyway, your call is the record)'
+                                             % f['suggest']))
+        return
+
+    hs = [h for h in holes(meta, data) if '%08x' % h[0] not in d['holes']]
+    rows = []
+    for s, e in hs:
+        f = classify(secs, meta, s, e, names)
+        rows.append((s, e, f))
+    # game before library, biggest first inside each
+    rows.sort(key=lambda r: (0 if r[2]['area'] == 'game' else 1, -(r[1] - r[0])))
+    left_b = sum(e - s for s, e, _ in rows)
+    done = len(d['holes'])
+
+    if a.left:
+        print('holes left %d / bytes %d   (dispositioned %d)' % (len(rows), left_b, done))
+        return
+    if a.json:
+        print(json.dumps([{'start': hex(s), 'end': hex(e), 'bytes': e - s, **f} for s, e, f in rows[:a.next or 40]]))
+        return
+
+    print('holes left: %d   bytes: %s   already dispositioned: %d' % (len(rows), '{:,}'.format(left_b), done))
+    print('%-12s %-12s %7s %-8s %-6s %5s %5s %-7s %s'
+          % ('start', 'end', 'bytes', 'area', 'zero%', 'rets', 'insns', 'suggest', 'switch tables inside'))
+    for s, e, f in rows[:max(10, a.next)]:
+        print('%-12s %-12s %7d %-8s %6.1f %5d %5d %-7s %s'
+              % (hex(s), hex(e), e - s, f['area'], f.get('zero_pct', 0), f.get('rets', 0),
+                 f.get('insns', 0), f['suggest'],
+                 ', '.join('owner=%s@%s' % (hex(o['table']), hex(owner_of(meta, o['at'])[0]) if owner_of(meta, o['at']) else '?')
+                           for o in f['switches'][:2]) or '-'))
+    if a.next:
+        print('\nnext %d to work, in order.' % min(a.next, len(rows)))
+
+
+if __name__ == '__main__':
+    main()

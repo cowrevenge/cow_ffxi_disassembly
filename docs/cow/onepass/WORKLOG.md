@@ -27756,3 +27756,75 @@ returns), `0x102ff43e` (990 B), `0x1005dc1c` (980 B), `0x100bc95f` (881 B, 29 re
 8192 - which reads to me like a jump table with code between, not a function). Each is a candidate for the same
 treatment `0x10309370` got: bound it from bytes, guard it, and if it lifts, judge it. That is the next grind,
 and unlike the 0.112% guess tier it is not blocked on a hashed file.
+## 412. The hole grind: 303 unclaimed runs, dispositioned by proof, and two bugs in my own reader
+
+Judge `1650084a7206` throughout. No judge file touched. Board identical before and after every batch (control
+run each time: `gold 21020 functions 3137662 bytes 99.888% of 3141195 B`).
+
+### The queue
+
+`tools/cow/holes.py` computes the gaps: 303 holes >= 64 B, 61,798 unclaimed bytes, minus the 10 declared data
+ranges = **293 holes / 50,128 B**. Ranked biggest-first with game before library. "Library" is derived from
+the vendors of the functions on either side of the hole, not from an address cutoff, because the byte-matched
+library names are scattered from `0x1000f5a0` to `0x10328173` with 1,706 of them in the 0x1020 megabyte alone -
+a threshold would have been a guess wearing a number.
+
+The shape of it, measured before any work:
+
+| area | kind | holes | bytes |
+|:--|:--|--:|--:|
+| game | table | 219 | 31,898 |
+| game | data | 15 | 1,801 |
+| game | code | 4 | 485 |
+| library | code | 51 | 15,395 |
+| library | table | 4 | 549 |
+
+All 223 table holes have exactly **one** owning function, so none of them is ambiguous.
+
+### Tables are not absorbed. That was the finding, not the work.
+
+The obvious move - extend the owner's range to cover its jump table - is wrong here, and the metadata says so:
+of the 943 switch tables physically in `.text`, **936 sit in holes and only 7 are inside a function range**.
+Ranges deliberately stop at the last instruction, because a range that swallowed its table would make the
+recompiler translate table bytes as code and change a proven function's body. That is precisely what the
+owner's rules say to revert, so the tables are *declared with a proof* instead, in
+`meta/FFXiMain.2026-10-05.tables.json`.
+
+The proof is four things at once, and every one of them is checked:
+
+1. the extent is read from the **image** - contiguous le32 words that are code addresses **inside the owner's
+   own range** - because the metadata's target lists lie about length (the switch at `0x1005dc1c` declares 2
+   targets where the image holds 223 consecutive pointers);
+2. every target the metadata declares is **present** in that extent;
+3. the owner's **unit** evidences the switch, and the test differs by lifter: a rise unit jumps
+   (`goto L_1005df24`), a Ghidra machine lift **inlines** the case bodies and never names the entries - both
+   are proof, and requiring the first from the second failed 30 real tables;
+4. the owner is **GOLD**. This is the strongest of the four and it is not textual: the judge already ran that
+   switch on both sides, side A reading the table from the image and side B running our cases. A wrong entry
+   would have diverged.
+
+### Three of my own bugs, each caught by an implausible number
+
+- **Coverage 135.2%, `unexplained` -172 B.** Two switches in one hole index tables that overlap, and I summed
+  their extents. Coverage is now the **union**. An arithmetic impossibility is the tell; it would have been
+  published without a second look.
+- **"pointer run is 0" for `0x100dad3f`.** The hole starts wherever the previous range ended, which is not
+  where the table starts: its entries sit at **+1** (`0x100da88a, 0x100da91e, 0x100da950`). The base is now
+  searched over +0..+3. Same family as every "0 found" this project has had to walk back.
+- **`code` with 256 instructions and 0 returns** was being called code by my first segmenter. capstone decodes
+  anything, so "it decoded" proves nothing; the remainder of a hole is now `fill`, `data-like` (no returns), or
+  `code` (returns), and only the last one sends a hole to the code lane.
+
+### The label follows what dominates
+
+A hole that is 6% proven table and 94% data is a **data** hole with a table at its head, not a table hole, so
+`dispo = 'table' if tables cover at least half else 'data'` - and both facts, the table extents with their
+proofs and the remainder segments with their kinds, are in the record either way. Choosing the honest word
+costs nothing and buys the ability to audit the claim later.
+
+### Where it stands
+
+48 holes dispositioned (`cow/conveyor/holes_ledger.json`, one attempt per hole, the tool refuses a second):
+**14,509 bytes accounted for, 7,268 of them proven table bytes.**
+
+    holes left 245 / bytes 35,619   (dispositioned 48)
