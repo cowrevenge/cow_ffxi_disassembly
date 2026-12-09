@@ -2,21 +2,21 @@
 
 <!-- written by tools/cow/conveyor.py status - do not edit -->
 
-Judge `1650084a7206`. Universe: 21051 functions, 3141195 bytes of original code (non-thunk, at most 32768 bytes each).
+Judge `1650084a7206`. Universe: 21118 functions, 3155869 bytes of original code (non-thunk, at most 32768 bytes each).
 
 | line | functions | % | code bytes | % |
 | --- | ---: | ---: | ---: | ---: |
-| **PROVEN C** (gold under judge v2) | 21020 | 99.85% | 3137662 | **99.89%** |
-| of which CLEAN C (model-written, no machine residue) | 12996 | 61.74% | 2858940 | 91.01% |
+| **PROVEN C** (gold under judge v2) | 21058 | 99.72% | 3145042 | **99.66%** |
+| of which CLEAN C (model-written, no machine residue) | 13034 | 61.72% | 2866320 | 90.83% |
 | hand units and table rows not gold under this judge | 0 | 0.00% | 0 | 0.00% |
-| **GUESS** (closed by best guess, NOT proven by the judge) | 31 | 0.15% | 3533 | 0.11% |
-| **gold + guess** (every byte accounted for, by proof or by best guess) | 21051 | 100.00% | 3141195 | 100.00% |
+| **GUESS** (closed by best guess, NOT proven by the judge) | 60 | 0.28% | 10827 | 0.34% |
+| **gold + guess** (every byte accounted for, by proof or by best guess) | 21118 | 100.00% | 3155869 | 100.00% |
 
 Everything else, by what the judge last said:
 
 | state | functions | code bytes | meaning |
 | --- | ---: | ---: | --- |
-| guess | 31 | 3533 | closed by best guess; the judge has NOT proven it and it is not counted as proven C |
+| guess | 60 | 10827 | closed by best guess; the judge has NOT proven it and it is not counted as proven C |
 
 ## Day by day
 
@@ -42,7 +42,7 @@ Everything else, by what the judge last said:
 | 2026-12-06 | 20946 | 3120213 | 99.346% | +0.821 | bc154ee97832 |
 | 2026-12-07 | 20986 | 3124088 | 99.469% | +0.123 | bc154ee97832 |
 | 2026-12-08 | 20987 | 3124306 | 99.476% | +0.007 | bc154ee97832 |
-| 2026-12-09 | 21020 | 3137662 | 99.888% | +99.888 | 1650084a7206 |
+| 2026-12-09 | 21058 | 3145042 | 99.657% | +99.657 | 1650084a7206 |
 
 ## Is the judge still a judge
 
