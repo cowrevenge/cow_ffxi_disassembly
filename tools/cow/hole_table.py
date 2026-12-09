@@ -390,7 +390,12 @@ def main():
         L = H.led()
         rows = []
         for s, e in H.holes(meta, data):
-            if '%08x' % s in L['holes']:
+            key = '%08x' % s
+            if key in L['holes'] and L['holes'][key].get('disposition'):
+                continue
+            # the rule, enforced: a hole gets ONE attempt at this lane. Failures are recorded too, or the
+            # table lane would re-try the same 26 holes every pass and the loop would never end.
+            if H.attempted(L, key, 'table'):
                 continue
             f = H.classify(secs, meta, s, e, names)
             if f['suggest'] == 'table':
@@ -398,12 +403,18 @@ def main():
         rows.sort(key=lambda r: (0 if r[1] == 'game' else 1, -r[2]))
         todo = [s for s, _, _ in rows[:a.next]]
         if not todo:
-            print('no table holes left in the queue')
+            print('no unattempted table holes left in the queue')
             return
 
     ok = bad = 0
     for s in todo:
         proven, rec, why = prove_one(meta, secs, s, H.led(), write=not a.dry_run)
+        if not a.dry_run:
+            L2 = H.led()
+            H.record_attempt(L2, '%08x' % s, 'table', 'proved' if proven else why,
+                             disposition=(rec or {}).get('kind'),
+                             extra={'bytes': (rec or {}).get('bytes'), 'lane': 'table'})
+            H.save(L2)
         if proven:
             ok += 1
             print('PROVEN   0x%08x [%s,%s) %5d B  tables %5.1f%%  owners %s  %d entries  rest=%s%s'

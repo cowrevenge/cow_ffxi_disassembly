@@ -76,9 +76,14 @@ def holes(meta, data):
 def led():
     try:
         with open(LEDGER, encoding='utf-8') as fh:
-            return json.load(fh)
+            d = json.load(fh)
     except (OSError, ValueError):
-        return {'note': 'hole dispositions. one attempt per hole; the tool refuses a second.', 'holes': {}}
+        d = {}
+    d.setdefault('note', 'hole dispositions. one attempt per lane per hole; the tool refuses a second.')
+    d.setdefault('holes', {})
+    for v in d['holes'].values():
+        v.setdefault('attempts', {})
+    return d
 
 
 def save(d):
@@ -86,6 +91,24 @@ def save(d):
     with open(LEDGER, 'w', encoding='utf-8') as fh:
         json.dump(d, fh, indent=1, sort_keys=True)
         fh.write('\n')
+
+
+def attempted(d, key, lane):
+    """Has this hole already had its one attempt at this lane? (the rule, enforced rather than remembered)"""
+    return bool((d['holes'].get(key) or {}).get('attempts', {}).get(lane))
+
+
+def record_attempt(d, key, lane, why, disposition=None, extra=None):
+    """One attempt per lane per hole. A FAILURE is recorded too - otherwise a hole that failed the table
+    proof gets retried by the table lane forever, which breaks both the rule and the loop's termination."""
+    import time
+    e = d['holes'].setdefault(key, {'bytes': None})
+    e.setdefault('attempts', {})[lane] = {'when': time.strftime('%Y-%m-%d'), 'why': (why or '')[:400]}
+    if disposition:
+        e['disposition'] = disposition
+    if extra:
+        e.update(extra)
+    return e
 
 
 def named():
@@ -213,10 +236,11 @@ def main():
             sys.exit('REFUSING: 0x%s was already dispositioned as %r on %s (%s). One attempt per hole.'
                      % (key, d['holes'][key].get('disposition'), d['holes'][key].get('when'),
                         d['holes'][key].get('note')))
-        hs = {h for h in holes(meta, data) if h[0] == start}
+        hs = {h for h in holes(meta, data) if h[0] == start
+              and (d['holes'].get('%08x' % start) or {}).get('disposition') is None}
         if not hs:
-            sys.exit('REFUSING: 0x%s is not a hole right now (already claimed, covered by a data range, '
-                     'or below the %d byte floor)' % (key, a.min))
+            sys.exit('REFUSING: 0x%s is not an open hole right now (already claimed, already dispositioned, '
+                     'covered by a data range, or below the %d byte floor)' % (key, a.min))
         s, e = sorted(hs)[0]
         f = classify(secs, meta, s, e, names)
         d['holes'][key] = {'disposition': dispo, 'note': note, 'bytes': e - s, 'end': e,
@@ -229,7 +253,10 @@ def main():
                                              % f['suggest']))
         return
 
-    hs = [h for h in holes(meta, data) if '%08x' % h[0] not in d['holes']]
+    # A hole is only CLOSED by a disposition. A failed attempt without one still leaves the bytes unclaimed,
+    # so it counts as left - filtering on the ledger's presence instead of its disposition would quietly
+    # shrink the queue and let the loop declare victory on holes nobody resolved.
+    hs = [h for h in holes(meta, data) if (d['holes'].get('%08x' % h[0]) or {}).get('disposition') is None]
     rows = []
     for s, e in hs:
         f = classify(secs, meta, s, e, names)
