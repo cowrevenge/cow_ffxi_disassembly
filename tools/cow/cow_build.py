@@ -18,6 +18,7 @@ comparison of upstream's translation, and the gfx/uwp targets do not link the tr
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -113,6 +114,51 @@ def _c_files():
     return out
 
 
+# An include that is not a header. `src/tables/cow_trivial.c` carries its per-entry behaviour in
+# `#include "cow_trivial_rows.def"`, and the table is GENERATED: `mktable.py --write` rewrites the .def,
+# which changes what the compiled object mints, and changes nothing about the .c's own mtime. The
+# upstream staleness rule compares an object to its source file only (with one special case for build.h),
+# so a regenerated table keeps shipping the object built from the previous one. That is how three
+# `cow_adapter_*` survived in the link after the .def had already moved them to a unit file: the source
+# tree was right, the checker agreed with it, and the build was red anyway.
+NON_HEADER_INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+\.(?:def|inc))"', re.M)
+OUR_DIRS = ('src' + os.sep, 'layout' + os.sep, 'runtime' + os.sep)
+
+
+def extra_stale(objdir, sources):
+    """Our sources whose object is older than something it includes that is not a .h.
+
+    Deliberately narrow: a .h dependency has the same hole and is upstream's to decide, but the .def is
+    OURS, it is generated, and getting it wrong is not a stale string in a binary - it is a duplicate
+    symbol that stops the whole image linking.
+    """
+    out = []
+    for s in sources:
+        rel = s.replace('/', os.sep)
+        if not rel.startswith(OUR_DIRS):
+            continue
+        src = os.path.join(ROOT, rel)
+        obj = os.path.join(ROOT, objdir, os.path.splitext(os.path.basename(rel))[0] + '.obj')
+        if not os.path.isfile(obj) or not os.path.isfile(src):
+            continue
+        try:
+            text = open(src, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        incs = NON_HEADER_INCLUDE.findall(text)
+        if not incs:
+            continue
+        om = os.path.getmtime(obj)
+        for inc in incs:
+            cand = os.path.join(os.path.dirname(src), inc)
+            if not os.path.isfile(cand):
+                cand = os.path.join(ROOT, 'layout', inc)
+            if os.path.isfile(cand) and os.path.getmtime(cand) > om:
+                out.append(s)
+                break
+    return out
+
+
 def sources_for(objdir, sources):
     """Our .c files, or [] for a build that must stay upstream-only."""
     ours = _ours(objdir, sources)
@@ -127,6 +173,33 @@ def sources_for(objdir, sources):
         # compile_stale() names objects after the basename: two foo.c would silently overwrite each other.
         raise SystemExit('cow: duplicate source basenames would collide in %s: %s'
                          % (objdir, ', '.join(dupes)))
+    # The same collision one level up, which the basename rule cannot see: TWO files defining one
+    # `void cow_adapter_<hex>(Guest* g)` link fine individually and die together with LNK2005 (and 8 of
+    # them is LNK1169 - the whole image). It happened twice: relift 278a7d059 put a machine copy beside
+    # five human units, and the hole lane installed three more beside rows of the trivial table. The
+    # basenames differ (`cow_100dbeb0.c` vs `cow_100dbeb0_net_clock_pump_frame.c`), so nothing on this
+    # path could see it and the defect surfaced twelve hours later inside link.exe. Failing here names
+    # the two files and the rule that decides who wins.
+    if os.environ.get('COW_SKIP_ADAPTER_DUPES_CHECK') != '1':
+        try:
+            import cow_adapter_dupes as _AD
+        except ImportError:
+            _AD = None
+        if _AD is not None:
+            defs, _n = _AD.scan(ROOT)
+            allow = _AD.load_allow_list(os.path.join(ROOT, 'tools', 'cow', 'cow_adapter_dupes.allowlist'))
+            bad = []
+            for e, v in sorted(defs.items()):
+                ext = [p for p, k in v if k == 'external']
+                if len(set(ext)) > 1 and e not in allow:
+                    bad.append('%s: %s' % (e, ' + '.join(sorted(set(ext)))))
+            if bad:
+                raise SystemExit(
+                    'cow: %d entry/entries have their cow_adapter_ defined twice; the link would die with '
+                    'LNK2005/LNK1169. The owner is the file the ledger `file` column and '
+                    'runtime/cow/cow_wraps.c name, so remove the OTHER copy (a row of '
+                    'src/tables/cow_trivial_rows.def spelled COW_TRIVIAL_ROW mints the symbol itself):\n  %s'
+                    % (len(bad), '\n  '.join(bad[:8])))
     return out
 
 

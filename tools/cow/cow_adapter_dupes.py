@@ -36,12 +36,40 @@ USER_DIRS = ('src', 'layout')
 
 DEF_RE = re.compile(r'(^|[;\{\}\s])((?:static\s+|__inline\s+|RT_INLINE\s+)*?)void\s+cow_adapter_([0-9a-f]{8})\s*\(')
 
+# the table half of the same symbol. A row spelled `COW_TRIVIAL_ROW(...)` MINTS
+# `void cow_adapter_<entry>(Guest* g)` - see the bottom of src/tables/cow_trivial.c, where the macro is
+# #defined to exactly that definition - while `COW_TRIVIAL_ROW_FILE(...)` mints nothing, because a unit
+# file owns that one. So the .def is a source of adapter definitions that no textual scan of a .c can
+# see, and the first version of this checker missed all three of 10323f5e / 10326a8d / 10326afc for
+# exactly that reason: it counted one definer and reported clean while link.exe counted two (LNK2005).
+# The trailing `(` is load-bearing: `COW_TRIVIAL_ROW` and `COW_TRIVIAL_ROW_FILE` share a prefix.
+TABLE_DEF = os.path.join(ROOT, 'src', 'tables', 'cow_trivial_rows.def')
+MINTS_ROW = re.compile(r'^\s*COW_TRIVIAL_ROW\(\s*([0-9a-fA-F]{8})\s*,', re.M)
+
 
 def strip_comments(text):
     """Definitions only - a comment that mentions an adapter is not a definition, and an unbalanced block
     comment once made a purely textual scan report a clash that did not exist."""
     text = re.sub(r'/\*.*?\*/', ' ', text, flags=re.S)
     return re.sub(r'//[^\n]*', ' ', text)
+
+
+def table_mints(root=ROOT):
+    """entry -> src/tables/cow_trivial.c for every row that MINTS its adapter.
+
+    This is the half of the symbol no .c scan can see: the definition is written by a macro expansion in
+    src/tables/cow_trivial.c, so the text `void cow_adapter_10323f5e(` exists in no file on disk and the
+    scan below counted one definer where link.exe counted two (LNK2005, and 943 of them is LNK1169).
+    """
+    p = os.path.join(root, 'src', 'tables', 'cow_trivial_rows.def')
+    out = {}
+    try:
+        text = open(p, encoding='utf-8', errors='replace').read()
+    except OSError:
+        return out
+    for m in MINTS_ROW.finditer(text):
+        out[m.group(1).lower()] = 'src/tables/cow_trivial.c'
+    return out
 
 
 def scan(root=ROOT):
@@ -65,6 +93,8 @@ def scan(root=ROOT):
                 for m in DEF_RE.finditer(strip_comments(raw)):
                     kind = 'external' if not m.group(2).strip() else m.group(2).strip()
                     defs[m.group(3)].append((os.path.relpath(p, root).replace('\\', '/'), kind))
+    for e, p in table_mints(root).items():
+        defs[e].append((p, 'external'))
     return defs, nfiles
 
 

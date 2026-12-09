@@ -310,6 +310,66 @@ def plan(min_bytes=8):
     return out, meta, meta_path
 
 
+_OWNER_SEEN = {}
+_FUNC_ROWS = None
+
+
+def _function_rows():
+    """entry -> the ledger/functions.csv row. The build ships what this file says, so it is the referee."""
+    global _FUNC_ROWS
+    if _FUNC_ROWS is None:
+        import csv as _csv
+        _FUNC_ROWS = {}
+        p = os.path.join(ROOT, 'ledger', 'functions.csv')
+        try:
+            with open(p, newline='', encoding='utf-8-sig') as fh:
+                for r in _csv.DictReader(fh):
+                    e = (r.get('entry') or '').lower().replace('0x', '')
+                    if len(e) == 8:
+                        _FUNC_ROWS[e] = r
+        except OSError:
+            pass
+    return _FUNC_ROWS
+
+
+
+def _owned_elsewhere(e):
+    """Who already mints `void cow_adapter_<e>(Guest* g)`, if not src/lifted/cow_<e>.c. -> a string, or None.
+
+    Three authorities, because the repo records ownership in three places and the hole lane checked none
+    of them: the ledger's `file` column (what cow_build and genwraps ship), the generated registration
+    runtime/cow/cow_wraps.c (what the host actually calls), and the trivial table - where a plain
+    COW_TRIVIAL_ROW IS the unit, so the entry has no .c file at all and "is there a file?" was the wrong
+    question that made 10323f5e / 10326a8d / 10326afc.
+    """
+    if e in _OWNER_SEEN:
+        return _OWNER_SEEN[e]
+    ans = None
+    try:
+        import mktable as MK
+        if e in MK.table_minted_rows():
+            ans = 'a row of src/tables/cow_trivial_rows.def'
+        else:
+            owners = MK.adapter_owners().get(e) or []
+            others = [p for p in owners if p != 'src/lifted/cow_%s.c' % e]
+            if others:
+                ans = ', '.join(sorted(set(others)))
+    except Exception as ex:                                    # noqa: BLE001 - a guard must not eat the run
+        ans = None
+        print('  %s: the ownership check itself failed (%s) - refusing to install blind' % (e, ex))
+        _OWNER_SEEN[e] = 'ownership check failed: %s' % ex
+        return _OWNER_SEEN[e]
+    if ans is None:
+        # the FUNCTION ledger (ledger/functions.csv, what ledger.py writes and genwraps reads) - not
+        # H.led(), which is the holes disposition file and has no `file` column at all
+        r = _function_rows().get(e) or {}
+        f = (r.get('file') or '').replace('\\', '/').strip()
+        if f and f != 'src/lifted/cow_%s.c' % e:
+            ans = 'the ledger calls it %s' % f
+    _OWNER_SEEN[e] = ans
+    return ans
+
+
 def grade():
     """Lift each added entry and judge it ONCE. Gold if it passes, guess tier if not. Never both."""
     L = H.led()
@@ -332,13 +392,26 @@ def grade():
         if os.path.exists(os.path.join(tri, f)) and not os.path.exists(os.path.join(scratch, f)):
             shutil.copyfile(os.path.join(tri, f), os.path.join(scratch, f))
     installed = []
+    refused = []
     for x in new:
+        e = '%08x' % x
         src = os.path.join(scratch, 'cow_%08x.c' % x)
         if not os.path.exists(src):
             print('  %08x: rise refused it' % x)
             continue
+        # Never mint a second `void cow_adapter_<hex>` for an entry somebody else already owns. This is
+        # the exact mistake that turned the whole-image link red: the hole lane tested "has a unit" by
+        # looking for src/lifted/cow_<hex>.c, and a unit that lives in src/net, src/ui, src/geom, or that
+        # IS a row of the trivial table, was invisible to it. cycle.py step 2 asks the right question
+        # (who owns the adapter); this lane did not, and it created 10323f5e / 10326a8d / 10326afc.
+        if _owned_elsewhere(e):
+            print('  %s: somebody else owns the adapter (%s) - NOT installed' % (e, _owned_elsewhere(e)))
+            refused.append(e)
+            continue
         shutil.copyfile(src, os.path.join('src', 'lifted', 'cow_%08x.c' % x))
         installed.append('%08x' % x)
+    if refused:
+        print('refused %d install(s): the ledger and cow_wraps.c already name another file' % len(refused))
     print('installed %d units; judging' % len(installed))
     env = dict(os.environ)
     env['COW_LIFT_EXTRA_SRCS'] = 'layout/calls.c'
