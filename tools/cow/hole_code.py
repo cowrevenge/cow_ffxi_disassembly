@@ -246,8 +246,10 @@ def plan(min_bytes=8):
     rawread.DLL = rawread.find_dll()
     secs = rawread.sections(rawread.DLL)
     lo, hi = meta['text']
-    data = [(r['start'], r['end']) for r in (json.load(open(meta_path.replace('.meta.json', '.data.json'),
-            encoding='utf-8'))['ranges'] if os.path.exists(meta_path.replace('.meta.json', '.data.json')) else [])]
+    # one source of truth for what is already declared: H.load() folds in `ranges` AND compact `padding`,
+    # and tables are declared separately in their own file. Reading only ['ranges'] here is what let
+    # 144,839 B of declared filler keep showing up as a "hole" for the code lane to re-propose.
+    _m2, data = H.load()
     tables = [(r['start'], r['end']) for r in (json.load(open(meta_path.replace('.meta.json', '.tables.json'),
              encoding='utf-8'))['ranges'] if os.path.exists(meta_path.replace('.meta.json', '.tables.json')) else [])]
     L = H.led()

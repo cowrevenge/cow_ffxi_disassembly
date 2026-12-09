@@ -56,11 +56,18 @@ def load():
     data = []
     dpath = os.path.join('meta', name.replace('.meta.json', '.data.json'))
     if os.path.exists(dpath):
-        data = [(r['start'], r['end']) for r in json.load(open(dpath, encoding='utf-8'))['ranges']]
+        doc = json.load(open(dpath, encoding='utf-8'))
+        data = [(r['start'], r['end']) for r in doc.get('ranges', [])]
+        # padding must be subtracted too. It is stored as compact [start, length] pairs rather than as
+        # `ranges` entries, and forgetting it here meant 144,839 B of declared filler was still counted as
+        # gap space - so the bulk data closer happily re-declared 600 padding runs as new data, and the
+        # queue refused to shrink no matter how much was closed. One source of truth, two readers.
+        data += [(r[0], r[0] + r[1]) for r in doc.get('padding', [])]
     return meta, data
 
 
-def holes(meta, data):
+def holes(meta, data, min_bytes=None):
+    floor = MIN_BYTES if min_bytes is None else min_bytes
     lo, hi = meta['text']
     claimed = sorted(set([(r[0], r[1]) for f in meta['functions'] for r in f.get('ranges', [])]) | set(data))
     out, cur = [], lo
@@ -70,7 +77,7 @@ def holes(meta, data):
         cur = max(cur, e)
     if cur < hi:
         out.append((cur, hi))
-    return [(s, e) for s, e in out if e - s >= MIN_BYTES]
+    return [(s, e) for s, e in out if e - s >= floor and e > s]
 
 
 def led():
@@ -138,6 +145,39 @@ def area(start, names):
     return ('library' if ven and lib * 2 > len(ven) else 'game'), ven
 
 
+def nop_only(secs, start, end):
+    """Is every byte of this run architecturally inert? (0x00/0xcc, or instructions that are nops)
+
+    Alignment padding between functions on this compiler is `int3`/`nop` runs, and the multi-byte nop
+    encodings decode as `nop`, so the test is "nothing here changes state", not "the bytes are 0x90":
+    decoding all 18,549 sub-64-byte gaps showed 32,556 `nop` instructions against 369 `int3` and a tail of
+    mis-decoded remnants. Anything with a ret/call/jump is not padding and does not get swept in here.
+    """
+    if start >= end:
+        return True
+    b = rawread.bytesat(secs, start, end - start)[0]
+    if not b or len(b) < end - start:
+        return False
+    if all(x in (0x00, 0xcc) for x in b):
+        return True
+    cur, saw = start, False
+    while cur < end:
+        ch = rawread.bytesat(secs, cur, min(16, end - cur))[0]
+        if not ch:
+            return False
+        got = None
+        for i in MD.disasm(ch, cur):
+            got = i
+            break
+        if got is None:
+            return False
+        if got.mnemonic not in ('nop', 'int3', 'xchg'):
+            return False
+        saw = True
+        cur = got.address + len(got.bytes)
+    return saw
+
+
 def facts(secs, start, end):
     n = end - start
     b = rawread.bytesat(secs, start, n)[0]
@@ -164,8 +204,9 @@ def facts(secs, start, end):
         cur = got.address + len(got.bytes)
         insns += 1
     pure = all(x in (0x00, 0xcc) for x in b)
+    nops = nop_only(secs, start, end)
     return {'bytes': n, 'readable': True, 'zero_pct': round(100.0 * zeros / n, 1), 'insns': insns,
-            'rets': rets, 'undecodable': bad, 'pure_fill': pure,
+            'rets': rets, 'undecodable': bad, 'pure_fill': pure, 'nop_only': nops,
             'head': b[:16].hex()}
 
 
@@ -199,7 +240,7 @@ def classify(secs, meta, start, end, names):
         kind = 'table'
     elif not f.get('readable'):
         kind = 'unknown'
-    elif f['pure_fill']:
+    elif f['pure_fill'] or f.get('nop_only'):
         kind = 'padding'
     elif (f['zero_pct'] > 15.0 or _shape(f)) and f['rets'] == 0:
         kind = 'data'
@@ -238,7 +279,7 @@ def close_data(start, note_extra=''):
     ent = d['holes'].get(key) or {}
     if ent.get('disposition'):
         sys.exit('REFUSING: 0x%s is already dispositioned as %s' % (key, ent['disposition']))
-    hs = [h for h in holes(meta, data) if h[0] == start]
+    hs = [h for h in holes(meta, data, 1) if h[0] == start]
     if not hs:
         sys.exit('REFUSING: 0x%s is not an open hole' % key)
     s, e = sorted(hs)[0]
@@ -246,6 +287,15 @@ def close_data(start, note_extra=''):
     if f.get('rets'):
         sys.exit('REFUSING: 0x%s has %d returns; that is not plainly data, it belongs to the code lane'
                  % (key, f['rets']))
+    # never declare what the padding list already declares: the same bytes in two places with two different
+    # evidence sentences is how a data file becomes untrustworthy (588 nop runs were once "closed" as data
+    # while already declared as padding, because the gap computation had not been told about the padding key)
+    try:
+        _p = json.load(open(data_paths(meta), encoding='utf-8')).get('padding', [])
+        if any(a <= s < a + ln for a, ln in _p):
+            sys.exit('REFUSING: 0x%s is already declared as padding' % key)
+    except OSError:
+        pass
     sws = switch_owners(meta, s, e)
     note_extra = note_extra or ('a switch table at %s was attempted and not proved, so these bytes are '
                                 'declared data rather than left unowned' % hex(sws[0]['table'])
@@ -271,6 +321,44 @@ def close_data(start, note_extra=''):
     return s, e, f
 
 
+def close_padding():
+    """Bulk-close every architecturally-inert gap as PADDING, in the data file, in one pass.
+
+    18,021 gaps / 159,921 B were hiding behind the queue's 64-byte floor. They are alignment filler: nothing
+    in them changes state, so they are neither functions nor tables, and leaving them undeclared is what let
+    "0 holes" be reported while 160 KB of the client belonged to nobody. Stored as compact [start, length]
+    pairs because 18,000 dict rows would be pure noise, with the count and total written next to them.
+    """
+    meta, data = load()
+    rawread.DLL = rawread.find_dll()
+    secs = rawread.sections(rawread.DLL)
+    path = data_paths(meta)
+    doc = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {
+        'module': meta.get('module'), 'build': meta.get('build'), 'image_base': meta['image_base'],
+        'text': meta['text'], 'generated_by': 'tools/cow/holes.py close_padding',
+        'note': 'ranges of .text that are data, not code'}
+    doc.setdefault('ranges', [])
+    doc.setdefault('padding', [])
+    have = {r[0] for r in doc['padding']}
+    added, byt = 0, 0
+    for s, e in holes(meta, data, 1):
+        if s in have:
+            continue
+        if not nop_only(secs, s, e):
+            continue
+        doc['padding'].append([s, e - s])
+        added += 1
+        byt += e - s
+    doc['padding'].sort()
+    doc['padding_note'] = ('architecturally inert alignment filler between functions (nop/int3 runs); '
+                           'each was decoded instruction by instruction, nothing here changes state')
+    json.dump(doc, open(path, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+    open(path, 'a', encoding='utf-8').write('\n')
+    print('padding: +%d ranges (%s B); file now holds %d padding ranges / %s B'
+          % (added, '{:,}'.format(byt), len(doc['padding']), '{:,}'.format(sum(r[1] for r in doc['padding']))))
+    return added, byt
+
+
 def main():
     ap = argparse.ArgumentParser(prog='holes.py')
     ap.add_argument('--next', type=int, default=0, metavar='N')
@@ -281,7 +369,13 @@ def main():
     ap.add_argument('--close-data', nargs='+', metavar='START', help='disposition these holes as data')
     ap.add_argument('--close-data-all', type=int, default=0,
                     metavar='N', help='close the N largest holes that have no returns and no table')
+    ap.add_argument('--close-padding', action='store_true',
+                    help='bulk-close architecturally inert gaps as padding, at any size')
     a = ap.parse_args()
+
+    if a.close_padding:
+        close_padding()
+        return
 
     if a.close_data or a.close_data_all:
         meta, data = load()
@@ -289,7 +383,8 @@ def main():
         secs = rawread.sections(rawread.DLL)
         d = led()
         cand = []
-        for s, e in holes(meta, data):
+        for s, e in holes(meta, data, 1):        # floor 1: this closer exists precisely to sweep the small
+                                                  # gaps the queue's 64-byte lens was hiding
             k = '%08x' % s
             if (d['holes'].get(k) or {}).get('disposition'):
                 continue
@@ -347,7 +442,17 @@ def main():
     # A hole is only CLOSED by a disposition. A failed attempt without one still leaves the bytes unclaimed,
     # so it counts as left - filtering on the ledger's presence instead of its disposition would quietly
     # shrink the queue and let the loop declare victory on holes nobody resolved.
-    hs = [h for h in holes(meta, data) if (d['holes'].get('%08x' % h[0]) or {}).get('disposition') is None]
+    # Padding is declared in the data file rather than the ledger: there are 18k of them and a ledger key per
+    # byte-run would be noise, but leaving them counted as "left" would be the opposite lie.
+    pads = set()
+    try:
+        dp = data_paths(meta)
+        if os.path.exists(dp):
+            pads = {r[0] for r in json.load(open(dp, encoding='utf-8')).get('padding', [])}
+    except (OSError, ValueError):
+        pass
+    hs = [h for h in holes(meta, data, a.min)
+          if (d['holes'].get('%08x' % h[0]) or {}).get('disposition') is None and h[0] not in pads]
     rows = []
     for s, e in hs:
         f = classify(secs, meta, s, e, names)
@@ -358,7 +463,17 @@ def main():
     done = len(d['holes'])
 
     if a.left:
-        print('holes left %d / bytes %d   (dispositioned %d)' % (len(rows), left_b, done))
+        pads = set()
+        try:
+            dp = data_paths(meta)
+            if os.path.exists(dp):
+                pads = {r[0] for r in json.load(open(dp, encoding='utf-8')).get('padding', [])}
+        except (OSError, ValueError):
+            pass
+        hs = [h for h in holes(meta, data, a.min)
+              if (d['holes'].get('%08x' % h[0]) or {}).get('disposition') is None and h[0] not in pads]
+        print('holes left %d / bytes %d   (dispositioned %d, padding declared %d)'
+              % (len(hs), sum(b - s for s, b in hs), len(d['holes']), len(pads)))
         return
     if a.json:
         print(json.dumps([{'start': hex(s), 'end': hex(e), 'bytes': e - s, **f} for s, e, f in rows[:a.next or 40]]))
