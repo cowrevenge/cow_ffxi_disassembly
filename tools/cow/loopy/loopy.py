@@ -739,8 +739,17 @@ def _stage_commit_push(paths, message):
     problem = assert_clean_to_commit(staged)
     if problem:
         return False, problem
-    code, out = sh(['git', 'commit', '-q', '-m', message])
+    # Commit the list we staged, not the index. `git commit -m` takes whatever the index holds, and the
+    # index is shared with anything that staged before us (git mv, git checkout <commit> -- path, a hand
+    # git add): a machinery commit naming one tool file once shipped 16, unit files and all, which is
+    # exactly the mode-crossing this function's docstring forbids. A pathspec commit records these paths
+    # and leaves the rest of the index for the commit that owns it.
+    code, out = sh(['git', 'commit', '-q', '-m', message, '--'] + paths)
     if code:
+        # a pathspec commit refuses when nothing in the list actually changed; say so as an empty commit,
+        # not as a git failure, which is the difference between "the tool is broken" and "nothing to do"
+        if 'no changes added' in out or 'nothing to commit' in out:
+            return False, 'nothing to stage'
         return False, 'git commit failed: %s' % out.strip()[-300:]
     sh(['git', 'fetch', 'origin'])
     code, _ = sh(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'])
