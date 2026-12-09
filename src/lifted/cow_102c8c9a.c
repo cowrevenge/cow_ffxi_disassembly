@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102c8c9a(Guest* g)
+uint32_t png_set_rows(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
     const uint32_t arg1 = rd32(sp0 + 0x4u);
@@ -25,7 +25,7 @@ uint32_t cow_fn_102c8c9a(Guest* g)
 void cow_adapter_102c8c9a(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102c8c9a(g);
+    const uint32_t r = png_set_rows(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

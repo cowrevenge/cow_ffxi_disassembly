@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102be224(Guest* g)
+uint32_t png_set_crc_action(Guest* g)
 {
     uint32_t eax;
     uint32_t edx;
@@ -445,7 +445,7 @@ int cow_entry_fix_102be224(Guest* g, uint32_t at)
 void cow_adapter_102be224(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102be224(g);
+    const uint32_t r = png_set_crc_action(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

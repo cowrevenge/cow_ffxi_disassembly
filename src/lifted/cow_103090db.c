@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_103090db(Guest* g)
+uint32_t D3DXQuaternionSlerp_sse_tail(Guest* g)
 {
     uint32_t ebx;
     uint32_t sp0 = COW_ENTRY_SP0(g);
@@ -180,7 +180,7 @@ int cow_entry_fix_103090db(Guest* g, uint32_t at)
 void cow_adapter_103090db(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_103090db(g);
+    const uint32_t r = D3DXQuaternionSlerp_sse_tail(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102f5825(Guest* g)
+uint32_t CD3DXBuffer_create(Guest* g)
 {
     uint32_t eax;
     uint32_t edi;
@@ -359,7 +359,7 @@ int cow_entry_fix_102f5825(Guest* g, uint32_t at)
 void cow_adapter_102f5825(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102f5825(g);
+    const uint32_t r = CD3DXBuffer_create(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

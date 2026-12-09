@@ -22,7 +22,7 @@ returned, is in [`cow/conveyor/guess_rows.json`](cow/conveyor/guess_rows.json).
 
 The last **0.35%** (62 functions, 11,139 bytes) is **not** proven by the judge. It is our best reading of code whose proof is blocked on changes to the hashed judge files (the x87 status-word and CPUID models, the CRT world inside a state) or, in two cases, on code that is not a function at all. It is listed row by row in `cow/conveyor/guess_rows.json` and is never counted as proven C.
 
-**Line: NOT running (no heartbeat for 157 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 16:03 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
+**Line: NOT running (no heartbeat for 190 min).** Judge check: recheck ok, audit ok (2026-12-09). Updated 2026-12-09 16:36 UTC+9; this block is rewritten with every push, about every 30 minutes while the line runs. <!-- now -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/cow/progress-dark.svg">
@@ -53,8 +53,8 @@ The last **0.35%** (62 functions, 11,139 bytes) is **not** proven by the judge. 
 - **trivial (tabled): 943 row(s)** in `src/tables/` - entries whose whole body is one or two instructions (a bare `ret`, a getter, a constant). One shared runner, one row each, 943 proven by cowdiff in `cow/table_proof.json`. Not counted as converted, the way thunks are not.
 - **trivial (awaiting a row): 927** more entries the meta calls <=8 bytes, still `todo`: same kind of shape, not yet classified by `tools/cow/mktable.py`. Kept out of the 19,262 so the denominator is only functions with logic; listed here so they stay visible.
 - Our own C: 5,318,983 lines in 21,534 files under `src/` and `layout/`; machine lift: 21,509 units written, 21,468 proven.
-- Names: 635 confirmed, 256 guess, 19 placeholder.
-- This block: commit `ebecdf49a`, handoff: the 71 functions the name table has no row for, with their evidence
+- Names: 635 confirmed, 298 guess, 19 placeholder.
+- This block: commit `b70ee66ec`, names v44: the 71 handoff addresses named, 42 of them in code
 - [STATUS](docs/cow/STATUS.md) · [MAP](docs/cow/map.svg) · [NAMES_TODO](docs/cow/NAMES_TODO.md) · [LOOP](docs/cow/LOOP.md) · [STYLE](docs/cow/STYLE.md) · [MACHINERY](docs/cow/MACHINERY.md) · [SETUP](docs/cow/SETUP_REPORT.md)
 
 </details>

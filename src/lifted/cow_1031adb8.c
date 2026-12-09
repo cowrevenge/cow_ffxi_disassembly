@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_1031adb8(Guest* g)
+uint32_t pow_core_scale(Guest* g)
 {
     double d1;
     const uint32_t sp0 = COW_ENTRY_SP0(g);
@@ -27,7 +27,7 @@ uint32_t cow_fn_1031adb8(Guest* g)
 void cow_adapter_1031adb8(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_1031adb8(g);
+    const uint32_t r = pow_core_scale(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

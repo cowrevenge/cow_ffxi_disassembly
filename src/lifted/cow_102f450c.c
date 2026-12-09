@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102f450c(Guest* g)
+uint32_t x86_D3DXVec2Normalize(Guest* g)
 {
     uint32_t t1;
     uint32_t t2;
@@ -26,7 +26,7 @@ uint32_t cow_fn_102f450c(Guest* g)
 void cow_adapter_102f450c(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102f450c(g);
+    const uint32_t r = x86_D3DXVec2Normalize(g);
     g->esp = sp0;
     rt_return(g, r, 4u);
 }

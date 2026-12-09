@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_1030a428(Guest* g)
+uint32_t a_sincos(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
     const uint32_t in_eax = g->eax;
@@ -33,7 +33,7 @@ uint32_t cow_fn_1030a428(Guest* g)
 void cow_adapter_1030a428(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_1030a428(g);
+    const uint32_t r = a_sincos(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

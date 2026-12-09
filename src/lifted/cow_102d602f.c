@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102d602f(Guest* g)
+uint32_t D3DXCreateTextureFromFile_Dispatch(Guest* g)
 {
     uint32_t eax;
     uint32_t edx;
@@ -66,7 +66,7 @@ int cow_entry_fix_102d602f(Guest* g, uint32_t at)
 void cow_adapter_102d602f(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102d602f(g);
+    const uint32_t r = D3DXCreateTextureFromFile_Dispatch(g);
     g->esp = sp0;
     rt_return(g, r, 12u);
 }

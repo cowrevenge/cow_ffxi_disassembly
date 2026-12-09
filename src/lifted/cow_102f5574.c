@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102f5574(Guest* g)
+uint32_t CD3DXBufferA16_ctor_a(Guest* g)
 {
     uint32_t eax;
     uint32_t ebp;
@@ -294,7 +294,7 @@ int cow_entry_fix_102f5574(Guest* g, uint32_t at)
 void cow_adapter_102f5574(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102f5574(g);
+    const uint32_t r = CD3DXBufferA16_ctor_a(g);
     g->esp = sp0;
     rt_return(g, r, 4u);
 }

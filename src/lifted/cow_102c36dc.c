@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102c36dc(Guest* g)
+uint32_t png_destroy_info_struct(Guest* g)
 {
     uint32_t eax;
     uint32_t ebx;
@@ -225,7 +225,7 @@ int cow_entry_fix_102c36dc(Guest* g, uint32_t at)
 void cow_adapter_102c36dc(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102c36dc(g);
+    const uint32_t r = png_destroy_info_struct(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

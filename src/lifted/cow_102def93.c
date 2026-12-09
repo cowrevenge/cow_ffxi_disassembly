@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102def93(Guest* g)
+uint32_t CD3DXBlt_BltBox2D_L8(Guest* g)
 {
     uint32_t t1;
     uint32_t t2;
@@ -29,7 +29,7 @@ uint32_t cow_fn_102def93(Guest* g)
 void cow_adapter_102def93(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102def93(g);
+    const uint32_t r = CD3DXBlt_BltBox2D_L8(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

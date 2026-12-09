@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102ff43e(Guest* g)
+uint32_t x3d_D3DXMatrixRotationYawPitchRoll_a(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
     const uint32_t arg4 = rd32(sp0 + 0x10u);
@@ -151,7 +151,7 @@ uint32_t cow_fn_102ff43e(Guest* g)
 void cow_adapter_102ff43e(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102ff43e(g);
+    const uint32_t r = x3d_D3DXMatrixRotationYawPitchRoll_a(g);
     g->esp = sp0;
     rt_return(g, r, 16u);
 }

@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_10312b8d(Guest* g)
+uint32_t _isctype_mb_tail(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
     const uint32_t arg1 = rd32(sp0 + 0x4u);
@@ -21,7 +21,7 @@ uint32_t cow_fn_10312b8d(Guest* g)
 void cow_adapter_10312b8d(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_10312b8d(g);
+    const uint32_t r = _isctype_mb_tail(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

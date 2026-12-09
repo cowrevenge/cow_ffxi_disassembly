@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102e8fbc(Guest* g)
+uint32_t CD3DXRenderToEnvMap_OnLostDevice_a(Guest* g)
 {
     double d1;
     double d2;
@@ -30,7 +30,7 @@ uint32_t cow_fn_102e8fbc(Guest* g)
 void cow_adapter_102e8fbc(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102e8fbc(g);
+    const uint32_t r = CD3DXRenderToEnvMap_OnLostDevice_a(g);
     g->esp = sp0;
     rt_return(g, r, 4u);
 }

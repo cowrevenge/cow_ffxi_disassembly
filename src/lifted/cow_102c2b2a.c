@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102c2b2a(Guest* g)
+uint32_t png_get_gAMA(Guest* g)
 {
     double d2;
     uint32_t t1;
@@ -105,7 +105,7 @@ int cow_entry_fix_102c2b2a(Guest* g, uint32_t at)
 void cow_adapter_102c2b2a(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102c2b2a(g);
+    const uint32_t r = png_get_gAMA(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }

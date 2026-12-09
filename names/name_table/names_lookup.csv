@@ -19354,12 +19354,14 @@ address,name,confidence,vendor,source
 0x102bddd9,png_destroy_read_struct,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102bde94,png_read_destroy,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102be0d5,png_read_png,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102be224,png_set_crc_action,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102be297,png_set_background,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102be319,png_set_strip_16,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102be322,png_set_strip_alpha,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102be32b,png_set_dither,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102bea3f,png_set_gamma,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102bea92,png_set_expand,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102bea9b,png_set_rgb_to_gray,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102beb98,png_set_read_user_transform_fn,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102beba8,png_init_read_transformations,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102bf550,png_read_transform_info,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
@@ -19382,10 +19384,14 @@ address,name,confidence,vendor,source
 0x102c26c3,png_do_read_intrapixel,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c2784,png_get_valid,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c279e,png_get_rowbytes,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c27b4,png_get_image_fields,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c28d0,png_get_pixel_aspect_ratio,guess,Library match,"read from code: library piece, own name (guess)"
+0x102c290f,png_get_offsets_group,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c29ec,png_get_cHRM,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c2a8b,png_get_cHRM_fixed,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c2b2a,png_get_gAMA,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c2baa,png_get_iCCP,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c2c09,png_get_sPLT,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c2c58,png_get_IHDR,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c2d8a,png_get_oFFs,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c2dd5,png_get_pCAL,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
@@ -19395,11 +19401,13 @@ address,name,confidence,vendor,source
 0x102c2f32,png_get_sBIT,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c2f5b,png_get_text,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c2fc7,png_get_tRNS,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c302d,png_get_misc_group,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c30ea,png_set_bgr,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c30f3,png_set_swap,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c311e,png_set_packswap,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c3130,png_set_shift,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c3149,png_set_interlace_handling,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c3162,png_set_filler,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c31af,png_set_swap_alpha,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c31b8,png_set_invert_alpha,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c31c1,png_set_invert_mono,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
@@ -19416,6 +19424,7 @@ address,name,confidence,vendor,source
 0x102c3647,png_reset_crc,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c365f,png_calculate_crc,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c369e,png_create_info_struct,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c36dc,png_destroy_info_struct,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c3723,png_info_init_3,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c3756,png_data_freer,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c379b,png_free_data,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
@@ -19510,7 +19519,10 @@ address,name,confidence,vendor,source
 0x102c88a1,png_set_tRNS,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c892a,png_set_sPLT,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c8a2d,png_set_unknown_chunks,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c8b4d,png_set_unknown_chunk_location,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c8bb6,png_set_keep_unknown_chunks,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
+0x102c8c9a,png_set_rows,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x102c8cf8,png_set_compression_buffer_size,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102c8d8b,inflate_codes_new,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c8dbf,inflate_codes,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
 0x102c9315,inflate_codes_free,guess,Library match,libpng 1.2.5 / zlib 1.1.4 source order and messages
@@ -19635,6 +19647,8 @@ address,name,confidence,vendor,source
 0x102d3157,CD3DXLockSurface_vector_deleting_dtor,confirmed,Library match,exact code match against the SDK static library object
 0x102d31a2,CD3DXLockVolume_vector_deleting_dtor,confirmed,Library match,exact code match against the SDK static library object
 0x102d31ed,vector_ctor_iterator,guess,Library match,read from the code next to matched D3DX8 functions
+0x102d320f,D3DX_DecodeImageToSurface,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x102d3b79,D3DX_ConvertImageFormat,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102d4377,D3DXGetImageInfoFromFileA,confirmed,Library match,exact code match against the SDK static library object
 0x102d43b6,D3DXGetImageInfoFromFileW,confirmed,Library match,exact code match against the SDK static library object
 0x102d43f5,D3DXGetImageInfoFromResourceA,confirmed,Library match,exact code match against the SDK static library object
@@ -19645,6 +19659,7 @@ address,name,confidence,vendor,source
 0x102d4797,D3DXLoadVolumeFromVolume,confirmed,Library match,exact code match against the SDK static library object
 0x102d481d,SaveTextureToFile,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 1.00)
 0x102d4c17,D3DXFilterTexture,guess,Library match,called or referenced by a matched library function
+0x102d4efb,D3DX_LoadSurfaceCore,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102d510e,D3DXLoadSurfaceFromFileA,confirmed,Library match,exact code match against the SDK static library object
 0x102d515f,D3DXLoadSurfaceFromFileW,confirmed,Library match,exact code match against the SDK static library object
 0x102d51b0,D3DXLoadSurfaceFromResourceA,confirmed,Library match,exact code match against the SDK static library object
@@ -19670,6 +19685,7 @@ address,name,confidence,vendor,source
 0x102d5f2a,D3DXCreateVolumeTextureFromResourceExA,confirmed,Library match,exact code match against the SDK static library object
 0x102d5f95,D3DXCreateVolumeTextureFromResourceExW,confirmed,Library match,exact code match against the SDK static library object
 0x102d6000,D3DXCreateVolumeTextureFromFileInMemory,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.72)
+0x102d602f,D3DXCreateTextureFromFile_Dispatch,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102d6203,WithinEpsilon,confirmed,Library match,exact code match against the SDK static library object
 0x102d6230,sincosf,confirmed,Library match,exact code match against the SDK static library object
 0x102d6243,init_D3DXVec2Normalize,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.62)
@@ -19727,6 +19743,7 @@ address,name,confidence,vendor,source
 0x102d7448,init_D3DXMatrixInverse,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.62)
 0x102d7455,D3DXMatrixInverse,guess,Library match,called or referenced by a matched library function
 0x102d745b,c_D3DXMatrixInverse,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 1.00)
+0x102d77e8,c_D3DXMatrixDeterminant,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102d788c,D3DXVECTOR4_operator_mul_float,guess,Library match,read from the code next to matched D3DX8 functions
 0x102d78e5,init_D3DXMatrixScaling,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.75)
 0x102d7913,D3DXMatrixScaling,guess,Library match,position between matched neighbours in the library object file
@@ -19761,10 +19778,12 @@ address,name,confidence,vendor,source
 0x102d837a,D3DXMatrixPerspectiveLH,confirmed,Library match,exact code match against the SDK static library object
 0x102d83e6,D3DXMatrixPerspectiveFovRH,confirmed,Library match,exact code match against the SDK static library object
 0x102d847a,D3DXMatrixPerspectiveFovLH,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 1.00)
+0x102d850e,D3DXMatrixPerspectiveFovLH_tail,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102d8562,D3DXMatrixPerspectiveOffCenterRH,confirmed,Library match,exact code match against the SDK static library object
 0x102d85ff,D3DXMatrixPerspectiveOffCenterLH,confirmed,Library match,exact code match against the SDK static library object
 0x102d86a0,D3DXQuaternionLengthSq,guess,Library match,read from the code next to matched D3DX8 functions
 0x102d86f3,D3DXMatrixOrthoRH,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 1.00)
+0x102d8765,D3DXMatrixOrthoOffCenterRH_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102d87af,D3DXMatrixOrthoLH,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 1.00)
 0x102d8860,D3DXMatrixOrthoOffCenterRH,confirmed,Library match,exact code match against the SDK static library object
 0x102d8902,D3DXMatrixOrthoOffCenterLH,confirmed,Library match,exact code match against the SDK static library object
@@ -19892,6 +19911,9 @@ address,name,confidence,vendor,source
 0x102debdb,CD3DXBlt_BltBox2D_X4R4G4B4,confirmed,Library match,exact code match against the SDK static library object
 0x102ded08,CD3DXBlt_BltBox2D_A8L8,confirmed,Library match,exact code match against the SDK static library object
 0x102dee54,CD3DXBlt_BltBox2D_A4L4,guess,Library match,called or referenced by a matched library function
+0x102def93,CD3DXBlt_BltBox2D_L8,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x102defb6,CD3DXBlt_BltBox2D_A8_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x102defc5,CD3DXBlt_BltSame_prefix,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102defd5,CD3DXBlt_BltSame,confirmed,Library match,exact code match against the SDK static library object
 0x102df10d,CD3DXBlt_BltCopy,confirmed,Library match,exact code match against the SDK static library object
 0x102df1fe,CD3DXBlt_BltNone,confirmed,Library match,exact code match against the SDK static library object
@@ -20181,6 +20203,7 @@ address,name,confidence,vendor,source
 0x102e8dc0,CD3DXRenderToEnvMap_BeginParabolic,confirmed,Library match,exact code match against the SDK static library object
 0x102e8e95,CD3DXRenderToEnvMap_OnLostDevice,confirmed,Library match,exact code match against the SDK static library object
 0x102e8fb7,CD3DXRenderToEnvMap_OnResetDevice,guess,Library match,read from the code next to matched D3DX8 functions
+0x102e8fbc,CD3DXRenderToEnvMap_OnLostDevice_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102e9000,CD3DXRenderToEnvMap_Project,confirmed,Library match,exact code match against the SDK static library object
 0x102e90ad,D3DXVec2Lerp,confirmed,Library match,exact code match against the SDK static library object
 0x102e90d8,CD3DXRenderToEnvMap_dtor,confirmed,Library match,exact code match against the SDK static library object
@@ -20203,6 +20226,8 @@ address,name,confidence,vendor,source
 0x102eb7e8,CD3DXAssembler_UpdateDebugFileLine,confirmed,Library match,exact code match against the SDK static library object
 0x102eb95f,CD3DXAssembler_Token,confirmed,Library match,exact code match against the SDK static library object
 0x102ebe77,CD3DXAssembler_Production,confirmed,Library match,exact code match against the SDK static library object
+0x102ec703,d3dxasm_yy_shift,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x102ec72f,d3dxasm_yy_reduce,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102ec7ae,d3dxasm_parse,confirmed,Library match,exact code match against the SDK static library object
 0x102ecc67,CD3DXAssembler_Assemble,confirmed,Library match,exact code match against the SDK static library object
 0x102ed12a,D3DX_jpeg_CreateDecompress,confirmed,Library match,exact code match against the SDK static library object
@@ -20274,6 +20299,7 @@ address,name,confidence,vendor,source
 0x102effbb,D3DX_png_set_filler,confirmed,Library match,exact code match against the SDK static library object
 0x102f0008,D3DX_png_do_swap,confirmed,Library match,exact code match against the SDK static library object
 0x102f0035,D3DX_png_do_bgr,guess,Library match,called or referenced by a matched library function
+0x102f00f4,D3DX_png_set_crc_action,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102f017c,D3DX_png_set_dither,confirmed,Library match,exact code match against the SDK static library object
 0x102f07cf,D3DX_png_set_gamma,guess,Library match,called or referenced by a matched library function
 0x102f0817,D3DX_png_set_gray_1_2_4_to_8,guess,Library match,called or referenced by a matched library function
@@ -20336,6 +20362,7 @@ address,name,confidence,vendor,source
 0x102f4389,x86_D3DXVec3Transform,confirmed,Library match,exact code match against the SDK static library object
 0x102f4414,x86_D3DXVec3TransformNormal,confirmed,Library match,exact code match against the SDK static library object
 0x102f4473,x86_D3DXVec4Transform,guess,Library match,called or referenced by a matched library function
+0x102f450c,x86_D3DXVec2Normalize,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102f4551,x86_D3DXVec3Normalize,confirmed,Library match,exact code match against the SDK static library object
 0x102f461b,x86_D3DXMatrixMultiply,confirmed,Library match,exact code match against the SDK static library object
 0x102f46fe,x86_D3DXMatrixMultiplyTranspose,confirmed,Library match,exact code match against the SDK static library object
@@ -20369,6 +20396,7 @@ address,name,confidence,vendor,source
 0x102f5540,CD3DXBuffer_Release,confirmed,Library match,exact code match against the SDK static library object
 0x102f5560,CD3DXBuffer_GetBufferPointer,confirmed,Library match,exact code match against the SDK static library object
 0x102f556a,CD3DXBuffer_GetBufferSize,guess,Library match,read from the code next to matched D3DX8 functions
+0x102f5574,CD3DXBufferA16_ctor_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102f55c9,CD3DXBufferA16_dtor,confirmed,Library match,exact code match against the SDK static library object
 0x102f55e4,CD3DXBufferA16_scalar_deleting_dtor,confirmed,Library match,exact code match against the SDK static library object
 0x102f5600,CD3DXBufferA16_Init,confirmed,Library match,exact code match against the SDK static library object
@@ -20380,6 +20408,8 @@ address,name,confidence,vendor,source
 0x102f57e0,CD3DXBufferA16_ctor,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.62)
 0x102f5804,CD3DXStringBuffer_scalar_deleting_dtor,guess,Library match,position between matched neighbours in the library object file
 0x102f5820,CD3DXBuffer_dtor_thunk,guess,Library match,jumps straight to CD3DXBuffer_dtor
+0x102f5825,CD3DXBuffer_create,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x102f5876,D3DXCreateBuffer,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102f58cd,D3DX_jdiv_round_up,confirmed,Library match,exact code match against the SDK static library object
 0x102f58dd,D3DX_jround_up,confirmed,Library match,exact code match against the SDK static library object
 0x102f58f5,D3DX_jcopy_sample_rows,confirmed,Library match,exact code match against the SDK static library object
@@ -20462,10 +20492,13 @@ address,name,confidence,vendor,source
 0x102f8f30,sse_D3DXMatrixMultiply,guess,Library match,called or referenced by a matched library function
 0x102f9080,sse_D3DXVec3Normalize,guess,Library match,called or referenced by a matched library function
 0x102f9150,sse_D3DXPlaneNormalize,guess,Library match,called or referenced by a matched library function
+0x102f9228,sse_D3DXPlaneFromPoints_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102f92d0,sse_D3DXMatrixInverse,guess,Library match,called or referenced by a matched library function
 0x102f9590,sse_D3DXMatrixMultiplyTranspose,guess,Library match,called or referenced by a matched library function
 0x102f96f0,sse_D3DXVec4Cross,guess,Library match,called or referenced by a matched library function
 0x102f97a0,sse_D3DXVec4Normalize,guess,Library match,called or referenced by a matched library function
+0x102f983c,sse_D3DXVec3Normalize_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x102f98bb,sse_D3DXVec3Hermite_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102f9950,sse_D3DXVec3CatmullRom,confirmed,Library match,exact code match against the SDK static library object
 0x102f9a10,sse_D3DXVec2CatmullRom,confirmed,Library match,exact code match against the SDK static library object
 0x102f9aa0,sse_D3DXVec4CatmullRom,confirmed,Library match,exact code match against the SDK static library object
@@ -20476,6 +20509,7 @@ address,name,confidence,vendor,source
 0x102f9da0,sse_D3DXVec4BaryCentric,confirmed,Library match,exact code match against the SDK static library object
 0x102f9df0,sse_D3DXVec2BaryCentric,confirmed,Library match,exact code match against the SDK static library object
 0x102f9e50,sse_D3DXPlaneIntersectLine,guess,Library match,called or referenced by a matched library function
+0x102f9f0e,sse_D3DXMatrixMultiplyTranspose_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102f9fa0,sse_D3DXMatrixDeterminant,guess,Library match,called or referenced by a matched library function
 0x102fa070,sse_D3DXPlaneFromPoints,guess,Library match,called or referenced by a matched library function
 0x102fa160,sse_D3DXMatrixShadow,guess,Library match,called or referenced by a matched library function
@@ -20492,6 +20526,7 @@ address,name,confidence,vendor,source
 0x102faaa0,sse2_D3DXMatrixMultiply,guess,Library match,called or referenced by a matched library function
 0x102fabf0,sse2_D3DXVec3Normalize,guess,Library match,called or referenced by a matched library function
 0x102facc0,sse2_D3DXPlaneNormalize,guess,Library match,called or referenced by a matched library function
+0x102fad98,sse2_D3DXPlaneFromPoints_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102fae40,sse2_D3DXMatrixInverse,guess,Library match,called or referenced by a matched library function
 0x102fb100,sse2_D3DXMatrixMultiplyTranspose,guess,Library match,called or referenced by a matched library function
 0x102fb260,sse2_D3DXVec4Cross,guess,Library match,called or referenced by a matched library function
@@ -20501,6 +20536,7 @@ address,name,confidence,vendor,source
 0x102fb4f0,sse2_D3DXPlaneFromPoints,guess,Library match,called or referenced by a matched library function
 0x102fb5e0,sse2_D3DXMatrixShadow,guess,Library match,called or referenced by a matched library function
 0x102fb770,sse2_D3DXMatrixReflect,guess,Library match,called or referenced by a matched library function
+0x102fb844,sse2_D3DXMatrixShadow_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102fb8c0,YGPAUD3DXQUATERNION_sse2_QuaternionSlerp__1,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.71)
 0x102fba10,sse2_D3DXQuaternionRotationMatrix,guess,Library match,called or referenced by a matched library function
 0x102fbb30,sse2_D3DXQuaternionRotationYawPitchRoll,guess,Library match,called or referenced by a matched library function
@@ -20517,6 +20553,7 @@ address,name,confidence,vendor,source
 0x102fc561,x3d_D3DXQuaternionInverse,confirmed,Library match,exact code match against the SDK static library object
 0x102fc5c5,x3d_D3DXQuaternionLn,confirmed,Library match,exact code match against the SDK static library object
 0x102fc66c,x3d_D3DXQuaternionExp,guess,Library match,called or referenced by a matched library function
+0x102fc711,x3d_D3DXQuaternionLn_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102fc7b3,x3d_D3DXQuaternionSquadSetup,confirmed,Library match,exact code match against the SDK static library object
 0x102fd20c,x3d_D3DXMatrixMultiply,confirmed,Library match,exact code match against the SDK static library object
 0x102fd43e,x3d_D3DXMatrixfDeterminant,confirmed,Library match,exact code match against the SDK static library object
@@ -20535,6 +20572,7 @@ address,name,confidence,vendor,source
 0x102fec4c,x3d_D3DXMatrixRotationYawPitchRoll,confirmed,Library match,exact code match against the SDK static library object
 0x102fedf1,x3d_D3DXMatrixAffineTransformation,confirmed,Library match,exact code match against the SDK static library object
 0x102ff325,x3d_D3DXMatrixRotationAxis,guess,Library match,called or referenced by a matched library function
+0x102ff43e,x3d_D3DXMatrixRotationYawPitchRoll_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x102ff81c,x3d_D3DXMatrixTransformation_K7,confirmed,Library match,exact code match against the SDK static library object
 0x10300970,x3d_D3DXMatrixInverse_K7,confirmed,Library match,exact code match against the SDK static library object
 0x10300c52,x3d_D3DXMatrixMultiplyTranspose,confirmed,Library match,exact code match against the SDK static library object
@@ -20570,6 +20608,7 @@ address,name,confidence,vendor,source
 0x1030266a,x3d_D3DXPlaneIntersectLine,confirmed,Library match,exact code match against the SDK static library object
 0x10302728,x3d_D3DXPlaneNormalize,confirmed,Library match,exact code match against the SDK static library object
 0x1030278c,x3d_D3DXPlaneTransform,guess,Library match,called or referenced by a matched library function
+0x1030280a,x3d_D3DXPlaneFromPointNormal_a,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x103028cb,D3DX_jpeg_get_small,guess,Library match,called or referenced by a matched library function
 0x103028d6,D3DX_jpeg_free_small,guess,Library match,called or referenced by a matched library function
 0x103028e1,D3DX_jpeg_get_large,guess,Library match,called or referenced by a matched library function
@@ -20645,6 +20684,8 @@ address,name,confidence,vendor,source
 0x1030678a,D3DX_h2v2_merged_upsample,confirmed,Library match,exact code match against the SDK static library object
 0x10306970,D3DX_jinit_merged_upsampler,confirmed,Library match,exact code match against the SDK static library object
 0x103069e5,D3DX_prescan_quantize,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.88)
+0x10306a51,D3DX_jpeg_finish_pass1_quant,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x10306a7a,D3DX_jpeg_finish_pass2_quant,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x10306a9d,D3DX_update_box,confirmed,Library match,exact code match against the SDK static library object
 0x10306dd5,D3DX_median_cut,confirmed,Library match,exact code match against the SDK static library object
 0x10306f28,D3DX_compute_color,confirmed,Library match,exact code match against the SDK static library object
@@ -20684,6 +20725,7 @@ address,name,confidence,vendor,source
 0x10308f0f,D3DX_zcalloc,confirmed,Library match,exact code match against the SDK static library object
 0x10308f1f,D3DX_zcfree,guess,Library match,called or referenced by a matched library function
 0x10308f30,D3DXQuaternionSlerp_sse_aligned_entry,guess,Library match,"read from code: library piece, own name (guess)"
+0x103090db,D3DXQuaternionSlerp_sse_tail,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x103091f0,TAG_PACKET_6,guess,Library match,same position in the D3DX8 object file and same constants and calls (score 0.67)
 0x10309370,TAG_unlisted_routine,placeholder,DLL (read from code and strings),function found in a gap of the ledger list (see MISSING_FUNCTIONS.csv); rule name from the family before it and its shape
 0x10309500,sse_SinCos4,confirmed,Library match,exact code match against the SDK static library object
@@ -20693,10 +20735,13 @@ address,name,confidence,vendor,source
 0x10309e40,a_atan,confirmed,Library match,exact code match against the SDK static library object
 0x10309f00,a_atan2,confirmed,Library match,exact code match against the SDK static library object
 0x1030a000,a_acos,guess,Library match,called or referenced by a matched library function
+0x1030a0f7,a_pow,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1030a320,a_exp,guess,Library match,position between matched neighbours in the library object file
 0x1030a420,D3DX_x3d_clear_sign_mask,guess,Library match,read from the code next to matched D3DX8 functions
+0x1030a428,a_sincos,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1030a5e0,a_cos,confirmed,Library match,exact code match against the SDK static library object
 0x1030a700,a_sin,guess,Library match,called or referenced by a matched library function
+0x1030a81b,a_tan,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1030aaf8,D3DX_jpeg_idct_4x4,confirmed,Library match,exact code match against the SDK static library object
 0x1030ae0d,D3DX_jpeg_idct_2x2,confirmed,Library match,exact code match against the SDK static library object
 0x1030afcb,D3DX_jpeg_idct_1x1,confirmed,Library match,exact code match against the SDK static library object
@@ -20897,11 +20942,16 @@ address,name,confidence,vendor,source
 0x10312800,strrchr,confirmed,Library match,exact code match against the SDK static library object
 0x10312827,atol,confirmed,Library match,exact code match against the SDK static library object
 0x103128b2,atoi,guess,Library match,called or referenced by a matched library function
+0x103128bd,_atoi64,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x10312977,_atoi64_tail,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x10312980,strncmp,confirmed,Library match,exact code match against the SDK static library object
 0x103129b8,strtok,confirmed,Library match,exact code match against the SDK static library object
 0x10312a60,_allshl,guess,Library match,called or referenced by a matched library function
+0x10312a7f,_isctype_mb_dispatch,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x10312b13,_allshl_fragment,placeholder,DLL (read from code and strings),small block that belongs to _allshl
 0x10312b5c,_isctype_mb_test,guess,Library match,"read from code: MSVC6 runtime piece, own name from body and caller"
+0x10312b8d,_isctype_mb_tail,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x10312ba2,iswalpha,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x10312bee,iswspace,guess,Library match,called or referenced by a matched library function
 0x10312c1b,iswprint,guess,DLL (read from code and strings),same position in the MSVC 6 runtime object file and same constants and calls (score 0.75)
 0x10312c57,swscanf,confirmed,Library match,exact code match against the SDK static library object
@@ -20962,10 +21012,12 @@ address,name,confidence,vendor,source
 0x103145e4,tolower,confirmed,Library match,exact code match against the SDK static library object
 0x10314653,_tolower_lk,confirmed,Library match,exact code match against the SDK static library object
 0x1031471e,isalpha,guess,Library match,called or referenced by a matched library function
+0x1031474c,islower,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1031479c,isdigit,guess,Library match,called or referenced by a matched library function
 0x103147f1,isspace,guess,Library match,called or referenced by a matched library function
 0x10314841,isalnum,confirmed,Library match,exact code match against the SDK static library object
 0x1031486f,isprint,guess,DLL (read from code and strings),same position in the MSVC 6 runtime object file and same constants and calls (score 0.88)
+0x1031489d,isspace_ispunct_group,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x10314982,vsprintf,confirmed,Library match,exact code match against the SDK static library object
 0x103149d3,srand,confirmed,Library match,exact code match against the SDK static library object
 0x103149e0,rand,confirmed,Library match,exact code match against the SDK static library object
@@ -21001,6 +21053,7 @@ address,name,confidence,vendor,source
 0x103159e5,_initterm,confirmed,Library match,exact code match against the SDK static library object
 0x103159ff,type_info_dtor,confirmed,Library match,exact code match against the SDK static library object
 0x10315a28,type_info_scalar_deleting_dtor,guess,DLL (read from code and strings),same position in the MSVC 6 runtime object file and same constants and calls (score 0.75)
+0x10315a44,type_info_operator_eq,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x10315aae,_CxxThrowException,confirmed,Library match,exact code match against the SDK static library object
 0x10315ae8,_strlwr,confirmed,Library match,exact code match against the SDK static library object
 0x10315c20,_allmul,confirmed,Library match,exact code match against the SDK static library object
@@ -21151,6 +21204,8 @@ address,name,confidence,vendor,source
 0x1031ad0f,_whiteout,confirmed,Library match,code match against a VC6 LIBCMT.LIB object
 0x1031ad40,pow_core_log_branch,guess,Library match,"read from code: MSVC6 runtime piece, own name from body and caller"
 0x1031ad51,_fFEXP,guess,DLL (read from code and strings),same position in the MSVC 6 runtime object file and same constants and calls (score 0.63)
+0x1031adb8,pow_core_scale,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031ae08,pow_core_int_check,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1031ae50,pow_core_overflow_branch,guess,Library match,"read from code: MSVC6 runtime piece, own name from body and caller"
 0x1031ae91,rtforexpinf,confirmed,Library match,exact code match against the SDK static library object
 0x1031ae9e,pow_core_exponent_range_check,guess,Library match,"read from code: MSVC6 runtime piece, own name from body and caller"
@@ -21188,6 +21243,7 @@ address,name,confidence,vendor,source
 0x1031be92,__sbh_alloc_new_region,confirmed,Library match,exact code match against the SDK static library object
 0x1031bf43,__sbh_alloc_new_group,confirmed,Library match,exact code match against the SDK static library object
 0x1031c03e,__sbh_resize_block,guess,DLL (read from code and strings),same position in the MSVC 6 runtime object file and same constants and calls (score 1.00)
+0x1031c334,__sbh_heapmin,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1031c405,__sbh_heap_check,guess,DLL (read from code and strings),same position in the MSVC 6 runtime object file and same constants and calls (score 0.95)
 0x1031c756,__old_sbh_new_region,confirmed,Library match,exact code match against the SDK static library object
 0x1031c89a,__old_sbh_release_region,confirmed,Library match,exact code match against the SDK static library object
@@ -21271,9 +21327,23 @@ address,name,confidence,vendor,source
 0x1031e556,fdiv_stub_st6,guess,Library match,"read from code: MSVC6 runtime piece, own name from body and caller"
 0x1031e56a,fdiv_stub_st6_keep_reversed,guess,Library match,"read from code: MSVC6 runtime piece, own name from body and caller"
 0x1031e582,fdiv_stub_st6_reversed,guess,Library match,"read from code: MSVC6 runtime piece, own name from body and caller"
+0x1031e596,_fdiv_sti_core,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e5a9,_fdivr_sti_core,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e5bc,_adj_fdiv_m32,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e608,_adj_fdiv_m64,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e654,_adj_fdiv_m16i,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e688,_adj_fdiv_m32i,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e6bc,_adj_fdivr_m32,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e708,_adj_fdivr_m64,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e754,_adj_fdivr_m16i,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e788,_adj_fdivr_m32i,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031e7bc,_adj_fdiv_r,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1031e7d1,_safe_fdivr,confirmed,Library match,exact code match against the SDK static library object
 0x1031e7e6,_fprem_common,confirmed,Library match,exact code match against the SDK static library object
 0x1031e9ec,_adj_fprem,guess,Library match,called or referenced by a matched library function
+0x1031ea9e,_fltin_parse_core,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031eca4,_fltin_convert,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
+0x1031ed59,_fltin_entry,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1031ed6b,_fltin2,confirmed,Library match,exact code match against the SDK static library object
 0x1031edea,__crtLCMapStringA,guess,Library match,called or referenced by a matched library function
 0x1031eefa,__crtLCMapStringA_seh_filter,guess,DLL (read from code and strings),exception filter of __crtLCMapStringA (returns 1)
@@ -21289,6 +21359,7 @@ address,name,confidence,vendor,source
 0x1031f384,_ioterm,confirmed,Library match,exact code match against the SDK static library object
 0x1031f3d8,ldexp,confirmed,Library match,exact code match against the SDK static library object
 0x1031f5be,_set_exp,guess,Library match,called or referenced by a matched library function
+0x1031f5e7,_get_exp,guess,Library match,"handoff_names: read from neighbours, callees, strings (library order)"
 0x1031f627,_set_bexp,confirmed,Library match,exact code match against the SDK static library object
 0x1031f64b,_sptype,confirmed,Library match,exact code match against the SDK static library object
 0x1031f6a5,_decomp,confirmed,Library match,exact code match against the SDK static library object

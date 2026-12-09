@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102fb844(Guest* g)
+uint32_t sse2_D3DXMatrixShadow_a(Guest* g)
 {
     uint32_t sp0 = COW_ENTRY_SP0(g);
     const uint32_t arg1 = rd32(sp0 + 0x4u);
@@ -74,7 +74,7 @@ int cow_entry_fix_102fb844(Guest* g, uint32_t at)
 void cow_adapter_102fb844(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102fb844(g);
+    const uint32_t r = sse2_D3DXMatrixShadow_a(g);
     g->esp = sp0;
     rt_return(g, r, 8u);
 }

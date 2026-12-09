@@ -8,7 +8,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=strict stack_args=0 */
-uint32_t cow_fn_102d4efb(Guest* g)
+uint32_t D3DX_LoadSurfaceCore(Guest* g)
 {
     double d31;
     double d32;
@@ -1900,7 +1900,7 @@ int cow_entry_fix_102d4efb(Guest* g, uint32_t at)
 void cow_adapter_102d4efb(Guest* g)
 {
     const uint32_t sp0 = COW_ENTRY_SP0(g);
-    const uint32_t r = cow_fn_102d4efb(g);
+    const uint32_t r = D3DX_LoadSurfaceCore(g);
     g->esp = sp0;
     rt_return(g, r, 12u);
 }
