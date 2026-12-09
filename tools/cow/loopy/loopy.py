@@ -671,7 +671,17 @@ def commit_and_push(message, extra=(), stage_only=None):
     # with. commit.py had already worked out the right set and printed a note saying the rest was left
     # unstaged; the note was false, because staging happened here.
     if stage_only is not None:
-        paths = [p for p in dict.fromkeys(stage_only) if os.path.exists(os.path.join(ROOT, p))]
+        # A DELETION has to survive this filter. `os.path.exists` is the wrong test for a path the caller
+        # is telling us about: the file it names is gone by design, and dropping it meant a machinery
+        # commit that carried four edits and one removal reported `staged: 5` and shipped 4 - the deleted
+        # file stayed in HEAD, and nothing said so. The directory branch below never had this bug because
+        # `git add -A <dir>` picks up deletions inside a directory on its own; only a caller that names
+        # individual files (tools/cow/commit.py) can hit it. So: keep a path if it exists, or if git still
+        # tracks it. Neither, and it is a typo - drop it, which is what the old filter was for.
+        named = list(dict.fromkeys(stage_only))
+        tracked = set(x for x in sh(['git', 'ls-files', '--'] + named)[1].splitlines() if x.strip())
+        paths = [p for p in named
+                 if os.path.exists(os.path.join(ROOT, p)) or p in tracked]
         if not paths:
             return False, 'nothing to stage'
         return _stage_commit_push(paths, message)
@@ -697,7 +707,18 @@ def _stage_commit_push(paths, message):
     """
     if not paths:
         return False, 'nothing to stage'
-    sh(['git', 'add', '-A', '--'] + paths)
+    # two kinds of change, two commands: `git add -A` refuses to take a path that is not there, and
+    # `git rm` is how a removal that already happened on disk gets into the index
+    present = [p for p in paths if os.path.exists(os.path.join(ROOT, p))]
+    gone = [p for p in paths if p not in present]
+    if present:
+        code, out = sh(['git', 'add', '-A', '--'] + present)
+        if code:
+            return False, 'git add failed: %s' % (out or '').strip()[-300:]
+    if gone:
+        code, out = sh(['git', 'rm', '-r', '-q', '--'] + gone)
+        if code:
+            return False, 'git rm failed for %s: %s' % (', '.join(gone[:3]), (out or '').strip()[-300:])
     staged = dirty_paths()
     problem = assert_clean_to_commit(staged)
     if problem:
