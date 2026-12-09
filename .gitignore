@@ -35,3 +35,38 @@ cow/attempts/
 # The launcher-stand-in watcher's own logs and copies (local, machine-specific).
 watch-swap.*
 
+
+# ---- the FFXiAnything game project: not this work -------------------------------------
+# This repository is the decompilation: the client to C, plus the proof. The game host,
+# its assets, its console/phone ports, its vendor checkouts and its platform docs belong
+# to the other project. They stay ON DISK because the pipeline reads vendor/game-files and
+# tools/prepare.py needs the install, and they are ignored so they never re-enter the
+# published tree. Their full history is preserved in the archived cow_kuluu_xi_anything.
+/assets/
+/third_party/
+/screenshots/
+/host/
+/specs/
+/xbox/
+/discovery/
+/android/
+/.github/
+/.claude/
+/vendor/
+/.gitmodules
+/build.cmd
+/ffxi.reg
+/install.sh
+/runtime.json
+/setup.command
+/loop.log
+# upstream's game documentation (docs/cow is ours)
+/docs/addons.md
+/docs/android.md
+/docs/building.md
+/docs/install.md
+/docs/ios.md
+/docs/options.md
+/docs/running.md
+/docs/web.md
+/docs/platforms/
