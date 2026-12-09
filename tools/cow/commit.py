@@ -39,7 +39,12 @@ import loopy                                     # noqa: E402  commit_and_push, 
 PY = sys.executable
 
 # What a unit may change. Anything else in the tree is somebody else's business and stops the commit.
-UNIT_DIRS = ['src', 'layout', 'cow', 'ledger', 'runtime/cow', 'docs/cow']
+# 'names' and 'friendly' are the unit's own territory for one reason each: the name table is where a
+# unit's identifier comes FROM (a rename that lands the table row but not the unit text publishes a
+# name the C does not carry), and friendly/ is generated from the unit plus that row. Neither can
+# travel separately from the units it names without HEAD going inconsistent between the three hops a
+# reader follows: address -> table -> friendly.
+UNIT_DIRS = ['src', 'layout', 'cow', 'ledger', 'runtime/cow', 'docs/cow', 'names', 'friendly']
 UNIT_FILES = ['README.md', 'loop.log']
 # Extra, only for --machinery (and only between clusters, per LOOP.md)
 TOOL_DIRS = ['tools/cow', 'runtime/portable', 'tests', 'meta']
