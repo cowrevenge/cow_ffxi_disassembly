@@ -130,7 +130,7 @@ the records saying one thing and the judge another. All three are fixed by rule 
 
 Standing rules, unchanged:
 
-1. Never touch the SG.GS network. Never write into `C:\PhoenixXI`. Never commit game files or generated C.
+1. Never touch the work network. Never write into `C:\PhoenixXI`. Never commit game files or generated C.
    Never launch the game, Docker or LSB. No registry writes.
 2. Git: one branch (`main`), fast-forward pushes only, through `tools/cow/commit.py`. No reset, stash,
    rebase, force-push, or branch switching.

@@ -12,7 +12,7 @@ commit.
 - NOTHING runs on or writes to C:. All builds, provers, temp files, judge states and scratch go under
   `build\` inside the repo. No `%TEMP%` / `$env:TEMP`. The only things in `$HOME\Downloads` are drop zips and
   log zips.
-- Never touch the SG.GS network. Never write to `C:\PhoenixXI`, never launch the game, Docker, LSB, or touch
+- Never touch the work network. Never write to `C:\PhoenixXI`, never launch the game, Docker, LSB, or touch
   the registry. Behaviour is settled by reading code, never in-game.
 - Never use the user's name in anything you write. Write "the user".
 - No em dashes or en dashes anywhere (code comments, commits, docs).
