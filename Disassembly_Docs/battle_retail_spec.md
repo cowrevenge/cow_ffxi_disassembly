@@ -3,10 +3,10 @@
 > Durable game-system knowledge extracted from the retired `wip_battle.md` (2026-10-08 folder triage).
 > The original was a work-stream ledger (client-state snapshots verified 2026-09-15, bug histories,
 > design-on-paper, work lists) — all of that agent scaffolding and stale kuluu state is dropped.
-> What remains: the retail `/attack` spec (Shane's live observation), the LSB engage-gate table
+> What remains: the retail `/attack` spec (Cowman's live observation), the LSB engage-gate table
 (the wire contract the client must handle), the complete MsgBasic mechanic scrape, the sub-target
 model, and open retail questions. Code locations cited inside are LSB (`vendor/server`), not kuluu.
-## 2. Retail spec — `/attack` (per Shane, 2026-09-15)
+## 2. Retail spec — `/attack` (per Cowman, 2026-09-15)
 
 `/attack` (or Attack via the menu) on a mob:
 
@@ -177,7 +177,7 @@ id 116 has no enumerator at all (generic "uses \<ability\>" line) — pinned by
 because the LSB comments elide tokens as bare ".."; ids 420–427 (Corsair
 rolls) are deliberately unhandled (need two numbers + a status the wire
 fields can't supply).
-## 6. Sub-target model (retail, per Shane 2026-09-15)
+## 6. Sub-target model (retail, per Cowman 2026-09-15)
 
 - **Target and sub-target always "exist"** as slots — the sub-target is not a
   transient selection mode; it is a second slot that **gets drawn instead of
@@ -192,7 +192,7 @@ re-engage), the display swap is wired, and both fire paths use the sub when
 present.
 ## 7. Open questions (need retail confirmation)
 
-1. **Engage lock scope**: *Answered (Shane, 2026-09-15):* engage pins the
+1. **Engage lock scope**: *Answered (Cowman, 2026-09-15):* engage pins the
    main target beyond the camera lock — H releases the camera only, and the
    pin holds until /disengage. Only the sub-target flow (Switch Target,
    action menus) reaches through (`suppresses_retarget(engaged, lock,
@@ -203,7 +203,7 @@ present.
    combat lines (§3.5-C) *and* the state events (§3.5-D: defeat, level up,
    XP, status)? Today *all* of those sit on the hidden Battle tab. Decides
    whether item 1's rejection-only routing is the end state or a first step.
-4. **Switch target confirm**: *Answered (Shane, 2026-09-15):* confirming
+4. **Switch target confirm**: *Answered (Cowman, 2026-09-15):* confirming
    promotes the main target — Switch Target is the sanctioned mid-fight
    retarget; it re-engages on the chosen mob (server moves the battle target,
    echoes 0x058, `apply_server_retarget_system` lands it in the main slot,

@@ -301,7 +301,7 @@ stage-stream records resolved by *type*, not name**, i.e. DancingMad's model-DAT
 **Record markers [user-provided, to verify on DAT]:** stage byte `0x87` = op-135 record, `0xA8` = op-168 record; pull ~ten real
 records and the operand layout (duration vs angle vs target) reads by eye.
 
-**STATUS: S3 op-168 operand *extraction* is PARKED — it needs DAT access.** Ask for exactly one thing: **Shane's DAT folder**
+**STATUS: S3 op-168 operand *extraction* is PARKED — it needs DAT access.** Ask for exactly one thing: **Cowman's DAT folder**
 (install ROM dir, or his parked `/tmp` examples). Until that lands there is nothing more to do on the numbers; do not churn.
 
 Reproduce (buffer index == RVA; code refs VA = BASE + rva):

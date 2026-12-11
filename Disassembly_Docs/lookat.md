@@ -890,7 +890,7 @@ rot·(−Y), right = up × forward). With the target ahead at head height the po
   sideways;
 * the rotation mapping forward→want is then a rotation about **the lateral axis (pose ±Z)** — a tip of the spine.
   That is precisely the play-test report (`should look right… looks down`) and the sideways bow of the torso in
-  Shane's screenshot. `across` lands on a correct axis by luck; yaw and pitch are traded.
+  Cowman's screenshot. `across` lands on a correct axis by luck; yaw and pitch are traded.
 
 Stated as a rule rather than a patch: kuluu must stop reading yaw/pitch off bone-local X/Y and reproduce retail's
 construction — fetch the same authored reference frames (slots 3 and 4), build the basis from them with the
@@ -1260,7 +1260,7 @@ way the next step is the same: locate the head joint, then pull its numbers.
 
 
 
-HISTORICAL NOTE: the research-only rule of that pass is retired — kuluu edits now proceed row-by-row per Shane's standing orders (2026-10-05). Citation form for those edits stays `FFXiMain.dll retail-2026-09 RVA 0x...`.
+HISTORICAL NOTE: the research-only rule of that pass is retired — kuluu edits now proceed row-by-row per Cowman's standing orders (2026-10-05). Citation form for those edits stays `FFXiMain.dll retail-2026-09 RVA 0x...`.
 
 ---
 
