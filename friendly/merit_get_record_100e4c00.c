@@ -1,8 +1,9 @@
-/* RecvEquipList - 0x100e4c00
+/* merit_get_record - 0x100e4c00
  *
- * Name:    low, from PS2 names
- * Evidence: PS2 symbol, best match among the unmatched functions of the same source file (calls,
- *  branches, constants, size) (main/net/game_cli/gcequip.c)
+ * Name:    guess, from DLL (read from code and strings)
+ * Evidence: read from code: bounds-checked pointer to the merit record list[index] - list pointer
+ *  rd32(zone+0x2D000), count u16 at zone+0x2CFFE, 4-byte records; the PS2 RecvEquipList match
+ *  is refuted by the body; callers 0x10160fb0 / 0x10161010 (merit menu grid)
  * Proof:   gold under judge 1650084a7206 - blocks 15/15, clean states 100
  * Unit:    src/lifted/cow_100e4c00.c
  *
@@ -20,7 +21,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=u32 stack_args=2 */
-uint32_t RecvEquipList(Guest* g)
+uint32_t merit_get_record(Guest* g)
 {
     uint32_t ecx;
     const uint32_t arg1 = rd32(g->esp + 0x4u);
@@ -39,7 +40,7 @@ L_100e4c28: ;
 void cow_adapter_100e4c00(Guest* g)
 {
     const uint32_t sp0 = g->esp;
-    const uint32_t r = RecvEquipList(g);
+    const uint32_t r = merit_get_record(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }
