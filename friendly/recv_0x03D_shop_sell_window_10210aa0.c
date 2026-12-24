@@ -1,8 +1,13 @@
-/* YkWndShop_RecvShopSell - 0x10210aa0
+/* recv_0x03D_shop_sell_window - 0x10210aa0
  *
- * Name:    low, from PS2 names
- * Evidence: PS2 symbol, matched by position in the source file plus the same calls and size
- *  (main/yk/ykWndShop.cpp)
+ * Name:    high, from vana-client net.rs (s2c packet table)
+ * Evidence: registered for incoming packet 0x03D by the packet handler register 0x100fc3a0
+ *  (gcZoneRecvCallBack) from dispatcher 0x1020f530, together with its window-table siblings
+ *  0x03C recv_0x03C_shop_list, 0x03E YkWndShopMain_RecvShopOpen and 0x03F recv_0x03F_shop_buy;
+ *  the vana-client s2c layout for 0x03D is SHOP_SELL (price @4, slot @8, type @9 where 0 is the
+ *  appraisal) - the appraisal answer the sell window draws; its oracle neighbourhood is the
+ *  YkWndShop.cpp window cluster (YkWndShopSellCtrl, YkShopSellData::Clear/SearchFree); the
+ *  state-side handler of the same packet is recv_0x03D_shop_sell (0x100f8be0)
  * Proof:   gold under judge 1650084a7206 - blocks 47/47, clean states 100
  * Unit:    src/lifted/cow_10210aa0.c
  *
@@ -20,7 +25,7 @@
 #include "cow_rise.h"
 
 /* COW_CONTRACT ret=u32 stack_args=3 */
-uint32_t YkWndShop_RecvShopSell(Guest* g)
+uint32_t recv_0x03D_shop_sell_window(Guest* g)
 {
     uint32_t eax;
     uint32_t ecx;
@@ -105,7 +110,7 @@ L_10210ac9: ;
 void cow_adapter_10210aa0(Guest* g)
 {
     const uint32_t sp0 = g->esp;
-    const uint32_t r = YkWndShop_RecvShopSell(g);
+    const uint32_t r = recv_0x03D_shop_sell_window(g);
     g->esp = sp0;
     rt_return(g, r, 0u);
 }
